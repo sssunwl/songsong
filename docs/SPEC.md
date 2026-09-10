@@ -590,3 +590,35 @@ P3 派工單寫「保持欄位白名單」，但 `families/{fid}/trips/{tid}` �
 P3 派工單的驗收第 1 條寫「在手機上按複製、貼進輸入框」，但 Firebase Emulator 與桌面 375px 版面**都證明不了** iOS Safari 的 user-gesture 限制沒有被打斷。
 
 **這條驗收改成人工項目，由 SS 在 iPhone Safari 實機做一次**，不要求 Codex 交付。桌面 375px 只驗版面，不等於驗剪貼簿。
+
+---
+
+## 附錄 E：個人行程的 schema（2026-09-10 補）
+
+SPEC §7.1 只寫了個人行程存在 `users/{uid}/events/{eventId}`，**沒有定義欄位**。
+P4 實作時只能自己發明，結果是一個 `title?` / `label?` / `name?` 三選一、
+`date?` / `from?` / `to?` / `startDate?` / `endDate?` 五選二、外加巢狀 `meta?`
+的寬鬆型別——什麼都接受等於什麼都沒定義，讀取端每處都要寫一串 `??` 兜底。
+
+**定死如下，不要再放寬**：
+
+```ts
+export interface PersonalEvent {
+  id: string;
+  title: string;                    // 必填，就叫 title，不要 label／name
+  from: string;                     // ISO 日期，必填
+  to: string;                       // ISO 日期，單日事件就等於 from
+  allDay: boolean;                  // false 時才看 startTime／endTime
+  startTime?: string;               // "09:30"
+  endTime?: string;
+  kind: 'work' | 'personal' | 'travel' | 'block';
+  note?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+```
+
+- **不要巢狀 `meta`**。個人行程是扁平的一件事，不是行程文件
+- `kind` 的 `block` 是「這段不要排旅行」——首頁年曆上與請假攻略交叉比對時，
+  `block` 與 `work` 視為不可用，`personal` 與 `travel` 只標示不擋
+- 一天多筆就是多個 document，不要在單一 document 裡塞陣列
