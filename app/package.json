@@ -17,7 +17,8 @@
     "test:unit": "vitest run tests/maps.test.ts tests/copyText.test.ts tests/csv.test.ts tests/holidays.test.ts tests/windowConflicts.test.ts",
     "seed:emulator": "tsx scripts/seed-emulator.ts",
     "dev:emulator": "VITE_USE_FIREBASE_EMULATOR=true vite",
-    "emulators": "firebase emulators:start --only firestore,auth,storage --project sunfamily-trips"
+    "emulators": "firebase emulators:start --only firestore,auth,storage --project sunfamily-trips",
+    "backup:production": "tsx scripts/backup-production.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

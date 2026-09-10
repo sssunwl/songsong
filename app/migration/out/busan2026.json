@@ -77,7 +77,179 @@
           "caption": "房間"
         }
       ]
-    }
+    },
+    "phrases": [
+      {
+        "category": "基本",
+        "local": "안녕하세요",
+        "roman": "annyeong-haseyo",
+        "zh": "你好"
+      },
+      {
+        "category": "基本",
+        "local": "감사합니다",
+        "roman": "gamsahamnida",
+        "zh": "多謝"
+      },
+      {
+        "category": "基本",
+        "local": "죄송합니다",
+        "roman": "joesong-hamnida",
+        "zh": "唔好意思／對唔住"
+      },
+      {
+        "category": "基本",
+        "local": "네 / 아니요",
+        "roman": "ne / aniyo",
+        "zh": "係 / 唔係"
+      },
+      {
+        "category": "餐廳",
+        "local": "저희 9명이에요",
+        "roman": "jeohui ahop-myeong-ieyo",
+        "zh": "我哋9位"
+      },
+      {
+        "category": "餐廳",
+        "local": "이거 주세요",
+        "roman": "igeo juseyo",
+        "zh": "唔該要呢個（指住menu）"
+      },
+      {
+        "category": "餐廳",
+        "local": "덜 맵게 해주세요",
+        "roman": "deol maepge haejuseyo",
+        "zh": "唔好咁辣"
+      },
+      {
+        "category": "餐廳",
+        "local": "안 맵게 해주세요",
+        "roman": "an maepge haejuseyo",
+        "zh": "完全唔要辣（小朋友食）"
+      },
+      {
+        "category": "餐廳",
+        "local": "물 주세요",
+        "roman": "mul juseyo",
+        "zh": "唔該俾杯水"
+      },
+      {
+        "category": "餐廳",
+        "local": "앞접시 주세요",
+        "roman": "ap-jeopsi juseyo",
+        "zh": "唔該俾隻碟（分餸食）"
+      },
+      {
+        "category": "餐廳",
+        "local": "계산해 주세요",
+        "roman": "gyesanhae juseyo",
+        "zh": "唔該埋單"
+      },
+      {
+        "category": "餐廳",
+        "local": "포장 돼요?",
+        "roman": "pojang dwaeyo?",
+        "zh": "可唔可以打包？"
+      },
+      {
+        "category": "餐廳",
+        "local": "너무 맛있어요",
+        "roman": "neomu masisseoyo",
+        "zh": "好好食！"
+      },
+      {
+        "category": "購物",
+        "local": "얼마예요?",
+        "roman": "eolmayeyo?",
+        "zh": "幾多錢？"
+      },
+      {
+        "category": "購物",
+        "local": "카드 돼요?",
+        "roman": "kadeu dwaeyo?",
+        "zh": "可唔可以碌卡？"
+      },
+      {
+        "category": "購物",
+        "local": "택스 리펀 돼요?",
+        "roman": "taekseu ripeon dwaeyo?",
+        "zh": "可唔可以退稅？（帶護照）"
+      },
+      {
+        "category": "購物",
+        "local": "이거 있어요?",
+        "roman": "igeo isseoyo?",
+        "zh": "有冇呢個？（俾相店員睇）"
+      },
+      {
+        "category": "購物",
+        "local": "하나 더 주세요",
+        "roman": "hana deo juseyo",
+        "zh": "唔該多一個"
+      },
+      {
+        "category": "藥局",
+        "local": "소화제 주세요",
+        "roman": "sohwaje juseyo",
+        "zh": "唔該要消化藥"
+      },
+      {
+        "category": "藥局",
+        "local": "진통제 주세요",
+        "roman": "jintongje juseyo",
+        "zh": "唔該要止痛藥"
+      },
+      {
+        "category": "藥局",
+        "local": "파스 주세요",
+        "roman": "paseu juseyo",
+        "zh": "唔該要痠痛貼布"
+      },
+      {
+        "category": "藥局",
+        "local": "어린이용 있어요?",
+        "roman": "eorini-yong isseoyo?",
+        "zh": "有冇兒童裝？"
+      },
+      {
+        "category": "交通",
+        "local": "여기로 가 주세요",
+        "roman": "yeogiro ga juseyo",
+        "zh": "去呢個地址（俾地址司機睇）"
+      },
+      {
+        "category": "交通",
+        "local": "부산역으로 가 주세요",
+        "roman": "busanyeog-euro ga juseyo",
+        "zh": "唔該去釜山站"
+      },
+      {
+        "category": "交通",
+        "local": "여기서 세워 주세요",
+        "roman": "yeogiseo sewo juseyo",
+        "zh": "呢度落車唔該"
+      },
+      {
+        "category": "緊急",
+        "local": "도와주세요",
+        "roman": "dowajuseyo",
+        "zh": "請幫幫我"
+      },
+      {
+        "category": "緊急",
+        "local": "병원에 가야 해요",
+        "roman": "byeongwone gaya haeyo",
+        "zh": "要去醫院"
+      },
+      {
+        "category": "緊急",
+        "local": "화장실이 어디예요?",
+        "roman": "hwajangsil-i eodiyeyo?",
+        "zh": "洗手間喺邊？"
+      }
+    ],
+    "phraseLang": "ko-KR",
+    "phraseLabel": "韓文"
   },
   "members": [
     {

@@ -72,10 +72,12 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
     );
   }
 
-  const speechLang = speechLangFor(trip.meta.country ?? '', trip.meta.city ?? '');
+  // 行程有明確設定語言就用它；舊資料沒有才從國家城市推
+  const speechLang = trip.meta.phraseLang ?? speechLangFor(trip.meta.country ?? '', trip.meta.city ?? '');
   const quickAmounts = trip.meta.currency === 'KRW' ? [1000, 10000, 50000]
     : trip.meta.currency === 'JPY' ? [500, 1000, 5000]
     : trip.meta.currency === 'TWD' ? [100, 500, 1000]
+    : trip.meta.currency === 'THB' ? [100, 500, 1000]
     : [100, 500, 1000];
 
   return (
@@ -98,6 +100,8 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
           currency={trip.meta.currency}
           speechLang={speechLang}
           quickAmounts={quickAmounts}
+          phrases={trip.meta.phrases}
+          phraseLabel={trip.meta.phraseLabel}
         />
 
         <nav className="day-tabs-float" aria-label="日期">
