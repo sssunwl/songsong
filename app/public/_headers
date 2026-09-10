@@ -1,0 +1,22 @@
+# Vite 產生的檔名都帶內容雜湊，內容一變檔名就變，可以放心永久快取。
+# 這是把 firebase / react 拆成獨立 chunk 的用意：家人重訪時只重新下載
+# 我們自己那 19KB，不用再拉 178KB 的 Firebase。
+/build/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 舊產品圖與假期資料沒有雜湊檔名，給一天快取就好。
+/assets/*
+  Cache-Control: public, max-age=86400
+/holidays.json
+  Cache-Control: public, max-age=86400
+
+# index.html 絕對不能快取，否則改版後家人會一直開到舊版。
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
