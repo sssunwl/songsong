@@ -37,6 +37,7 @@ type LegacyGuideItem = LegacyRecord & {
   id: string | number;
   category?: string;
   name?: string;
+  emoji?: string;
   localName?: string;
   tag?: string;
   note?: string;
@@ -197,7 +198,7 @@ function imageUrls(value: unknown): string[] {
   return [];
 }
 
-function transformGuide(item: LegacyGuideItem): GuideItem {
+function transformGuide(item: LegacyGuideItem, order: number): GuideItem {
   const descriptions = [item.desc, item.desc_1, item.desc_2].filter(Boolean) as string[];
   const images = Array.from(new Set([
     ...imageUrls(item.image),
@@ -210,6 +211,8 @@ function transformGuide(item: LegacyGuideItem): GuideItem {
     id: String(item.id),
     category: item.category ?? '',
     name: item.name ?? '',
+    ...(item.emoji ? { emoji: item.emoji } : {}),
+    order,
     ...(item.localName ? { localName: item.localName } : {}),
     ...(item.tag ? { tag: item.tag } : {}),
     ...(item.note ? { note: item.note } : {}),

@@ -9,7 +9,33 @@ service cloud.firestore {
 
     match /families/{fid} {
       allow read: if true;
-      allow write: if false;
+      // 領隊只能改這兩個欄位；leaders 本身不可自助修改，避免有人把自己加進去
+      allow update: if isLeader(fid)
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['holidayCountries', 'members']);
+      allow create, delete: if false;
+
+      // 家人檔期（SPEC §7.8）：家人免登入可登記與修改自己的檔期，
+      // 沿用記帳與留言那層信任模型；刪除限領隊，避免有人一鍵清空全家檔期。
+      match /availability/{entryId} {
+        allow read: if true;
+        allow create, update: if request.resource.data.keys().hasOnly(
+                                   ['memberIds', 'from', 'to', 'kind', 'label', 'note',
+                                    'createdBy', 'createdAt'])
+                              && request.resource.data.memberIds is list
+                              && request.resource.data.memberIds.size() > 0
+                              && request.resource.data.memberIds.size() <= 20
+                              && request.resource.data.kind in ['trip', 'busy', 'free']
+                              && request.resource.data.from is string
+                              && request.resource.data.to is string
+                              && request.resource.data.from <= request.resource.data.to
+                              && request.resource.data.label is string
+                              && request.resource.data.label.size() > 0
+                              && request.resource.data.label.size() <= 200
+                              && (!('note' in request.resource.data)
+                                  || request.resource.data.note.size() <= 200);
+        allow delete: if isLeader(fid);
+      }
 
       match /trips/{tid} {
         allow read: if true;

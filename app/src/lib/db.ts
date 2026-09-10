@@ -10,7 +10,7 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
-import type { Block, Family, Trip, TripMember } from '../types/trip';
+import type { AvailabilityEntry, Block, Family, PersonalEvent, Trip, TripMember } from '../types/trip';
 import type { TripDocument, TripSummary } from '../types/legacy';
 import { db } from './firebase';
 
@@ -232,4 +232,86 @@ export async function createTrip(
   };
   await setDoc(doc(db, 'families', familyId, 'trips', tripId), trip);
   return { tripId, trip };
+}
+
+// ─────────────────────────────────────────────────────────────
+// 家人檔期（SPEC §7.8）
+// 家人免登入可新增／修改自己的檔期，沿用記帳與留言那層信任模型；
+// 刪除限領隊，避免有人一鍵清空全家檔期。
+// ─────────────────────────────────────────────────────────────
+
+export function subscribeAvailability(
+  familyId: string,
+  onValue: (entries: AvailabilityEntry[]) => void,
+  onError?: (error: Error) => void,
+) {
+  return onSnapshot(
+    collection(db, 'families', familyId, 'availability'),
+    (snapshot) => onValue(
+      snapshot.docs
+        .map((entry) => ({ ...entry.data(), id: entry.id }) as AvailabilityEntry)
+        .sort((a, b) => a.from.localeCompare(b.from)),
+    ),
+    (error) => onError?.(error),
+  );
+}
+
+export async function saveAvailability(
+  familyId: string,
+  entry: Omit<AvailabilityEntry, 'id' | 'createdAt'> & { id?: string },
+) {
+  const id = entry.id ?? crypto.randomUUID();
+  const { id: _ignored, ...rest } = entry;
+  await setDoc(doc(db, 'families', familyId, 'availability', id), {
+    ...rest,
+    createdAt: Date.now(),
+  });
+  return id;
+}
+
+export async function deleteAvailability(familyId: string, entryId: string) {
+  await deleteDoc(doc(db, 'families', familyId, 'availability', entryId));
+}
+
+export async function setHolidayCountries(familyId: string, codes: string[]) {
+  await updateDoc(doc(db, 'families', familyId), { holidayCountries: codes });
+}
+
+// ─────────────────────────────────────────────────────────────
+// 個人行程（SPEC §7.1、附錄 E）——只有本人讀得到，Rules 已限死 uid
+// ─────────────────────────────────────────────────────────────
+
+export function subscribePersonalEvents(
+  uid: string,
+  onValue: (events: PersonalEvent[]) => void,
+  onError?: (error: Error) => void,
+) {
+  return onSnapshot(
+    collection(db, 'users', uid, 'events'),
+    (snapshot) => onValue(
+      snapshot.docs
+        .map((event) => ({ ...event.data(), id: event.id }) as PersonalEvent)
+        .sort((a, b) => a.from.localeCompare(b.from)),
+    ),
+    (error) => onError?.(error),
+  );
+}
+
+export async function savePersonalEvent(
+  uid: string,
+  event: Omit<PersonalEvent, 'id' | 'createdAt' | 'updatedAt'> & { id?: string },
+) {
+  const id = event.id ?? crypto.randomUUID();
+  const { id: _ignored, ...rest } = event;
+  const existing = event.id ? await getDoc(doc(db, 'users', uid, 'events', id)) : null;
+  await setDoc(doc(db, 'users', uid, 'events', id), {
+    ...rest,
+    createdAt: existing?.data()?.createdAt ?? Date.now(),
+    updatedAt: Date.now(),
+  });
+  return id;
+}
+
+export async function deletePersonalEvent(uid: string, eventId: string) {
+  await deleteDoc(doc(db, 'users', uid, 'events', eventId));
 }

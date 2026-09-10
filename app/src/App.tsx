@@ -33,7 +33,7 @@ export default function App() {
         </div>
       </header>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home user={user} authReady={authReady} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/f/:family" element={<Family user={user} authReady={authReady} />} />
         <Route path="/f/:family/t/:trip" element={<Trip user={user} authReady={authReady} />} />

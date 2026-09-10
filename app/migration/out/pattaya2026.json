@@ -592,6 +592,7 @@
       "id": "1",
       "category": "玩樂",
       "name": "Sealyn 包船",
+      "order": 0,
       "tag": "豪華長尾船",
       "desc": "體驗芭堤雅最奢華的私人海上派對！這艘雙層豪華長尾船不僅外型復古吸睛，設施更是應有盡有。\n\n船員會貼心準備釣具讓你體驗海釣樂趣，釣到的魚還能現場加菜。最棒的是船上提供的 BBQ 午餐。",
       "images": [
@@ -605,6 +606,7 @@
       "id": "4",
       "category": "美食",
       "name": "After Yum",
+      "order": 1,
       "tag": "生醃傳奇",
       "desc": "沒吃過 After Yum 就不算來過芭堤雅！這家店是泰國生醃界的頂流。\n\n醬汁酸辣鮮甜比例完美，完全沒有腥味。必點生醃三文魚，厚切肥美；酸辣生蝦口感彈牙。",
       "images": [
@@ -619,6 +621,7 @@
       "id": "15",
       "category": "購物",
       "name": "必買清單",
+      "order": 2,
       "tag": "手信推薦",
       "desc": "泰國 7-11 熱壓吐司、Pocky 香蕉口味、手標泰式茶粉。\n\nBig C 超市可以買到各種零食，推薦小老闆海苔與芒果乾。",
       "images": [
@@ -632,6 +635,7 @@
       "id": "3",
       "category": "住宿",
       "name": "Space Pattaya",
+      "order": 3,
       "tag": "科幻未來",
       "desc": "全泰首座...\n\n房間天花板...",
       "images": [
@@ -645,6 +649,7 @@
       "id": "5",
       "category": "美食",
       "name": "Glass House Boho",
+      "order": 4,
       "tag": "日落晚餐",
       "desc": "波希米亞...\n\n吃飽後...",
       "images": [
@@ -658,6 +663,7 @@
       "id": "6",
       "category": "住宿",
       "name": "Villa De Amore",
+      "order": 5,
       "tag": "私人隱世",
       "desc": "9人家庭專屬包場...\n\n客廳挑高寬敞...",
       "images": [
@@ -671,6 +677,7 @@
       "id": "7",
       "category": "住宿",
       "name": "Akara Hotel",
+      "order": 6,
       "tag": "都會輕奢",
       "desc": "頂樓無邊際泳池...\n\n房間設計現代時尚...",
       "images": [
@@ -684,6 +691,7 @@
       "id": "2",
       "category": "玩樂",
       "name": "ATV 越野車",
+      "order": 7,
       "tag": "熱血冒險",
       "desc": "穿越叢林泥地...\n\n跟隨專業教練...",
       "images": [
@@ -697,6 +705,7 @@
       "id": "8",
       "category": "美食",
       "name": "Ginger Farm",
+      "order": 8,
       "tag": "泰北風味",
       "desc": "來自清邁的米芝蓮推薦餐廳...\n\n必點炸豬皮...",
       "images": [
@@ -710,6 +719,7 @@
       "id": "9",
       "category": "玩樂",
       "name": "Makkah Spa",
+      "order": 9,
       "tag": "舒緩放鬆",
       "desc": "環境清幽典雅...\n\n第一天舟車勞頓...",
       "images": [
@@ -723,6 +733,7 @@
       "id": "10",
       "category": "美食",
       "name": "Tora Tapas",
+      "order": 10,
       "tag": "精緻料理",
       "desc": "結合泰式風味...\n\n午餐時間...",
       "images": [
@@ -736,6 +747,7 @@
       "id": "11",
       "category": "美食",
       "name": "Orbit Restaurant",
+      "order": 11,
       "tag": "海鮮自助",
       "desc": "飯店頂級海鮮 Buffet...\n\n晚餐就在飯店內...",
       "images": [
@@ -749,6 +761,7 @@
       "id": "12",
       "category": "玩樂",
       "name": "真理聖殿",
+      "order": 12,
       "tag": "木雕藝術",
       "desc": "全木造結構不含一顆釘子...\n\n除了參觀...",
       "images": [
@@ -762,6 +775,7 @@
       "id": "13",
       "category": "美食",
       "name": "Bay Bay Seafood",
+      "order": 13,
       "tag": "海鮮BBQ",
       "desc": "露天海景...\n\n晚餐來到中天海濱...",
       "images": [
@@ -775,6 +789,7 @@
       "id": "14",
       "category": "玩樂",
       "name": "Jomtien Market",
+      "order": 14,
       "tag": "地道夜市",
       "desc": "沿著海濱散步...\n\n吃飽後散步...",
       "images": [

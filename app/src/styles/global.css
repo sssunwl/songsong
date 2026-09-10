@@ -1739,3 +1739,84 @@ h3 {
   .guide-card { grid-template-columns: 1fr; }
   .guide-card-image { height: 190px; min-height: 190px; }
 }
+
+/* ── P4：年曆、月曆、請假攻略、家人檔期 ───────────────────────── */
+
+.home-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.year-switch { display: flex; gap: 6px; }
+.home-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr); gap: 32px; align-items: start; }
+@media (max-width: 900px) { .home-layout { grid-template-columns: 1fr; gap: 28px; } }
+
+.section-title { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin: 0 0 12px; font-weight: 600; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 24px 0 10px; }
+.section-head h2, .section-head h3 { margin: 0; }
+
+/* 年曆 */
+.year-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 20px; }
+@media (max-width: 1100px) { .year-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) { .year-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+.year-month h3 { font-size: 11px; letter-spacing: .1em; color: var(--ink2); margin: 0 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--rule-soft); font-weight: 600; }
+.year-weekdays, .year-cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+.year-weekdays span { font-size: 9px; color: var(--ink3); text-align: center; padding-bottom: 3px; }
+.year-cell { font-size: 10.5px; font-variant-numeric: tabular-nums; text-align: center; padding: 3px 0; border: 0; background: transparent; border-radius: 2px; color: var(--ink2); cursor: default; transition: background .12s, color .12s; }
+.year-cell:not(:disabled) { cursor: pointer; }
+.year-cell-empty { visibility: hidden; }
+.year-cell.is-weekend { color: var(--ink3); }
+.year-cell.is-holiday { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.year-cell.has-personal { box-shadow: inset 0 -2px 0 var(--warn); }
+.year-cell.is-highlight { background: var(--ink); color: var(--paper); font-weight: 600; }
+.year-cell:not(:disabled):hover { background: var(--ink); color: var(--paper); }
+
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--rule-soft); font-size: 12px; color: var(--ink2); }
+.legend-swatch { width: 14px; height: 14px; border-radius: 2px; display: inline-block; vertical-align: -2px; margin-right: 5px; }
+.legend-swatch.is-holiday { background: var(--accent-wash); border: 1px solid var(--accent); }
+.legend-swatch.has-personal { box-shadow: inset 0 -3px 0 var(--warn); border: 1px solid var(--rule); }
+.legend-swatch.is-highlight { background: var(--ink); }
+
+/* 請假攻略 */
+.window-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.window-row { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 14px; align-items: center; padding: 11px 8px 11px 0; border-bottom: 1px solid var(--rule-soft); cursor: default; transition: background .14s, padding-left .14s; }
+.window-row:hover, .window-row:focus-visible { background: var(--accent-wash); padding-left: 8px; outline: none; }
+.window-range { font-size: 12px; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.window-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.window-len { font-size: 13.5px; color: var(--ink); }
+.window-conflict { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--warn); }
+.window-cost { display: flex; gap: 10px; font-size: 11.5px; color: var(--ink3); white-space: nowrap; }
+.window-cost b { color: var(--accent); }
+.window-row.has-conflict .window-len { color: var(--ink2); }
+@media (max-width: 620px) { .window-row { grid-template-columns: 1fr auto; } .window-range { grid-column: 1 / -1; } }
+
+/* 月曆 */
+.month-calendar { margin-bottom: 14px; }
+.month-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px; }
+.month-weekdays span { font-size: 10px; color: var(--ink3); text-align: center; }
+.month-cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.month-cell { position: relative; min-height: 54px; display: flex; flex-direction: column; align-items: center; padding: 4px 2px 10px; border-radius: 4px; border: 1px solid transparent; font-variant-numeric: tabular-nums; }
+.month-cell-empty { visibility: hidden; }
+.month-day { font-size: 12px; color: var(--ink2); }
+.month-cell.is-holiday { background: var(--accent-wash); }
+.month-cell.is-holiday .month-day { color: var(--accent); font-weight: 600; }
+.month-cell.is-trip { outline: 1px solid var(--accent); }
+.month-holiday { font-size: 8.5px; line-height: 1.1; color: var(--accent); text-align: center; margin-top: 1px; }
+.month-bars { position: absolute; left: 3px; right: 3px; bottom: 3px; display: flex; flex-direction: column; gap: 1px; }
+.month-bar { height: 3px; border-radius: 2px; display: block; }
+.month-bar.bar-trip { background: var(--bt-transport); }
+.month-bar.bar-busy { background: var(--warn); }
+.month-bar.bar-free { background: var(--bt-sight); }
+.month-nav { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+
+/* 家人檔期 */
+.availability-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule-soft); }
+.availability-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule-soft); }
+.availability-kind { width: 4px; align-self: stretch; border-radius: 2px; flex: none; }
+.availability-kind.kind-trip { background: var(--bt-transport); }
+.availability-kind.kind-busy { background: var(--warn); }
+.availability-kind.kind-free { background: var(--bt-sight); }
+.availability-main { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.availability-main:hover .row-title { color: var(--accent); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-inline { flex-direction: row; align-items: center; gap: 8px; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid var(--rule); background: transparent; border-radius: 4px; color: var(--ink2); cursor: pointer; transition: .13s; }
+.icon-button:hover { border-color: var(--accent); color: var(--accent); }

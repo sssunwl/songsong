@@ -1,7 +1,7 @@
 import type { GuideItem } from '../types/trip';
 
 export const guideCsvColumns = [
-  'category', 'name', 'localName', 'tag', 'note', 'desc', 'imageUrl', 'showText',
+  'category', 'name', 'emoji', 'localName', 'tag', 'note', 'desc', 'imageUrl', 'showText',
   'buyable', 'priceAmount', 'priceCurrency', 'affiliateUrl', 'affiliatePlatform',
 ] as const;
 
@@ -14,6 +14,18 @@ export interface CsvPreviewRow {
   name: string;
   item?: GuideItem;
   error?: string;
+  warning?: string;
+}
+
+const emojiPattern = /(?:\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?)*)/gu;
+
+export function normalizeGuideName(value: string) {
+  return value.trim().normalize('NFKC').toLowerCase().replace(emojiPattern, '').trim();
+}
+
+export function splitGuideEmoji(value: string) {
+  const emojis = value.match(emojiPattern) ?? [];
+  return { name: value.replace(emojiPattern, '').trim(), emoji: emojis[0] };
 }
 
 export function parseCsv(text: string) {
@@ -45,7 +57,7 @@ function booleanValue(value: string) {
   throw new Error(`buyable「${value}」不是 true/false/1/0/是/否`);
 }
 
-export function previewGuideCsv(text: string, existing: GuideItem[]): CsvPreviewRow[] {
+export function previewGuideCsv(text: string, existing: GuideItem[], defaultCurrency = ''): CsvPreviewRow[] {
   let rows: string[][];
   try {
     rows = parseCsv(text);
@@ -58,13 +70,20 @@ export function previewGuideCsv(text: string, existing: GuideItem[]): CsvPreview
   const unknown = headers.filter((header) => header && !guideCsvColumns.includes(header as typeof guideCsvColumns[number]));
   if (unknown.length) return [{ row: 1, action: 'error', name: '', error: `不支援的欄位：${unknown.join('、')}` }];
 
+  const existingKeys = new Set(existing.map((item) => normalizeGuideName(item.name)));
+  const working = new Map(existing.map((item) => [normalizeGuideName(item.name), item]));
+  const firstRows = new Map<string, number>();
+  let nextOrder = existing.reduce((maximum, item) => Math.max(maximum, item.order ?? -1), -1) + 1;
+
   return rows.slice(1).map((values, index) => {
     const rowNumber = index + 2;
     const record = Object.fromEntries(headers.map((header, column) => [header, (values[column] ?? '').trim()]));
     const name = record.name ?? '';
     try {
       if (!name) throw new Error('name 不可留空');
-      const current = existing.find((item) => item.name === name);
+      const key = normalizeGuideName(name);
+      const current = working.get(key);
+      const firstRow = firstRows.get(key);
       const buyable = booleanValue(record.buyable ?? '');
       const amountText = record.priceAmount ?? '';
       const amount = amountText ? Number(amountText) : undefined;
@@ -78,6 +97,8 @@ export function previewGuideCsv(text: string, existing: GuideItem[]): CsvPreview
         id: current?.id ?? crypto.randomUUID(),
         category: record.category || current?.category || '',
         name,
+        emoji: record.emoji || current?.emoji,
+        order: current?.order ?? nextOrder,
         localName: record.localName || current?.localName,
         tag: record.tag || current?.tag,
         note: record.note || current?.note,
@@ -85,11 +106,20 @@ export function previewGuideCsv(text: string, existing: GuideItem[]): CsvPreview
         images: record.imageUrl ? [record.imageUrl] : current?.images ?? [],
         showText: record.showText || current?.showText,
         buyable: buyable ?? current?.buyable ?? false,
-        price: amount !== undefined ? { amount, currency: record.priceCurrency || current?.price?.currency || '' } : current?.price ?? null,
+        price: amount !== undefined ? { amount, currency: record.priceCurrency || current?.price?.currency || defaultCurrency } : current?.price ?? null,
         affiliate: affiliateUrl ? { url: affiliateUrl, platform, disclosure } : current?.affiliate ?? null,
         source: 'csv',
       };
-      return { row: rowNumber, action: current ? 'update' : 'new', name, item };
+      if (!current) nextOrder += 1;
+      working.set(key, item);
+      if (!firstRows.has(key)) firstRows.set(key, rowNumber);
+      return {
+        row: rowNumber,
+        action: existingKeys.has(key) ? 'update' : 'new',
+        name,
+        item,
+        ...(firstRow ? { warning: `第 ${rowNumber} 列與第 ${firstRow} 列同名；後列會覆蓋前列` } : {}),
+      };
     } catch (error) {
       return { row: rowNumber, action: 'error', name, error: (error as Error).message };
     }

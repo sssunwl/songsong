@@ -1,5 +1,5 @@
 import type { User } from 'firebase/auth';
-import { ArrowLeft, Check, FileSpreadsheet, Images, Pencil, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, Check, FileSpreadsheet, Images, Pencil, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CsvImportDialog } from '../components/guide/CsvImportDialog';
@@ -16,11 +16,18 @@ import {
   type DataSource,
 } from '../lib/db';
 import { uploadGuideImage } from '../lib/images';
+import { normalizeGuideName } from '../lib/csv';
 import type { GuideItem } from '../types/trip';
 import type { TripDocument } from '../types/legacy';
 
 function cleanTrip(trip: TripDocument) {
   return JSON.parse(JSON.stringify(trip)) as TripDocument;
+}
+
+function orderGuide(items: GuideItem[]) {
+  return items.map((item, index) => ({ item, index }))
+    .sort((a, b) => (a.item.order ?? a.index) - (b.item.order ?? b.index))
+    .map(({ item }) => item);
 }
 
 export function Guide({ user, authReady }: { user: User | null; authReady: boolean }) {
@@ -52,16 +59,18 @@ export function Guide({ user, authReady }: { user: User | null; authReady: boole
   useEffect(() => subscribeShopping(familyId, tripId, setChecked, () => setMessage('必買勾選暫時無法同步。')), [familyId, tripId]);
 
   const categories = useMemo(() => Array.from(new Set((trip?.guide ?? []).map((item) => item.category).filter(Boolean))), [trip]);
+  const guideItems = useMemo(() => orderGuide(trip?.guide ?? []), [trip]);
   const canEdit = authReady && isLeader && source === 'firestore';
 
   async function commitGuide(nextGuide: GuideItem[], success: string) {
     if (!trip || !user || !canEdit) throw new Error('沒有編輯權限。');
     setSaving(true); setMessage('');
     try {
-      const nextTrip = cleanTrip({ ...trip, guide: nextGuide });
+      const normalizedGuide = nextGuide.map((item, order) => ({ ...item, order }));
+      const nextTrip = cleanTrip({ ...trip, guide: normalizedGuide });
       const nextVersion = await saveTrip(familyId, tripId, nextTrip, trip.version, user.uid);
       setTrip({ ...nextTrip, version: nextVersion, updatedAt: Date.now(), updatedBy: user.uid });
-      setEditing(null); setCsvOpen(false);
+      setEditing(null); setCsvOpen(false); setImportOpen(false);
       setMessage(success);
     } catch (caught) {
       if (caught instanceof VersionConflictError) throw new Error('有人剛改過這趟行程，請重新載入後再試。');
@@ -71,18 +80,26 @@ export function Guide({ user, authReady }: { user: User | null; authReady: boole
 
   async function saveItem(item: GuideItem) {
     if (!trip) return;
-    const exists = trip.guide.some((current) => current.id === item.id);
-    const guide = exists ? trip.guide.map((current) => current.id === item.id ? item : current) : [...trip.guide, item];
+    const exists = guideItems.some((current) => current.id === item.id);
+    const guide = exists ? guideItems.map((current) => current.id === item.id ? item : current) : [...guideItems, item];
     await commitGuide(guide, exists ? '項目已更新。' : '項目已新增。');
   }
 
   async function importCsv(items: GuideItem[]) {
     if (!trip) return;
-    const byName = new Map(items.map((item) => [item.name, item]));
-    const existingNames = new Set(trip.guide.map((item) => item.name));
-    const guide = trip.guide.map((item) => byName.get(item.name) ?? item);
-    items.filter((item) => !existingNames.has(item.name)).forEach((item) => guide.push(item));
+    const byName = new Map(items.map((item) => [normalizeGuideName(item.name), item]));
+    const existingNames = new Set(guideItems.map((item) => normalizeGuideName(item.name)));
+    const guide = guideItems.map((item) => byName.get(normalizeGuideName(item.name)) ?? item);
+    items.filter((item) => !existingNames.has(normalizeGuideName(item.name))).forEach((item) => guide.push(item));
     await commitGuide(guide, `CSV 已寫入 ${items.length} 筆。`);
+  }
+
+  async function moveItem(index: number, direction: -1 | 1) {
+    const target = index + direction;
+    if (target < 0 || target >= guideItems.length) return;
+    const next = [...guideItems];
+    [next[index], next[target]] = [next[target], next[index]];
+    await commitGuide(next, '排序已更新。');
   }
 
   async function toggle(itemId: string) {
@@ -103,18 +120,18 @@ export function Guide({ user, authReady }: { user: User | null; authReady: boole
       {authReady && user && !isLeader && <p className="permission-note">你不是這個家庭的領隊；指南維持唯讀。</p>}
       {message && <p className="notice-banner" role="status">{message}</p>}
       <div className="guide-list">
-        {trip.guide.map((item) => <article className="guide-card" key={item.id}>
+        {guideItems.map((item, index) => <article className="guide-card" key={item.id}>
           {item.images[0] ? <img className="guide-card-image" src={item.images[0]} alt={item.name} /> : <div className="guide-card-image guide-card-placeholder"><Images aria-hidden /></div>}
-          <div className="guide-card-body"><p className="guide-category">{item.category || '未分類'}{item.tag && <span>{item.tag}</span>}</p><h2>{item.name}</h2>{item.localName && <p className="local-name">{item.localName}</p>}{item.note && <p className="guide-note">{item.note}</p>}{item.desc && <p className="guide-description">{item.desc}</p>}{item.showText && <p className="show-text">給店員看：<strong>{item.showText}</strong></p>}{item.price && <p className="guide-price mono">{item.price.currency} {item.price.amount.toLocaleString()}</p>}
+          <div className="guide-card-body"><p className="guide-category">{item.category || '未分類'}{item.tag && <span>{item.tag}</span>}</p><h2>{item.emoji && <span className="guide-emoji" aria-hidden>{item.emoji}</span>}{item.name}</h2>{item.localName && <p className="local-name">{item.localName}</p>}{item.note && <p className="guide-note">{item.note}</p>}{item.desc && <p className="guide-description">{item.desc}</p>}{item.showText && <p className="show-text">給店員看：<strong>{item.showText}</strong></p>}{item.price && <p className="guide-price mono">{item.price.currency} {item.price.amount.toLocaleString()}</p>}
             {item.buyable ? <label className="shopping-check"><input checked={Boolean(checked[item.id])} type="checkbox" onChange={() => void toggle(item.id)} /><span>{checked[item.id] ? <Check aria-hidden /> : null}已買到</span></label> : canEdit && <button className="text-button" type="button" onClick={() => void saveItem({ ...item, buyable: true, source: 'guide' }).catch((caught) => setMessage((caught as Error).message))}>一鍵轉為必買</button>}
             {item.affiliate && <div className="affiliate-box"><a className="primary-link" href={item.affiliate.url} target="_blank" rel="nofollow sponsored noreferrer">到 {item.affiliate.platform} 查看</a><p className="affiliate-disclosure">{affiliateDisclosure}</p></div>}
-            {canEdit && <div className="card-actions"><button type="button" onClick={() => setEditing(item)}><Pencil aria-hidden />編輯</button><button className="danger-text" type="button" onClick={() => { if (window.confirm(`確定刪除「${item.name}」？`)) void commitGuide(trip.guide.filter((current) => current.id !== item.id), '項目已刪除。').catch((caught) => setMessage((caught as Error).message)); }}><Trash2 aria-hidden />刪除</button></div>}
+            {canEdit && <div className="card-actions"><button aria-label={`上移 ${item.name}`} disabled={index === 0 || saving} type="button" onClick={() => void moveItem(index, -1).catch((caught) => setMessage((caught as Error).message))}><ArrowUp aria-hidden />上移</button><button aria-label={`下移 ${item.name}`} disabled={index === guideItems.length - 1 || saving} type="button" onClick={() => void moveItem(index, 1).catch((caught) => setMessage((caught as Error).message))}><ArrowDown aria-hidden />下移</button><button type="button" onClick={() => setEditing(item)}><Pencil aria-hidden />編輯</button><button className="danger-text" type="button" onClick={() => { if (window.confirm(`確定刪除「${item.name}」？`)) void commitGuide(guideItems.filter((current) => current.id !== item.id), '項目已刪除。').catch((caught) => setMessage((caught as Error).message)); }}><Trash2 aria-hidden />刪除</button></div>}
           </div>
         </article>)}
       </div>
       {editing && <GuideItemForm categories={categories} disabled={saving} initial={editing} onCancel={() => setEditing(null)} onSave={saveItem} onUpload={(file, item) => uploadGuideImage(familyId, tripId, item.id, item.images.length + 1, file)} />}
-      {csvOpen && <CsvImportDialog disabled={saving} guide={trip.guide} onClose={() => setCsvOpen(false)} onConfirm={importCsv} />}
-      {importOpen && <ImportBuyablesDialog currentGuide={trip.guide} currentTripId={tripId} disabled={saving} familyId={familyId} onClose={() => setImportOpen(false)} onImport={(items) => commitGuide([...trip.guide, ...items], `已從其他行程新增 ${items.length} 筆。`)} />}
+      {csvOpen && <CsvImportDialog defaultCurrency={trip.meta.currency} disabled={saving} guide={guideItems} onClose={() => setCsvOpen(false)} onConfirm={importCsv} />}
+      {importOpen && <ImportBuyablesDialog currentGuide={guideItems} currentTripId={tripId} disabled={saving} familyId={familyId} onClose={() => setImportOpen(false)} onImport={(items) => commitGuide([...guideItems, ...items], `已從其他行程新增 ${items.length} 筆。`)} />}
     </main>
   );
 }
