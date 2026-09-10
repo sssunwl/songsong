@@ -56,13 +56,24 @@ Codex 在 P3 誠實回報「第 3 條沒有親自走過 UI」。本期實測：�
 勾選框正常顯示，點選後 `families/sunlau/trips/busan2026/tools/shopping` 的
 `checked` 確實寫入 `{"ph01": "✓"}`。**該條驗收成立。**
 
+## 已部署（預覽環境）
+
+**https://songsong.sssunjp.workers.dev** —— 2026-09-10 部署，連正式 Firestore。
+公開但沒有對外公布，家人不知道這個網址。
+
+實測：深層路由 200、`/build/*` immutable、`index.html` no-cache、
+`holidays.json` 與舊圖一天、三個安全標頭都在、console 零錯誤。
+
+重新部署：`cd app && npm run deploy`
+
 ## 上線前還沒做的
 
 1. **App Check** —— 需要 SS 在 Console 註冊並提供 site key
 2. **舊站轉址** —— 刻意不做。`CLAUDE.md` 定的規矩是「新站驗收通過前不下線」，
    而轉址頁等於下線。要等 SS 決定切換的那一刻才做
-3. **部署** —— `songsong.sssuni.com` 的 DNS 與 Cloudflare 設定要 SS 做；
-   換 origin 後記得去 Firebase Authentication → Authorized domains 加新網址
+3. **切自訂網域** —— `songsong.sssuni.com` 的 DNS 與 Cloudflare 設定要 SS 做；
+   換 origin 後**務必**去 Firebase Authentication → Authorized domains 加新網址，
+   否則領隊登入會直接壞（sunhealth 踩過同一個坑）
 4. **iOS 剪貼簿實機測試** —— 只有 SS 做得到（SPEC 附錄 D13）。模擬器與桌面
    375px 都證明不了 iOS Safari 的 user-gesture 限制沒有被打斷
 
