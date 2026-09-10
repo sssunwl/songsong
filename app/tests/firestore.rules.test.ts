@@ -171,6 +171,11 @@ describe('家庭設定只有領隊能改，且只能改指定欄位', () => {
     await assertSucceeds(updateDoc(doc(db, 'families/sunlau'), { holidayCountries: ['HK', 'TW', 'JP'] }));
   });
 
+  it('領隊可以改家庭名稱', async () => {
+    const db = environment.authenticatedContext(leaderUid).firestore();
+    await assertSucceeds(updateDoc(doc(db, 'families/sunlau'), { name: 'Sun & Lau', shortName: 'SL' }));
+  });
+
   it('領隊不能改 leaders（不可自助升權）', async () => {
     const db = environment.authenticatedContext(leaderUid).firestore();
     await assertFails(updateDoc(doc(db, 'families/sunlau'), { leaders: [leaderUid, 'someone-else'] }));

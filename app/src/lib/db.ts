@@ -88,6 +88,7 @@ export async function getFamilyTrips(familyId: string): Promise<Loaded<TripSumma
       data: snapshot.docs.map((tripDoc) => ({
         id: tripDoc.id,
         meta: (tripDoc.data() as TripDocument).meta,
+        members: (tripDoc.data() as TripDocument).members,
       })),
       source: 'firestore',
     };
@@ -95,7 +96,7 @@ export async function getFamilyTrips(familyId: string): Promise<Loaded<TripSumma
     const local = await localData();
     if (!local) throw error;
     const trips = familyId === 'sunlau'
-      ? Object.entries(local.trips).map(([id, trip]) => ({ id, meta: trip.meta }))
+      ? Object.entries(local.trips).map(([id, trip]) => ({ id, meta: trip.meta, members: trip.members }))
       : [];
     return { data: trips, source: 'local' };
   }
@@ -275,6 +276,15 @@ export async function deleteAvailability(familyId: string, entryId: string) {
 
 export async function setHolidayCountries(familyId: string, codes: string[]) {
   await updateDoc(doc(db, 'families', familyId), { holidayCountries: codes });
+}
+
+/** 家庭設定。Rules 只放行 name / shortName / theme / members / holidayCountries，
+ *  leaders 不可從前端修改（避免有人把自己加成領隊）。 */
+export async function saveFamilySettings(
+  familyId: string,
+  patch: Partial<Pick<Family, 'name' | 'shortName' | 'members' | 'holidayCountries'>>,
+) {
+  await updateDoc(doc(db, 'families', familyId), { ...patch, updatedAt: Date.now() });
 }
 
 // ─────────────────────────────────────────────────────────────

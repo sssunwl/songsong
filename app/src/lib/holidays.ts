@@ -144,6 +144,53 @@ export function findWindows(
   return kept;
 }
 
+/** 原版 calendar.html 的完整日期格式：帶年份與星期 */
+export const fmtFull = (s: string) => {
+  const d = mkd(s);
+  return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}（${WD[wdIdx(d)]}）`;
+};
+
+/** 請假日期列表用：同年省略年份，跨年才補上，避免整串太長（原版行為） */
+export const fmtIn = (s: string, baseYear: number) => {
+  const d = mkd(s);
+  const head = d.getUTCFullYear() === baseYear ? '' : `${d.getUTCFullYear()}/`;
+  return `${head}${d.getUTCMonth() + 1}/${d.getUTCDate()}（${WD[wdIdx(d)]}）`;
+};
+
+/** 目的地在這段期間也放假 = 當地人潮多。原樣搬自 calendar.html 的 crowdOf */
+export function crowdOf(index: HolidayIndex, window: { from: string; to: string }, destinations: string[]) {
+  const out: { code: string; days: number }[] = [];
+  for (const code of destinations) {
+    let n = 0;
+    for (let d = mkd(window.from); d <= mkd(window.to); d = addDays(d, 1)) {
+      if (isHol(index, code, iso(d))) n++;
+    }
+    if (n) out.push({ code, days: n });
+  }
+  return out.sort((a, b) => b.days - a.days);
+}
+
+/**
+ * 三段式搜尋後合併：先找完全不用請假的，再找每人最多請 1 天的，
+ * 最後才是願意請假拉長的。原版 calendar.html 的 renderWins 就是這樣做，
+ * 因為「0 請假」的短窗口對多數人比「請 5 天的長窗口」更實用，
+ * 單靠 score 排序會把它們埋掉。
+ */
+export function findWindowsTiered(index: HolidayIndex, codes: string[], from: string, to: string) {
+  const zero = findWindows(index, codes, from, to, 0, 20);
+  const cheap = findWindows(index, codes, from, to, 1, 20);
+  const paid = findWindows(index, codes, from, to, 5, 14);
+  const seen = new Set<string>();
+  const merged: LeaveWindow[] = [];
+  for (const w of [...zero, ...cheap, ...paid]) {
+    const key = `${w.from}~${w.to}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(w);
+  }
+  return merged;
+}
+
 export const fmtDay = (s: string) => {
   const d = mkd(s);
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${WD[wdIdx(d)]}）`;

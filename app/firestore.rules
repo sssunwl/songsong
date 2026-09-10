@@ -12,7 +12,7 @@ service cloud.firestore {
       // 領隊只能改這兩個欄位；leaders 本身不可自助修改，避免有人把自己加進去
       allow update: if isLeader(fid)
                     && request.resource.data.diff(resource.data).affectedKeys()
-                         .hasOnly(['holidayCountries', 'members']);
+                         .hasOnly(['holidayCountries', 'members', 'name', 'shortName', 'theme', 'updatedAt']);
       allow create, delete: if false;
 
       // 家人檔期（SPEC §7.8）：家人免登入可登記與修改自己的檔期，
