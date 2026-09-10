@@ -1998,3 +1998,121 @@ h3 {
   .member-editor-row { grid-template-columns: auto 1fr auto; }
   .member-role-input { grid-column: 2 / 4; }
 }
+
+/* ── 行程頁改版：一次一天、摘要卡、浮動日期標籤、旅途小工具 ────── */
+
+/* 旅途小工具（舊站有、改版時掉了） */
+.live-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--rule-soft); border: 1px solid var(--rule-soft);
+  border-radius: 10px; overflow: hidden; margin: 18px 0 22px;
+}
+@media (max-width: 720px) { .live-bar { grid-template-columns: 1fr; } }
+.live-cell { background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.live-label { font-size: 11px; letter-spacing: .06em; color: var(--ink3); }
+.live-value { display: inline-flex; align-items: center; gap: 6px; font-size: 19px; font-weight: 600; color: var(--ink); }
+.live-sub { font-size: 11.5px; color: var(--ink3); }
+.convert-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+.convert-input { width: 5.5em; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; }
+.convert-out { font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.convert-quick { display: flex; gap: 5px; flex-wrap: wrap; }
+.convert-quick .chip { font-size: 11.5px; padding: 3px 9px; }
+
+/* 浮動日期標籤 */
+.day-tabs-float {
+  position: sticky; top: 8px; z-index: 20;
+  display: flex; gap: 6px; overflow-x: auto; padding: 8px;
+  margin: 0 -8px 20px; scrollbar-width: none;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+}
+.day-tabs-float::-webkit-scrollbar { display: none; }
+.day-tab-float {
+  flex: none; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 8px 13px; border-radius: 9px; border: 1px solid var(--rule-soft);
+  background: var(--surface); color: var(--ink2); cursor: pointer; font: inherit;
+  transition: .14s; position: relative;
+}
+.day-tab-float:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.day-tab-float[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.day-tab-num { font-size: 13px; font-weight: 600; }
+.day-tab-date { font-size: 10.5px; opacity: .8; }
+.day-tab-today { position: absolute; top: -6px; right: -6px; font-size: 9px; padding: 1px 5px; border-radius: 99px; background: var(--warn); color: #fff; }
+
+/* 單日視圖 */
+.day-view-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.day-view-head h2 { margin: 4px 0 0; font-size: 24px; }
+.day-view-head .day-highlight { margin: 6px 0 0; color: var(--ink2); font-size: 13.5px; }
+
+/* 摘要式行程卡 */
+.block-card {
+  border: 1px solid var(--rule-soft); border-left: 3px solid var(--block-color);
+  border-radius: 8px; background: var(--surface); overflow: hidden;
+  transition: border-color .14s, box-shadow .14s;
+}
+.block-card:hover { border-color: var(--rule); box-shadow: 0 2px 12px -6px var(--block-color); }
+.block-card.is-open { background: var(--surface-2); }
+.block-summary {
+  width: 100%; display: grid; grid-template-columns: 58px 1fr auto; gap: 12px;
+  align-items: start; padding: 12px 14px; background: none; border: 0;
+  text-align: left; color: inherit; font: inherit; cursor: pointer;
+}
+.block-summary:disabled { cursor: default; }
+.block-time { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.block-time time { font-size: 14px; font-weight: 600; color: var(--ink); }
+.block-time small { font-size: 10.5px; color: var(--ink3); }
+.block-head { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.block-type { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--block-color); font-weight: 600; }
+.block-type svg { width: 13px; height: 13px; }
+.block-title { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.block-summary-text {
+  font-size: 12.5px; color: var(--ink3); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.block-card.is-open .block-summary-text { display: none; }
+.block-warn-dot { font-size: 12px; }
+.block-chevron { color: var(--ink3); transition: transform .15s; margin-top: 3px; }
+.block-card.is-open .block-chevron { transform: rotate(180deg); }
+.block-detail { padding: 0 14px 14px 84px; display: grid; gap: 8px; }
+@media (max-width: 560px) { .block-detail { padding-left: 14px; } }
+.block-place-row { display: flex; align-items: center; gap: 8px; }
+
+/* ── Hero 收斂 + 行程頁配色 ─────────────────────────────────────
+   原本 hero 最小 420px，在手機上等於整個第一屏都是圖，
+   要捲很久才看到今天的行程——旅途中打開最想先看到的就是行程。 */
+.trip-hero {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+  position: relative;
+}
+.trip-hero-copy { padding: clamp(1.4rem, 4vw, 3rem) 5vw 1.6rem; }
+.trip-hero-copy h1 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); }
+.trip-hero-media { min-height: 150px; max-height: 240px; }
+@media (max-width: 700px) {
+  .trip-hero { grid-template-columns: 1fr; }
+  /* min-height 在 grid 裡會贏過 max-height，要一起壓掉 */
+  .trip-hero-media { min-height: 0; height: 130px; max-height: 130px; order: -1; }
+  /* 手機上單欄，flex-end 會把文字推到底、上面留一大片空白 */
+  /* 別處有一條 min-height: 330px，內容只有 ~153px，會留一大片空白 */
+  .trip-hero-copy { justify-content: flex-start; padding: 1.1rem 5vw 1.2rem; gap: 2px; min-height: 0; }
+  .trip-hero-copy h1 { margin: 2px 0 4px; }
+  .trip-hero-copy > * { margin-block: 0; }
+  .trip-hero-copy .trip-subtitle, .trip-hero-copy .trip-dates { margin-top: 2px; }
+  .trip-hero-copy .text-link { margin-top: 8px; }
+}
+
+/* 每種積木的顏色在單日視圖裡撐起節奏——底色淡、左緣濃，
+   一眼掃過去就分得出「吃／走／買／坐車」。 */
+.block-list { display: grid; gap: 8px; }
+.block-card { position: relative; }
+.block-card::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: var(--block-color);
+}
+.block-card { border-left-width: 0; padding-left: 3px; }
+.block-type { letter-spacing: .04em; }
+.day-view-head h2 {
+  background: linear-gradient(95deg, var(--ink) 30%, var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}

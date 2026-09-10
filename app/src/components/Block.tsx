@@ -14,7 +14,9 @@ import {
   Utensils,
   type LucideIcon,
 } from 'lucide-react';
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { ChevronDown, Volume2 } from 'lucide-react';
+import { speakLocal } from '../lib/liveInfo';
 import type { Block as BlockData, BlockType } from '../types/trip';
 
 const affiliateDisclosure = '透過此連結購買，我可能獲得少量回饋，價格不變';
@@ -33,44 +35,96 @@ const blockMeta: Record<BlockType, { label: string; icon: LucideIcon }> = {
   note: { label: '備註', icon: StickyNote },
 };
 
-export function Block({ block }: { block: BlockData }) {
+/** 一行摘要：有描述就取第一句，沒有就用地點。行程表上一眼掃過去要看得完。 */
+function summarize(block: BlockData) {
+  const first = block.desc?.split(/(?<=[。！？!?])\s*/)[0]?.trim();
+  if (first && first.length <= 42) return first;
+  if (first) return `${first.slice(0, 40)}…`;
+  return block.place?.name ?? '';
+}
+
+export function Block({ block, speechLang, defaultOpen = false }: {
+  block: BlockData;
+  speechLang?: string;
+  defaultOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
   const meta = blockMeta[block.type];
   const Icon = meta.icon;
   const style = { '--block-color': `var(--bt-${block.type})` } as CSSProperties;
+  const summary = summarize(block);
+  // 有細節才值得展開；只有標題的積木不要放一個永遠空的箭頭
+  const hasDetail = Boolean(
+    block.desc || block.place || block.warn || block.groups?.length || block.affiliate?.url,
+  );
+  const end = (() => {
+    if (!block.durationMin) return '';
+    const [h, m] = block.time.split(':').map(Number);
+    if (Number.isNaN(h)) return '';
+    const t = h * 60 + m + block.durationMin;
+    return `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  })();
 
   return (
-    <article className="block-card" style={style}>
-      <time className="block-time" dateTime={block.time}>{block.time}</time>
-      <div>
-        <span className="block-type"><Icon aria-hidden />{meta.label}</span>
-        <h3>{block.title}</h3>
-        {block.desc && <p className="block-description">{block.desc}</p>}
-        {block.place && (
-          <a
-            className="block-place"
-            href={block.place.mapUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MapPin aria-hidden />
-            <span>
-              {block.place.name}
-              {block.place.localName && <span className="local-name">{block.place.localName}</span>}
-            </span>
-          </a>
-        )}
-        {block.warn && (
-          <p className="block-warning"><TriangleAlert aria-hidden />{block.warn}</p>
-        )}
-        {block.groups && block.groups.length > 0 && (
-          <ul className="split-groups">
-            {block.groups.map((group) => (
-              <li key={group.label}><strong>{group.label}</strong>：{group.desc}</li>
-            ))}
-          </ul>
-        )}
-        {block.affiliate?.url && <div className="affiliate-box"><a className="text-link" href={block.affiliate.url} target="_blank" rel="nofollow sponsored noreferrer">到 {block.affiliate.platform} 查看</a><p className="affiliate-disclosure">{affiliateDisclosure}</p></div>}
-      </div>
+    <article className={`block-card${open ? ' is-open' : ''}`} style={style}>
+      <button
+        className="block-summary"
+        type="button"
+        aria-expanded={hasDetail ? open : undefined}
+        onClick={hasDetail ? () => setOpen((v) => !v) : undefined}
+        disabled={!hasDetail}
+      >
+        <span className="block-time">
+          <time dateTime={block.time}>{block.time || '—'}</time>
+          {end && <small>→{end}</small>}
+        </span>
+        <span className="block-head">
+          <span className="block-type"><Icon aria-hidden />{meta.label}</span>
+          <span className="block-title">{block.title}</span>
+          {summary && <span className="block-summary-text">{summary}</span>}
+          {block.warn && !open && <span className="block-warn-dot" title={block.warn}>⚠️</span>}
+        </span>
+        {hasDetail && <ChevronDown className="block-chevron" size={16} aria-hidden />}
+      </button>
+
+      {open && (
+        <div className="block-detail">
+          {block.desc && <p className="block-description">{block.desc}</p>}
+          {block.place && (
+            <div className="block-place-row">
+              <a className="block-place" href={block.place.mapUrl} target="_blank" rel="noreferrer">
+                <MapPin aria-hidden />
+                <span>
+                  {block.place.name}
+                  {block.place.localName && <span className="local-name">{block.place.localName}</span>}
+                </span>
+              </a>
+              {block.place.localName && speechLang && (
+                <button className="icon-button" type="button" aria-label="唸出當地語言"
+                  onClick={() => speakLocal(block.place!.localName!, speechLang)}>
+                  <Volume2 size={14} aria-hidden />
+                </button>
+              )}
+            </div>
+          )}
+          {block.warn && <p className="block-warning"><TriangleAlert aria-hidden />{block.warn}</p>}
+          {block.groups && block.groups.length > 0 && (
+            <ul className="split-groups">
+              {block.groups.map((group) => (
+                <li key={group.label}><strong>{group.label}</strong>：{group.desc}</li>
+              ))}
+            </ul>
+          )}
+          {block.affiliate?.url && (
+            <div className="affiliate-box">
+              <a className="text-link" href={block.affiliate.url} target="_blank" rel="nofollow sponsored noreferrer">
+                到 {block.affiliate.platform} 查看
+              </a>
+              <p className="affiliate-disclosure">{affiliateDisclosure}</p>
+            </div>
+          )}
+        </div>
+      )}
     </article>
   );
 }
