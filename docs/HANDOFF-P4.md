@@ -72,7 +72,7 @@ order?: number;    // 「排序依領隊自己排」需要可排序欄位
 - 互動：hover 月份高亮該月、hover 攻略卡時年曆同步高亮該區間
 
 `holidays.json` 要複製一份進 `app/public/`（跟 P3 的 `copy-assets.mjs` 同一個
-prebuild 步驟處理），**唯一來源仍是 `SoSolsunday/docs/data/holidays.json`，不要在這裡改資料**。
+prebuild 步驟處理），**唯一來源仍是 `offdayz/docs/data/holidays.json`，不要在這裡改資料**。
 
 ---
 
