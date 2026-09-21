@@ -2,7 +2,9 @@ import { ArrowLeft } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { DayList } from '../components/DayList';
+import { DayView } from '../components/trip/DayView';
+import { LiveInfoBar } from '../components/trip/LiveInfoBar';
+import { speechLangFor } from '../lib/liveInfo';
 import { MemberList } from '../components/MemberList';
 import { TripHeader } from '../components/TripHeader';
 import { TripMeta } from '../components/TripMeta';
@@ -43,6 +45,8 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
     return () => { active = false; };
   }, [family, tripId, user, loadKey]);
 
+  const [activeDay, setActiveDay] = useState<string>('');
+
   const todayDayId = useMemo(() => {
     if (!trip) return undefined;
     const today = localIsoDate();
@@ -50,10 +54,11 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
     return trip.days.find((day) => day.date === today)?.id;
   }, [trip]);
 
+  // 旅途中預設打開「今天」，其餘時候打開第一天
   useEffect(() => {
-    if (!todayDayId) return;
-    requestAnimationFrame(() => document.getElementById(todayDayId)?.scrollIntoView({ block: 'start' }));
-  }, [todayDayId]);
+    if (!trip) return;
+    setActiveDay((current) => current || todayDayId || trip.days[0]?.id || '');
+  }, [trip, todayDayId]);
 
   if (trip === undefined) return <main className="page"><p className="loading">正在載入行程…</p></main>;
   if (trip === null) {
@@ -66,6 +71,14 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
       </main>
     );
   }
+
+  // 行程有明確設定語言就用它；舊資料沒有才從國家城市推
+  const speechLang = trip.meta.phraseLang ?? speechLangFor(trip.meta.country ?? '', trip.meta.city ?? '');
+  const quickAmounts = trip.meta.currency === 'KRW' ? [1000, 10000, 50000]
+    : trip.meta.currency === 'JPY' ? [500, 1000, 5000]
+    : trip.meta.currency === 'TWD' ? [100, 500, 1000]
+    : trip.meta.currency === 'THB' ? [100, 500, 1000]
+    : [100, 500, 1000];
 
   return (
     <main>
@@ -81,11 +94,38 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
           {authReady && isLeader && <Link className="primary-link" to={`/f/${family}/t/${tripId}/edit`}>編輯行程</Link>}
         </div>
         {authReady && user && !isLeader && <p className="permission-note">你不是這個家庭的領隊。</p>}
+        <LiveInfoBar
+          city={trip.meta.city}
+          coords={trip.meta.coords}
+          currency={trip.meta.currency}
+          speechLang={speechLang}
+          quickAmounts={quickAmounts}
+          phrases={trip.meta.phrases}
+          phraseLabel={trip.meta.phraseLabel}
+        />
+
+        <nav className="day-tabs-float" aria-label="日期">
+          {trip.days.map((day, i) => (
+            <button
+              type="button"
+              key={day.id}
+              className="day-tab-float"
+              aria-current={day.id === activeDay}
+              onClick={() => setActiveDay(day.id)}
+            >
+              <span className="day-tab-num">Day {i + 1}</span>
+              <span className="day-tab-date trip-code">{day.date.slice(5).replace('-', '/')}</span>
+              {day.id === todayDayId && <span className="day-tab-today">今天</span>}
+            </button>
+          ))}
+        </nav>
+
+        {activeDay && <DayView trip={trip} dayId={activeDay} speechLang={speechLang} />}
+
         <section className="member-section" aria-labelledby="travelers-heading">
           <h2 id="travelers-heading">同行成員</h2>
           <MemberList members={trip.members} />
         </section>
-        <DayList trip={trip} initialDayId={todayDayId} />
         <TripMeta trip={trip} />
       </div>
     </main>

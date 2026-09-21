@@ -155,7 +155,7 @@ users/{uid}/events/{eventId}                站長個人行程
 ### 7.1 我的首頁 `/`
 
 - **年曆**：12 個月網格，一眼看完整年
-- **假期上色**：香港、台灣（沿用 `holidays.json`，唯一來源仍是 `SoSolsunday/docs/data/holidays.json`）
+- **假期上色**：香港、台灣（沿用 `holidays.json`，唯一來源仍是 `offdayz/docs/data/holidays.json`）
 - **請假攻略**：直接沿用現行 `calendar.html` 的 `findWindows()` 演算法 —— 這段已經寫好且驗過，**不要重寫**，只搬進新框架
 - **個人行程**：登入後疊在年曆上（點日期新增/編輯），顏色與假期區隔
 - **快速入口**：我的家庭、進行中/即將出發的行程
@@ -380,7 +380,7 @@ users/{uid}/events/{eventId}                站長個人行程
 | 圖片 | Firebase Storage（Phase 3） | 免費 5GB |
 | 短連結解析 | Cloudflare Worker（約 40 行） | 免費額度 10 萬 req/日 |
 | 部署 | Cloudflare Workers + Static Assets → `songsong.sssuni.com` | 沿用 sunhealth／siksik／setgo 已驗過的 `wrangler.jsonc` 模式 |
-| 假期資料 | `holidays.json` 副本 | 唯一來源仍是 `SoSolsunday/docs/data/holidays.json` |
+| 假期資料 | `holidays.json` 副本 | 唯一來源仍是 `offdayz/docs/data/holidays.json` |
 
 ---
 
@@ -430,7 +430,7 @@ P2 是價值分水嶺 —— **P1 沒做完不要碰 P2；P2 沒做完不要碰 
 4. **Firestore Rules** 是這次唯一的真安全邊界。團員免登入寫入必須逐欄位白名單，否則等於公開可寫資料庫。上線前要用 Firebase Rules 模擬器測過。
    **2026-09-08 已處理**：當日實測發現規則完全開放（未認證即可讀取全部資料、寫入未被擋），同日寫好過渡版 `firestore.rules` 並由 SS 在 Console 發布。發布後複驗四項全數通過：任意路徑讀取／寫入被擋、舊站需要的讀取仍通、既有記帳不可竄改。P1 的 `app/firestore.rules` 上線後取代它。
 5. **lucide icon 崩潰**：現行 `shared/app.js` 用 `<span>` 外殼包 lucide 以避免 React `removeChild` 崩潰。新版改用 `lucide-react` 元件即可根治，但別忘了這個坑存在過。
-6. **holidays.json 是副本**，改資料要回 `SoSolsunday/docs/data/holidays.json` 改，不要在這裡改。
+6. **holidays.json 是副本**，改資料要回 `offdayz/docs/data/holidays.json` 改，不要在這裡改。
 7. **Firebase 免費額度**：Firestore 免費層每日 5 萬讀。整份行程存一個 doc 正是為了省讀取次數。編輯器要注意別在 `onSnapshot` 迴圈裡重複觸發寫入。
 8. **舊網址**已經傳給家人，轉址頁不可少。
 9. **P1 埋下的 Firestore 靜默 fallback（P2 開工第一件事就是拆掉）**：P1 的 `app/src/lib/db.ts` 在讀 Firestore 失敗時會 `catch {}` 然後改用版控裡的 `migration/out/*.json`。P1 未執行 import、需要畫面跑得起來，這在當下合理；但一旦 P2 開始寫入，**權限錯誤或斷線會被無聲吞掉並顯示過期的打包資料**，領隊會以為自己的修改消失了，或把舊資料當成現況。P2 必須改成：讀取失敗就明確報錯，fallback 只在開發模式下啟用且畫面上要有明顯標示。
@@ -590,3 +590,81 @@ P3 派工單寫「保持欄位白名單」，但 `families/{fid}/trips/{tid}` �
 P3 派工單的驗收第 1 條寫「在手機上按複製、貼進輸入框」，但 Firebase Emulator 與桌面 375px 版面**都證明不了** iOS Safari 的 user-gesture 限制沒有被打斷。
 
 **這條驗收改成人工項目，由 SS 在 iPhone Safari 實機做一次**，不要求 Codex 交付。桌面 375px 只驗版面，不等於驗剪貼簿。
+
+---
+
+## 附錄 E：個人行程的 schema（2026-09-10 補）
+
+SPEC §7.1 只寫了個人行程存在 `users/{uid}/events/{eventId}`，**沒有定義欄位**。
+P4 實作時只能自己發明，結果是一個 `title?` / `label?` / `name?` 三選一、
+`date?` / `from?` / `to?` / `startDate?` / `endDate?` 五選二、外加巢狀 `meta?`
+的寬鬆型別——什麼都接受等於什麼都沒定義，讀取端每處都要寫一串 `??` 兜底。
+
+**定死如下，不要再放寬**：
+
+```ts
+export interface PersonalEvent {
+  id: string;
+  title: string;                    // 必填，就叫 title，不要 label／name
+  from: string;                     // ISO 日期，必填
+  to: string;                       // ISO 日期，單日事件就等於 from
+  allDay: boolean;                  // false 時才看 startTime／endTime
+  startTime?: string;               // "09:30"
+  endTime?: string;
+  kind: 'work' | 'personal' | 'travel' | 'block';
+  note?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+```
+
+- **不要巢狀 `meta`**。個人行程是扁平的一件事，不是行程文件
+- `kind` 的 `block` 是「這段不要排旅行」——首頁年曆上與請假攻略交叉比對時，
+  `block` 與 `work` 視為不可用，`personal` 與 `travel` 只標示不擋
+- 一天多筆就是多個 document，不要在單一 document 裡塞陣列
+
+---
+
+## 附錄 F：第二輪回饋（2026-09-12）
+
+### F1 請假攻略改成「一排小日曆」
+SS 指定參考 UGO「打工仔請假攻略」圖：一個窗口一排，每天一格小日曆，放假紅、請假橘，旁邊標「請 X 放 Y」。
+- **格子顏色讀 `findWindows` 的 `leave[code].dates`**，不另外重算 `isOff`，保證格子與「請 N 天」對得上
+- 「請 X」的 X 是 `worst`（請最多那一地要請幾天）；0 天顯示「免請假 放 N」
+- 勾兩地以上、只有部分地區要請時，格子底下寫「台請」「港請」
+- 左邊標月份＋連假名稱（`lib/leaveTiles.ts` 把「農曆年初二」「春節」收成「農曆新年」）
+- **小日曆下面保留 calendar.html 的完整資訊**（完整日期、逐地請哪幾天、誰不在、目的地人潮）。9/10 那輪 SS 才要求回到原版資訊密度，不要為了好看再砍掉
+- 排序：人不齊的仍往後排（§7.8）；**人數相同時依日期先後**。P4 移植時寫成「依 score 排」，但 calendar.html 原版 `renderWins` 最後是按 `from` 排列——score 只用來挑窗口。小日曆一排排往下看，日期跳來跳去很難讀，已修正
+
+### F2 學校假期
+**問題**：家裡有老師（Justin，香港紅十字會醫院學校）和學生（Han），他們請不了假，只能在學校放假時出門。公眾假期算不出這件事——學校長假比公眾假期長得多，而且每間學校自己訂。
+
+**資料放 `app/public/school-calendars.json`，不放 Firestore**：
+- 校曆是公開事實，而家庭頁本來就公開；放靜態檔可以進版控、可以寫測試跟 `holidays.json` 交叉核對
+- 一間學校一筆：`years[].closures[]`（from / to / label / kind）＋ `links.{familyId}[]`（memberId + role）
+- `kind`：`break` 學校長假、`public` 公眾假期、`school` 學校自訂（發展日、自決假期）
+- **只記校曆表上灰底的日子**。週六日一律視為不用上課（香港學校五天制）
+- **校曆沒涵蓋的日子一律當「不知道」**，不下判斷、不顯示「要上課幾天」
+- 教職員的「新學年會議開始」記在 `markers`，目前只存不顯示
+
+**顯示**：
+- 首頁年曆與家庭月曆：「🏫 香港學校假期」開關（預設開），格子頂端一條紫線，tooltip 寫學校、假期名、誰
+- 請假攻略每張卡：「Justin（老師）學校要上課 N 天（日期）」或「整段學校放假」
+- **目前只標示，不影響窗口排序**。要不要把「要上課」算成跟檔期衝突一樣往後排，等 SS 用過再決定
+
+**轉錄的防錯**：`tests/schools.test.ts` 檢查標成 `public` 的日子香港真的放假、學年內平日的香港公眾假期校曆一定也放假。人工看截圖最容易抄錯日期，這兩條會抓到。
+
+**待補**：Han 的學校校曆（SS 還沒提供）。
+
+### F3 主題色
+- 家庭：`families/{fid}.theme` 新增 `preset`、`accent2`（舊的 `accent`、`bg` 保留）。家庭設定可選 8 組預設色。Rules 原本就放行 `theme`，不用改
+- 行程：`meta.theme?: { preset, accent, accent2 }`，**沒設就依目的地自動配色**（韓國海洋藍、泰國芒果橘沿用舊站配色；日本櫻花、台灣抹茶…）。編輯器頂部「主題色」可改，選「自動」會刪掉這個欄位（不寫 `undefined`，Firestore 不收）
+- 資料只存兩個顏色。深色模式與文字對比由 CSS `.themed` 用 `color-mix` 推算，不存第二套
+- 家庭頁改成主題色大橫幅＋成員頭像；行程卡每張用自己那趟的主題色；首頁「我的家庭」卡也跟家庭色
+- 2026-09-12 已把 sunlau 設為湖水青、mok 設為葡萄紫（`scripts/write-production-2026-09-12-themes.ts`）
+
+### F4 出發倒數補回
+舊站有、改版時掉了（§7.7 本來就要求）。行程頁 hero 與家庭頁行程卡顯示「還有 N 天出發／旅程進行中 · Day N」。日期以使用者所在地的今天計算（`lib/tripDates.ts`）。
+
+### F5 Mok 家成員
+2026-09-12 寫入 9 位：秀 燕 萍 七 寧 婷 婷仔 B Sun；曼谷 2026 同行 8 位（燕不去）。成員 id 用粵拼（sau / yin / ping / chat / ning / ting / tingjai / b / sun），之後改顯示名不影響檔期與記帳引用。

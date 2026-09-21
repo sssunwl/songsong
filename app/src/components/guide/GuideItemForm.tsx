@@ -55,7 +55,7 @@ export function GuideItemForm({ initial, categories, disabled, onCancel, onSave,
       <form className="editor-dialog guide-form" onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="guide-form-title">
         <header><div><p className="eyebrow">指南項目</p><h2 id="guide-form-title">{initial.name ? '編輯項目' : '新增項目'}</h2></div><button className="sheet-close" aria-label="關閉" type="button" onClick={onCancel}><X aria-hidden /></button></header>
         <div className="emoji-picker" aria-label="名稱 emoji">
-          <span>名稱 emoji</span>{emojis.map((emoji) => <button type="button" key={emoji} onClick={() => patch({ name: `${emoji} ${item.name.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '')}`.trim() })}>{emoji}</button>)}
+          <span>名稱 emoji</span>{emojis.map((emoji) => <button aria-pressed={item.emoji === emoji} type="button" key={emoji} onClick={() => patch({ emoji })}>{emoji}</button>)}<button aria-label="清除 emoji" aria-pressed={!item.emoji} type="button" onClick={() => patch({ emoji: undefined })}>×</button>
         </div>
         <div className="field-row">
           <label className="editor-field"><span>分類（可自由輸入）</span><input list="guide-categories" value={item.category} onChange={(event) => patch({ category: event.target.value })} /><datalist id="guide-categories">{categories.map((category) => <option key={category} value={category} />)}</datalist></label>

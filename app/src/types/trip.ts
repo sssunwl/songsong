@@ -73,6 +73,8 @@ export interface GuideItem {
   id: string;
   category: string;
   name: string;
+  emoji?: string;
+  order?: number;
   localName?: string;
   tag?: string;
   note?: string;
@@ -85,6 +87,17 @@ export interface GuideItem {
   source: 'manual' | 'csv' | 'guide' | 'legacy';
 }
 
+/**
+ * 旅途常用語。舊站欄位叫 ko（只有韓文），這裡正規化成 local，
+ * 泰文、日文行程才用得同一套結構。
+ */
+export interface Phrase {
+  category: string;   // 基本／餐廳／購物／藥局／交通／緊急
+  local: string;      // 當地語言原文，給店員看、給語音唸
+  roman?: string;     // 拼音
+  zh: string;         // 中文意思
+}
+
 export interface Trip {
   meta: {
     title: string; subtitle: string;
@@ -95,6 +108,9 @@ export interface Trip {
     heroImg?: string; photosUrl?: string;
     emergency: { label: string; phone: string }[];
     status: 'draft' | 'upcoming' | 'live' | 'past';
+    phrases?: Phrase[];
+    phraseLang?: string;   // 語音合成用，如 ko-KR / th-TH
+    phraseLabel?: string;  // 顯示用，如「韓文」
   };
   members: TripMember[];
   days: Day[];
@@ -116,6 +132,24 @@ export interface AvailabilityEntry {
   createdBy: string;
   createdAt: number;
 }
+
+export interface PersonalEvent {
+  id: string;
+  title: string;                    // 必填，就叫 title
+  from: string;                     // ISO 日期
+  to: string;                       // ISO 日期；單日事件等於 from
+  allDay: boolean;
+  startTime?: string;               // "09:30"，allDay=false 時才看
+  endTime?: string;
+  kind: PersonalEventKind;
+  note?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+// block =「這段不要排旅行」。與 work 一樣，在請假攻略交叉比對時視為不可用。
+export type PersonalEventKind = 'work' | 'personal' | 'travel' | 'block';
+export const PERSONAL_EVENT_BLOCKING: PersonalEventKind[] = ['work', 'block'];
 
 export interface Family {
   id: string; name: string; shortName: string;

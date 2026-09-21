@@ -37,6 +37,7 @@ type LegacyGuideItem = LegacyRecord & {
   id: string | number;
   category?: string;
   name?: string;
+  emoji?: string;
   localName?: string;
   tag?: string;
   note?: string;
@@ -65,6 +66,10 @@ type LegacySource = {
   TRIP_EMERGENCY?: { label: string; phone: string }[];
   TRIP_FLIGHTS?: LegacyRecord[];
   TRIP_ACCOMMODATION?: LegacyRecord;
+  // 舊站欄位叫 ko（只支援韓文）。遷移時正規化成 local，泰文、日文行程才能共用同一套結構
+  TRIP_PHRASES?: { category: string; ko?: string; local?: string; roman?: string; zh: string }[];
+  TRIP_PHRASE_LANG?: string;
+  TRIP_PHRASES_LABEL?: string;
   MEMBERS: TripMember[];
   ITINERARY: LegacyDay[];
   GUIDE_ITEMS?: LegacyGuideItem[];
@@ -92,6 +97,10 @@ const exportNames = [
   'TRIP_EMERGENCY',
   'TRIP_FLIGHTS',
   'TRIP_ACCOMMODATION',
+  // 2026-09-10 補：初版漏了這三個，釜山 28 句常用語在遷移時整批遺失
+  'TRIP_PHRASES',
+  'TRIP_PHRASE_LANG',
+  'TRIP_PHRASES_LABEL',
   'MEMBERS',
   'ITINERARY',
   'GUIDE_ITEMS',
@@ -197,7 +206,7 @@ function imageUrls(value: unknown): string[] {
   return [];
 }
 
-function transformGuide(item: LegacyGuideItem): GuideItem {
+function transformGuide(item: LegacyGuideItem, order: number): GuideItem {
   const descriptions = [item.desc, item.desc_1, item.desc_2].filter(Boolean) as string[];
   const images = Array.from(new Set([
     ...imageUrls(item.image),
@@ -210,6 +219,8 @@ function transformGuide(item: LegacyGuideItem): GuideItem {
     id: String(item.id),
     category: item.category ?? '',
     name: item.name ?? '',
+    ...(item.emoji ? { emoji: item.emoji } : {}),
+    order,
     ...(item.localName ? { localName: item.localName } : {}),
     ...(item.tag ? { tag: item.tag } : {}),
     ...(item.note ? { note: item.note } : {}),
@@ -285,6 +296,18 @@ function transform(source: LegacySource): TripDocument {
       status: 'past',
       ...(source.TRIP_FLIGHTS ? { flights: source.TRIP_FLIGHTS } : {}),
       ...(source.TRIP_ACCOMMODATION ? { accommodation: source.TRIP_ACCOMMODATION } : {}),
+      ...(source.TRIP_PHRASES?.length
+        ? {
+            phrases: source.TRIP_PHRASES.map((phrase) => ({
+              category: phrase.category,
+              local: phrase.local ?? phrase.ko ?? '',
+              ...(phrase.roman ? { roman: phrase.roman } : {}),
+              zh: phrase.zh,
+            })),
+          }
+        : {}),
+      ...(source.TRIP_PHRASE_LANG ? { phraseLang: source.TRIP_PHRASE_LANG } : {}),
+      ...(source.TRIP_PHRASES_LABEL ? { phraseLabel: source.TRIP_PHRASES_LABEL } : {}),
     },
     members: source.MEMBERS,
     days,

@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { getFamilyTrips, getTrip } from '../../lib/db';
+import { normalizeGuideName } from '../../lib/csv';
 import type { GuideItem } from '../../types/trip';
 import type { TripSummary } from '../../types/legacy';
 
@@ -21,9 +22,15 @@ export function ImportBuyablesDialog({ familyId, currentTripId, currentGuide, di
     try {
       const loaded = await getTrip(familyId, selected);
       const source = loaded.data?.guide.filter((item) => item.buyable) ?? [];
-      const names = new Set(currentGuide.map((item) => item.name));
-      const skipped = source.filter((item) => names.has(item.name)).map((item) => item.name);
-      const additions = source.filter((item) => !names.has(item.name)).map((item) => ({ ...item, id: crypto.randomUUID(), source: 'guide' as const }));
+      const names = new Set(currentGuide.map((item) => normalizeGuideName(item.name)));
+      const skipped = source.filter((item) => names.has(normalizeGuideName(item.name))).map((item) => item.name);
+      const additions = source.filter((item) => !names.has(normalizeGuideName(item.name))).map((item) => ({
+        id: crypto.randomUUID(), category: item.category, name: item.name, emoji: item.emoji,
+        tag: item.tag, note: item.note, desc: item.desc, images: [...item.images], buyable: true,
+        price: item.price ? { ...item.price } : null,
+        affiliate: item.affiliate ? { ...item.affiliate } : null,
+        source: 'guide' as const,
+      }));
       if (additions.length) await onImport(additions);
       setResult(`已新增 ${additions.length} 筆。${skipped.length ? `跳過重名：${skipped.join('、')}` : '沒有重名項目。'}`);
     } catch (caught) { setError((caught as Error).message || '匯入失敗。'); }

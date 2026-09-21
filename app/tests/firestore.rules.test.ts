@@ -116,6 +116,77 @@ describe('P2 Firestore rules', () => {
 
 // 舊站（sssunwl.github.io/SunFamilyTrip）仍在線上，家人還在用它記帳／留言／
 // 勾必買。這組測試確保新規則部署後不會把舊站打死，同時真的有收緊。
+describe('家人檔期 availability', () => {
+  const leaderUid = 'iFT5Ppx7EPcJoSA13DUN2mWaIGu2';
+  const valid = {
+    memberIds: ['lam'], from: '2027-02-04', to: '2027-02-14',
+    kind: 'trip', label: '沖繩 · 自己先去', createdBy: 'guest', createdAt: 1757300000000,
+  };
+
+  it('家人免登入可以登記檔期', async () => {
+    const db = environment.unauthenticatedContext().firestore();
+    await assertSucceeds(setDoc(doc(db, 'families/sunlau/availability/a1'), valid));
+  });
+
+  it('白名單外的欄位被擋', async () => {
+    const db = environment.unauthenticatedContext().firestore();
+    await assertFails(setDoc(doc(db, 'families/sunlau/availability/bad1'), { ...valid, evil: 'x' }));
+  });
+
+  it('kind 只收 trip / busy / free', async () => {
+    const db = environment.unauthenticatedContext().firestore();
+    await assertFails(setDoc(doc(db, 'families/sunlau/availability/bad2'), { ...valid, kind: 'whatever' }));
+  });
+
+  it('label 超過 200 字被擋、空白被擋', async () => {
+    const db = environment.unauthenticatedContext().firestore();
+    await assertFails(setDoc(doc(db, 'families/sunlau/availability/bad3'), { ...valid, label: 'x'.repeat(201) }));
+    await assertFails(setDoc(doc(db, 'families/sunlau/availability/bad4'), { ...valid, label: '' }));
+  });
+
+  it('結束日早於開始日被擋', async () => {
+    const db = environment.unauthenticatedContext().firestore();
+    await assertFails(setDoc(doc(db, 'families/sunlau/availability/bad5'), { ...valid, from: '2027-03-01', to: '2027-02-01' }));
+  });
+
+  it('memberIds 空陣列或超過 20 人被擋', async () => {
+    const db = environment.unauthenticatedContext().firestore();
+    await assertFails(setDoc(doc(db, 'families/sunlau/availability/bad6'), { ...valid, memberIds: [] }));
+    await assertFails(setDoc(doc(db, 'families/sunlau/availability/bad7'), { ...valid, memberIds: Array.from({ length: 21 }, (_, i) => `m${i}`) }));
+  });
+
+  it('刪除只有領隊做得到', async () => {
+    const publicDb = environment.unauthenticatedContext().firestore();
+    const leaderDb = environment.authenticatedContext(leaderUid).firestore();
+    await assertFails(deleteDoc(doc(publicDb, 'families/sunlau/availability/a1')));
+    await assertSucceeds(deleteDoc(doc(leaderDb, 'families/sunlau/availability/a1')));
+  });
+});
+
+describe('家庭設定只有領隊能改，且只能改指定欄位', () => {
+  const leaderUid = 'iFT5Ppx7EPcJoSA13DUN2mWaIGu2';
+
+  it('領隊可以改 holidayCountries', async () => {
+    const db = environment.authenticatedContext(leaderUid).firestore();
+    await assertSucceeds(updateDoc(doc(db, 'families/sunlau'), { holidayCountries: ['HK', 'TW', 'JP'] }));
+  });
+
+  it('領隊可以改家庭名稱', async () => {
+    const db = environment.authenticatedContext(leaderUid).firestore();
+    await assertSucceeds(updateDoc(doc(db, 'families/sunlau'), { name: 'Sun & Lau', shortName: 'SL' }));
+  });
+
+  it('領隊不能改 leaders（不可自助升權）', async () => {
+    const db = environment.authenticatedContext(leaderUid).firestore();
+    await assertFails(updateDoc(doc(db, 'families/sunlau'), { leaders: [leaderUid, 'someone-else'] }));
+  });
+
+  it('非領隊不能改家庭設定', async () => {
+    const db = environment.authenticatedContext('member').firestore();
+    await assertFails(updateDoc(doc(db, 'families/sunlau'), { holidayCountries: ['HK'] }));
+  });
+});
+
 describe('行程 create 的最低 schema', () => {
   it('沒有 version 的 create 會被擋（否則之後永遠 update 不了）', async () => {
     const db = environment.authenticatedContext('iFT5Ppx7EPcJoSA13DUN2mWaIGu2').firestore();

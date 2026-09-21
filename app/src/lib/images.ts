@@ -1,5 +1,5 @@
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { storage } from './firebase';
+import { getStorageLazy } from './firebase';
 
 function loadImage(file: File) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
@@ -45,7 +45,7 @@ export async function uploadGuideImage(
   file: File,
 ) {
   const blob = await compressGuideImage(file);
-  const object = ref(storage, `families/${familyId}/trips/${tripId}/guide/${itemId}-${index}.webp`);
+  const object = ref(getStorageLazy(), `families/${familyId}/trips/${tripId}/guide/${itemId}-${index}.webp`);
   await uploadBytes(object, blob, { contentType: 'image/webp' });
   return getDownloadURL(object);
 }

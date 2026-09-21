@@ -3,18 +3,19 @@ import { useMemo, useState } from 'react';
 import { guideCsvColumns, previewGuideCsv } from '../../lib/csv';
 import type { GuideItem } from '../../types/trip';
 
-export function CsvImportDialog({ guide, disabled, onClose, onConfirm }: {
+export function CsvImportDialog({ guide, disabled, onClose, onConfirm, defaultCurrency = '' }: {
   guide: GuideItem[]; disabled: boolean; onClose: () => void;
   onConfirm: (rows: GuideItem[]) => Promise<void>;
+  defaultCurrency?: string;
 }) {
   const [text, setText] = useState('');
   const [previewed, setPreviewed] = useState(false);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
-  const rows = useMemo(() => previewed ? previewGuideCsv(text, guide) : [], [previewed, text, guide]);
-  const valid = rows.filter((row) => row.item);
-  const creates = rows.filter((row) => row.action === 'new').length;
-  const updates = rows.filter((row) => row.action === 'update').length;
+  const rows = useMemo(() => previewed ? previewGuideCsv(text, guide, defaultCurrency) : [], [previewed, text, guide, defaultCurrency]);
+  const valid = Array.from(new Map(rows.filter((row) => row.item).map((row) => [row.item!.id, row])).values());
+  const creates = valid.filter((row) => row.action === 'new').length;
+  const updates = valid.filter((row) => row.action === 'update').length;
 
   async function readFile(file?: File) {
     if (!file) return;
@@ -31,7 +32,7 @@ export function CsvImportDialog({ guide, disabled, onClose, onConfirm }: {
       <button className="primary-button" disabled={!text.trim()} type="button" onClick={() => setPreviewed(true)}>產生預覽</button>
       {previewed && <>
         <p className="import-summary">將新增 {creates} 筆、更新 {updates} 筆；錯誤 {rows.length - valid.length} 列。</p>
-        <div className="csv-preview"><table><thead><tr><th>列</th><th>名稱</th><th>結果</th></tr></thead><tbody>{rows.map((row) => <tr data-error={row.action === 'error' || undefined} key={row.row}><td>{row.row}</td><td>{row.name || '—'}</td><td>{row.action === 'new' ? '新增' : row.action === 'update' ? '更新' : row.error}</td></tr>)}</tbody></table></div>
+        <div className="csv-preview"><table><thead><tr><th>列</th><th>名稱</th><th>結果</th></tr></thead><tbody>{rows.map((row) => <tr data-error={row.action === 'error' || undefined} key={row.row}><td>{row.row}</td><td>{row.name || '—'}</td><td>{row.action === 'new' ? '新增' : row.action === 'update' ? '更新' : row.error}{row.warning && <small className="csv-warning">{row.warning}</small>}</td></tr>)}</tbody></table></div>
         {error && <p className="form-error">{error}</p>}
         <div className="dialog-actions"><button className="secondary-button" type="button" onClick={onClose}>取消</button><button className="primary-button" disabled={disabled || working || valid.length === 0} type="button" onClick={() => { setWorking(true); setError(''); void onConfirm(valid.map((row) => row.item!)).catch((caught) => { setError((caught as Error).message || '匯入失敗'); setWorking(false); }); }}>{working ? '寫入中…' : `確認寫入 ${valid.length} 筆`}</button></div>
       </>}

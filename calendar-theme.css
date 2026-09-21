@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Playfair+Display:wght@700&display=swap');
-/* 家族旅行誌配色覆寫（頁面主體與 SoSolsunday 共用同一份 calendar.html） */
+/* 家族旅行誌配色覆寫（頁面主體與 OffDayz 共用同一份 calendar.html） */
 :root{
   --navy:#2E5F73; --navy-2:#3E7E97; --blue:#3E7E97; --lagoon:#9AD3E0; --lagoon-soft:#E7F2F6;
   --coral:#DD8E5C; --sun:#F2C57C; --sand:#F5F2ED; --paper:#FFFFFF; --ink:#4A4A4A; --muted:#8B8B8B;

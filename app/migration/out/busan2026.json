@@ -77,7 +77,179 @@
           "caption": "房間"
         }
       ]
-    }
+    },
+    "phrases": [
+      {
+        "category": "基本",
+        "local": "안녕하세요",
+        "roman": "annyeong-haseyo",
+        "zh": "你好"
+      },
+      {
+        "category": "基本",
+        "local": "감사합니다",
+        "roman": "gamsahamnida",
+        "zh": "多謝"
+      },
+      {
+        "category": "基本",
+        "local": "죄송합니다",
+        "roman": "joesong-hamnida",
+        "zh": "唔好意思／對唔住"
+      },
+      {
+        "category": "基本",
+        "local": "네 / 아니요",
+        "roman": "ne / aniyo",
+        "zh": "係 / 唔係"
+      },
+      {
+        "category": "餐廳",
+        "local": "저희 9명이에요",
+        "roman": "jeohui ahop-myeong-ieyo",
+        "zh": "我哋9位"
+      },
+      {
+        "category": "餐廳",
+        "local": "이거 주세요",
+        "roman": "igeo juseyo",
+        "zh": "唔該要呢個（指住menu）"
+      },
+      {
+        "category": "餐廳",
+        "local": "덜 맵게 해주세요",
+        "roman": "deol maepge haejuseyo",
+        "zh": "唔好咁辣"
+      },
+      {
+        "category": "餐廳",
+        "local": "안 맵게 해주세요",
+        "roman": "an maepge haejuseyo",
+        "zh": "完全唔要辣（小朋友食）"
+      },
+      {
+        "category": "餐廳",
+        "local": "물 주세요",
+        "roman": "mul juseyo",
+        "zh": "唔該俾杯水"
+      },
+      {
+        "category": "餐廳",
+        "local": "앞접시 주세요",
+        "roman": "ap-jeopsi juseyo",
+        "zh": "唔該俾隻碟（分餸食）"
+      },
+      {
+        "category": "餐廳",
+        "local": "계산해 주세요",
+        "roman": "gyesanhae juseyo",
+        "zh": "唔該埋單"
+      },
+      {
+        "category": "餐廳",
+        "local": "포장 돼요?",
+        "roman": "pojang dwaeyo?",
+        "zh": "可唔可以打包？"
+      },
+      {
+        "category": "餐廳",
+        "local": "너무 맛있어요",
+        "roman": "neomu masisseoyo",
+        "zh": "好好食！"
+      },
+      {
+        "category": "購物",
+        "local": "얼마예요?",
+        "roman": "eolmayeyo?",
+        "zh": "幾多錢？"
+      },
+      {
+        "category": "購物",
+        "local": "카드 돼요?",
+        "roman": "kadeu dwaeyo?",
+        "zh": "可唔可以碌卡？"
+      },
+      {
+        "category": "購物",
+        "local": "택스 리펀 돼요?",
+        "roman": "taekseu ripeon dwaeyo?",
+        "zh": "可唔可以退稅？（帶護照）"
+      },
+      {
+        "category": "購物",
+        "local": "이거 있어요?",
+        "roman": "igeo isseoyo?",
+        "zh": "有冇呢個？（俾相店員睇）"
+      },
+      {
+        "category": "購物",
+        "local": "하나 더 주세요",
+        "roman": "hana deo juseyo",
+        "zh": "唔該多一個"
+      },
+      {
+        "category": "藥局",
+        "local": "소화제 주세요",
+        "roman": "sohwaje juseyo",
+        "zh": "唔該要消化藥"
+      },
+      {
+        "category": "藥局",
+        "local": "진통제 주세요",
+        "roman": "jintongje juseyo",
+        "zh": "唔該要止痛藥"
+      },
+      {
+        "category": "藥局",
+        "local": "파스 주세요",
+        "roman": "paseu juseyo",
+        "zh": "唔該要痠痛貼布"
+      },
+      {
+        "category": "藥局",
+        "local": "어린이용 있어요?",
+        "roman": "eorini-yong isseoyo?",
+        "zh": "有冇兒童裝？"
+      },
+      {
+        "category": "交通",
+        "local": "여기로 가 주세요",
+        "roman": "yeogiro ga juseyo",
+        "zh": "去呢個地址（俾地址司機睇）"
+      },
+      {
+        "category": "交通",
+        "local": "부산역으로 가 주세요",
+        "roman": "busanyeog-euro ga juseyo",
+        "zh": "唔該去釜山站"
+      },
+      {
+        "category": "交通",
+        "local": "여기서 세워 주세요",
+        "roman": "yeogiseo sewo juseyo",
+        "zh": "呢度落車唔該"
+      },
+      {
+        "category": "緊急",
+        "local": "도와주세요",
+        "roman": "dowajuseyo",
+        "zh": "請幫幫我"
+      },
+      {
+        "category": "緊急",
+        "local": "병원에 가야 해요",
+        "roman": "byeongwone gaya haeyo",
+        "zh": "要去醫院"
+      },
+      {
+        "category": "緊急",
+        "local": "화장실이 어디예요?",
+        "roman": "hwajangsil-i eodiyeyo?",
+        "zh": "洗手間喺邊？"
+      }
+    ],
+    "phraseLang": "ko-KR",
+    "phraseLabel": "韓文"
   },
   "members": [
     {
@@ -603,6 +775,7 @@
       "id": "1",
       "category": "美食",
       "name": "生章魚＆活海鮮",
+      "order": 0,
       "tag": "札嘎其市場現點現煮",
       "desc": "韓國規模最大的海鮮集散市場，1樓挑活海鮮，樓上加工費代客烹調（蒸、烤、煮湯都有）。中午剛拍賣完最新鮮，人也比晚上少。\n\n推薦生章魚（산낙지）、king crab、烤魷魚；不太敢吃生食可以選烤蛤蜊或海鮮湯。記得先問清楚加工費再下單，避免溝通誤會。",
       "images": [
@@ -618,6 +791,7 @@
       "id": "2",
       "category": "美食",
       "name": "元祖糖餅（씨앗호떡）",
+      "order": 1,
       "tag": "BIFF廣場必吃",
       "desc": "南浦洞BIFF廣場周邊街頭小吃名物，裡面塞滿堅果與肉桂糖漿，外脆內燙口，是釜山最具代表性的甜口小吃。\n\n周邊也有辣炒年糕、炸紫菜飯捲、炒血腸、魚板串可以順便吃，逛BIFF廣場、國際市場逛累了隨時補充體力。",
       "images": [
@@ -632,6 +806,7 @@
       "id": "3",
       "category": "美食",
       "name": "豬肉湯飯（돼지국밥）",
+      "order": 2,
       "tag": "西面24小時老店",
       "desc": "釜山代表性平民美食，濃郁豬骨湯頭配白飯，西面巷弄裡有不少24小時營業的老店，深夜也能吃。\n\n湯飯配蝦醬調味，再加點韓式辣椒醬攪拌，口味更道地；醫美行程後當作補充體力的一餐很合適。",
       "images": [
@@ -646,6 +821,7 @@
       "id": "4",
       "category": "美食",
       "name": "五花肉烤肉（삼겹살）",
+      "order": 3,
       "tag": "西面/海雲台聚餐首選",
       "desc": "西面、海雲台周邊烤肉店選擇多，五花肉、醃豬肉是主流，多數店家烤盤外圈會附烤蛋、泡菜、蒜頭一起烤。\n\n適合一群人圍爐聚餐，搭配燒酒/Soju氣氛更好；西面人氣店육전식당（Yukjeon Sikdang）有店員代烤，慳好多功夫。",
       "images": [
@@ -660,6 +836,7 @@
       "id": "5",
       "category": "美食",
       "name": "海鮮辣湯（해물탕）",
+      "order": 4,
       "tag": "廣安里多人分食",
       "desc": "辣中帶鮮的海鮮鍋，蝦蟹貝類料多實在，廣安里一帶不少餐廳能邊吃邊看廣安大橋夜景，吃完散步到沙灘剛好接著看無人機表演。\n\n份量通常以人數計算，建議4人以上一起點才划算；不吃辣可請店家做成清湯版本。",
       "images": [
@@ -674,6 +851,7 @@
       "id": "6",
       "category": "美食",
       "name": "釜山魚糕（부산어묵）",
+      "order": 5,
       "tag": "在地經典小吃",
       "desc": "釜山自產自銷的魚漿製品，現場有熱湯版（어묵탕）可以邊喝湯邊吃串，南浦洞、札嘎其市場周邊都能找到專賣店。\n\n三進魚糕（삼진어묵）釜山站有分店，臨上機前買真空包裝當手信最方便，喜歡吃辣可以選辣味夾心款。",
       "images": [
@@ -688,6 +866,7 @@
       "id": "7",
       "category": "美食",
       "name": "海鮮蔥煎餅（해물파전）",
+      "order": 6,
       "tag": "下酒菜經典",
       "desc": "滿滿海鮮跟蔥的煎餅，外皮煎得微焦酥脆，是韓國餐桌上很常見的分食前菜/下酒菜，配燒酒或馬格利酒都合適。\n\n札嘎其市場、南浦洞的海鮮餐廳大多都有這道菜，份量大適合多人分食。",
       "images": [
@@ -702,6 +881,7 @@
       "id": "8",
       "category": "美食",
       "name": "雪冰（빙수）",
+      "order": 7,
       "tag": "逛街中途消暑",
       "desc": "韓式刨冰加上煉乳、水果、紅豆或起司粉，8月釜山又熱又濕，逛街中途消暑首選，西面、海雲台一帶咖啡廳都能找到。\n\n建議2-3人分食一份就足夠，份量通常比想像中大；芒果、草莓口味最受歡迎。",
       "images": [
@@ -716,6 +896,7 @@
       "id": "9",
       "category": "購物",
       "name": "西面樂天百貨＋地下街",
+      "order": 8,
       "tag": "釜山最大購物區",
       "desc": "西面樂天百貨1-6樓為百貨、7-8樓是免稅店，韓系美妝品牌齊全；旁邊接駁地下街不怕日曬雨淋。\n\n醫美行程結束後順路逛，地下街連通百貨方便會合；NC百貨、教保文庫也在附近可以一起逛。",
       "images": [
@@ -730,6 +911,7 @@
       "id": "10",
       "category": "購物",
       "name": "國際市場・光復路時尚街",
+      "order": 9,
       "tag": "南浦洞逛街必去",
       "desc": "札嘎其站7號出口步行3分鐘，國際市場營業到晚上8點，賣生活雜貨、布料、五金應有盡有；光復路時尚街則集中美妝、服飾、運動品牌。\n\n跟BIFF廣場、札嘎其市場都在同一區，可以排在同一個下午一次逛完，不用拉車。⚠️ 大型超市（樂天마트/emart）8/9週日公休，零食掃貨記得提早。",
       "images": [
@@ -744,6 +926,8 @@
       "id": "ph01",
       "category": "藥局",
       "name": "활명수 · 活命水消化液",
+      "emoji": "💧",
+      "order": 10,
       "tag": "食滯神水",
       "note": "食滯／消化不良，一支支裝",
       "images": [
@@ -757,6 +941,8 @@
       "id": "ph02",
       "category": "藥局",
       "name": "우루사 · URSA 護肝丸",
+      "emoji": "💊",
+      "order": 11,
       "tag": "藍盒護肝",
       "note": "飲酒／易攰，長輩都合用",
       "images": [
@@ -770,6 +956,8 @@
       "id": "ph03",
       "category": "藥局",
       "name": "쌍화탕 · 雙和湯",
+      "emoji": "🍵",
+      "order": 12,
       "tag": "感冒暖身",
       "note": "感冒初起飲，暖身補氣",
       "images": [
@@ -783,6 +971,8 @@
       "id": "ph04",
       "category": "藥局",
       "name": "판콜에스 · 感冒液",
+      "emoji": "🧴",
+      "order": 13,
       "tag": "綠樽感冒藥",
       "note": "傷風流鼻水，樽仔即飲",
       "images": [
@@ -796,6 +986,8 @@
       "id": "ph05",
       "category": "藥局",
       "name": "게보린 · 止痛藥",
+      "emoji": "💊",
+      "order": 14,
       "tag": "頭痛必備",
       "note": "頭痛／經痛快速止痛",
       "images": [
@@ -809,6 +1001,8 @@
       "id": "ph06",
       "category": "藥局",
       "name": "후시딘 · Fucidin 傷口膏",
+      "emoji": "🩹",
+      "order": 15,
       "tag": "抗菌傷口",
       "note": "擦傷／破皮消炎",
       "images": [
@@ -822,6 +1016,8 @@
       "id": "ph07",
       "category": "藥局",
       "name": "마데카솔 · 萬用膏",
+      "emoji": "🧴",
+      "order": 16,
       "tag": "國民藥膏",
       "note": "蚊叮／小傷口都用得",
       "images": [
@@ -835,6 +1031,8 @@
       "id": "ph08",
       "category": "藥局",
       "name": "케토톱 · 痠痛貼布",
+      "emoji": "🩹",
+      "order": 17,
       "tag": "長輩恩物",
       "note": "肩頸腰痠，大盒抵買",
       "images": [
@@ -848,6 +1046,8 @@
       "id": "ph09",
       "category": "藥局",
       "name": "제일파프 · 涼感貼布",
+      "emoji": "❄️",
+      "order": 18,
       "tag": "涼感消腫",
       "note": "行到腳痛貼一貼",
       "images": [
@@ -861,6 +1061,8 @@
       "id": "ph10",
       "category": "藥局",
       "name": "정로환 · 正露丸",
+      "emoji": "💊",
+      "order": 19,
       "tag": "止瀉",
       "note": "水土不服／肚屙",
       "images": [
@@ -874,6 +1076,8 @@
       "id": "ph11",
       "category": "藥局",
       "name": "이가탄 · 牙齦保健",
+      "emoji": "🦷",
+      "order": 20,
       "tag": "牙肉保健",
       "note": "牙肉腫痛／保健",
       "images": [
@@ -887,6 +1091,8 @@
       "id": "ph12",
       "category": "藥局",
       "name": "아로나민 골드 · 維他命B",
+      "emoji": "🟡",
+      "order": 21,
       "tag": "金盒維他命",
       "note": "疲勞恢復，金色盒",
       "images": [
@@ -900,6 +1106,8 @@
       "id": "oy01",
       "category": "美妝",
       "name": "조선미녀 · 米防曬",
+      "emoji": "🧴",
+      "order": 22,
       "tag": "抵過香港一半",
       "note": "Beauty of Joseon，米糠防曬",
       "images": [
@@ -913,6 +1121,8 @@
       "id": "oy02",
       "category": "美妝",
       "name": "Torriden · DIVE-IN 保濕精華",
+      "emoji": "💧",
+      "order": 23,
       "tag": "玻尿酸補水",
       "note": "醫美後嘅溫和補水",
       "images": [
@@ -926,6 +1136,8 @@
       "id": "oy03",
       "category": "美妝",
       "name": "Anua · 魚腥草爽膚水",
+      "emoji": "🧴",
+      "order": 24,
       "tag": "鎮靜爆款",
       "note": "泛紅／暗瘡肌鎮靜",
       "images": [
@@ -939,6 +1151,8 @@
       "id": "oy04",
       "category": "美妝",
       "name": "Round Lab · 獨島爽膚水",
+      "emoji": "🧴",
+      "order": 25,
       "tag": "溫和保濕",
       "note": "敏感肌都用得",
       "images": [
@@ -952,6 +1166,8 @@
       "id": "oy05",
       "category": "美妝",
       "name": "Mediheal · 面膜",
+      "emoji": "🎭",
+      "order": 26,
       "tag": "一盒盒掃",
       "note": "茶樹／膠原，抵買",
       "images": [
@@ -965,6 +1181,8 @@
       "id": "oy06",
       "category": "美妝",
       "name": "Abib · 弱酸面膜",
+      "emoji": "🎭",
+      "order": 27,
       "tag": "急救面膜",
       "note": "泛紅急救貼",
       "images": [
@@ -978,6 +1196,8 @@
       "id": "oy07",
       "category": "美妝",
       "name": "VT · Reedle Shot 微針精華",
+      "emoji": "💉",
+      "order": 28,
       "tag": "醫美後隔幾日用",
       "note": "毛孔／膚質改善",
       "images": [
@@ -991,6 +1211,8 @@
       "id": "oy08",
       "category": "美妝",
       "name": "Medicube · 毛孔 pad",
+      "emoji": "🧼",
+      "order": 29,
       "tag": "去角質pad",
       "note": "毛孔粗大／油肌",
       "images": [
@@ -1004,6 +1226,8 @@
       "id": "oy09",
       "category": "美妝",
       "name": "마녀공장 · 卸妝油",
+      "emoji": "🧴",
+      "order": 30,
       "tag": "純淨卸妝",
       "note": "Ma:nyo，溫和卸妝",
       "images": [
@@ -1017,6 +1241,8 @@
       "id": "oy10",
       "category": "美妝",
       "name": "rom&nd · 唇釉",
+      "emoji": "💄",
+      "order": 31,
       "tag": "人氣唇色",
       "note": "顯色持久，多色掃",
       "images": [
@@ -1030,6 +1256,8 @@
       "id": "sn01",
       "category": "零食",
       "name": "허니버터아몬드 · 蜂蜜牛油杏仁",
+      "emoji": "🥜",
+      "order": 32,
       "tag": "手信王",
       "note": "機場貴好多，市區掃",
       "images": [
@@ -1043,6 +1271,8 @@
       "id": "sn02",
       "category": "零食",
       "name": "꼬북칩 · 朱古力千層脆",
+      "emoji": "🍫",
+      "order": 33,
       "tag": "초코츄러스味",
       "note": "一咬四層脆",
       "images": [
@@ -1056,6 +1286,8 @@
       "id": "sn03",
       "category": "零食",
       "name": "바나나킥 · 香蕉條",
+      "emoji": "🍌",
+      "order": 34,
       "tag": "童年味",
       "note": "入口即化香蕉味",
       "images": [
@@ -1069,6 +1301,8 @@
       "id": "sn04",
       "category": "零食",
       "name": "Market O · 布朗尼",
+      "emoji": "🍫",
+      "order": 35,
       "tag": "送禮體面",
       "note": "真材實料朱古力",
       "images": [
@@ -1082,6 +1316,8 @@
       "id": "sn05",
       "category": "零食",
       "name": "초코파이 · 朱古力批",
+      "emoji": "🥧",
+      "order": 36,
       "tag": "經典",
       "note": "一盒盒買，同事恩物",
       "images": [
@@ -1095,6 +1331,8 @@
       "id": "sn06",
       "category": "零食",
       "name": "빼빼로 · Pepero",
+      "emoji": "🍫",
+      "order": 37,
       "tag": "分俾人啱",
       "note": "多款口味",
       "images": [
@@ -1108,6 +1346,8 @@
       "id": "sn07",
       "category": "零食",
       "name": "칙촉 · Chic Choc 曲奇",
+      "emoji": "🍪",
+      "order": 38,
       "tag": "朱古力曲奇",
       "note": "煙韌唔太甜",
       "images": [
@@ -1121,6 +1361,8 @@
       "id": "sn08",
       "category": "零食",
       "name": "오징어땅콩 · 魷魚花生",
+      "emoji": "🥜",
+      "order": 39,
       "tag": "送酒一流",
       "note": "追劇零食",
       "images": [
@@ -1134,6 +1376,8 @@
       "id": "sn09",
       "category": "零食",
       "name": "불닭볶음면 · 辣雞麵",
+      "emoji": "🔥",
+      "order": 40,
       "tag": "粉紅까르보款",
       "note": "起司款冇咁辣",
       "images": [
@@ -1147,6 +1391,8 @@
       "id": "sn10",
       "category": "零食",
       "name": "짜파게티＋너구리 · 炸醬+烏冬",
+      "emoji": "🍜",
+      "order": 41,
       "tag": "自製Chapaguri",
       "note": "兩包撈埋一齊煮",
       "images": [
@@ -1160,6 +1406,8 @@
       "id": "sn11",
       "category": "零食",
       "name": "옥수수수염차 · 粟米鬚茶",
+      "emoji": "🌽",
+      "order": 42,
       "tag": "去水腫",
       "note": "解膩消水腫，箱裝抵",
       "images": [
@@ -1173,6 +1421,8 @@
       "id": "sn12",
       "category": "零食",
       "name": "바나나우유 · 香蕉牛奶",
+      "emoji": "🥛",
+      "order": 43,
       "tag": "現場即飲",
       "note": "帶唔返，喺韓國飲",
       "images": [
@@ -1186,6 +1436,8 @@
       "id": "gf01",
       "category": "手信",
       "name": "삼진어묵 · 三進魚糕禮盒",
+      "emoji": "🍢",
+      "order": 44,
       "tag": "釜山站有店",
       "note": "最後一日先買，保鮮",
       "images": [
@@ -1199,6 +1451,8 @@
       "id": "gf02",
       "category": "手信",
       "name": "釜山海苔禮盒",
+      "emoji": "🍙",
+      "order": 45,
       "tag": "送長輩啱",
       "note": "調味海苔，耐放",
       "images": [
@@ -1212,6 +1466,8 @@
       "id": "gf03",
       "category": "手信",
       "name": "정관장 · 紅蔘液 Everytime",
+      "emoji": "💊",
+      "order": 46,
       "tag": "條裝方便",
       "note": "正官庄，送禮貴氣",
       "images": [
@@ -1225,6 +1481,8 @@
       "id": "gf04",
       "category": "手信",
       "name": "柚子茶／五穀茶禮盒",
+      "emoji": "🍵",
+      "order": 47,
       "tag": "沖泡即飲",
       "note": "送人自用都啱",
       "images": [
@@ -1238,6 +1496,8 @@
       "id": "gf05",
       "category": "手信",
       "name": "OPS · 餅店麵包",
+      "emoji": "🥐",
+      "order": 48,
       "tag": "釜山三大餅店",
       "note": "當日食，蝦多士出名",
       "images": [
@@ -1251,6 +1511,7 @@
       "id": "15",
       "category": "醫美",
       "name": "金陽濟皮膚科價目筆記",
+      "order": 49,
       "tag": "8/8(六) 09:30 五位已預約",
       "desc": "拉提類：鳳凰電波600發300萬₩(約HK$1.7萬,維持~1年,送VRO一個模式)、眼部觸頭450發200萬₩；Xerf電波600發260萬₩(~8個月)；超聲刀二代300/400/500發=180/230/280萬₩(~1年)；VRO電音雙波2000+300發55萬₩(~3-4個月,韓產最抵)、眼部+11萬₩。\n\n眼部/美白：美白激光1台33萬₩、3台複合66萬₩；眼部麗珠蘭水光1cc優惠25萬₩；眼部熱瑪吉450發200萬₩。祛斑：3台儀器複合66萬₩、Fraxel Dual套餐100萬₩；有斑可能結痂約7日。⚠️ 電波當日可加做麗珠蘭/黃金微針等，現場問院長。變更/取消聯絡 LINE @717stezu。（100萬₩≈HK$5,700）",
       "images": [

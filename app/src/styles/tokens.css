@@ -10,6 +10,9 @@
   --bt-shopping:#7E4F92; --bt-hotel:#2F4858; --bt-rest:#8C7F5E;
   --bt-free:#6E7D7B; --bt-meetup:#B33A2B; --bt-split:#9A7616;
   --bt-todo:#A3355A; --bt-note:#67736F;
+  /* 各國假期色，沿用原本 calendar.html */
+  --hol-tw:#e8724a; --hol-hk:#0f9d76; --hol-mo:#c56bb0; --hol-cn:#d4373c;
+  --hol-jp:#e0568a; --hol-kr:#3f6fd6; --hol-th:#7b5cd6; --hol-sg:#e0a020; --hol-vn:#1f9ab5;
   color-scheme:light;
 }
 
@@ -24,6 +27,8 @@
     --bt-shopping:#B588C7; --bt-hotel:#7D9BAE; --bt-rest:#C0B18A;
     --bt-free:#9BAAA7; --bt-meetup:#E27567; --bt-split:#D4AC4A;
     --bt-todo:#DC7896; --bt-note:#9AA6A2;
+    --hol-tw:#f0916f; --hol-hk:#3fc4a1; --hol-mo:#d894c9; --hol-cn:#e86b6f;
+    --hol-jp:#ef85a8; --hol-kr:#7d9ce8; --hol-th:#a390e4; --hol-sg:#ecc063; --hol-vn:#5cbcd4;
     color-scheme:dark;
   }
 }
@@ -38,5 +43,7 @@
   --bt-shopping:#B588C7; --bt-hotel:#7D9BAE; --bt-rest:#C0B18A;
   --bt-free:#9BAAA7; --bt-meetup:#E27567; --bt-split:#D4AC4A;
   --bt-todo:#DC7896; --bt-note:#9AA6A2;
+  --hol-tw:#f0916f; --hol-hk:#3fc4a1; --hol-mo:#d894c9; --hol-cn:#e86b6f;
+  --hol-jp:#ef85a8; --hol-kr:#7d9ce8; --hol-th:#a390e4; --hol-sg:#ecc063; --hol-vn:#5cbcd4;
   color-scheme:dark;
 }
