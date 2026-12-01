@@ -15,7 +15,7 @@ import {
 } from '../lib/db';
 import { buildIndex, fmtFull, loadHolidays, type HolidayDb, type HolidayIndex } from '../lib/holidays';
 import { buildSchoolLayer, loadSchools, type SchoolDb } from '../lib/schools';
-import { countryFlag, familyTheme, isSummer, themeStyle, tripTheme } from '../lib/theme';
+import { countryFlag, familyTheme, isSummer, playVariant, themeStyle, tripTheme } from '../lib/theme';
 import { BoardingPass } from '../components/summer/BoardingPass';
 import { PhotoWall, type Memory } from '../components/summer/PhotoWall';
 import { SummerSky } from '../components/summer/SummerSky';
@@ -115,17 +115,18 @@ export function Family({ user, authReady }: { user: User | null; authReady: bool
 
   const theme = familyTheme(family.theme);
   const summer = isSummer(theme);
+  const play = playVariant(theme);
   const memories = FAMILY_MEMORIES[familyId];
 
   return (
-    <main className={`page family-page themed${summer ? ' is-summer' : ''}`} style={themeStyle(theme)}>
+    <main className={`page family-page themed${summer ? ' is-summer' : ''}`} data-play={play.key} style={themeStyle(theme)}>
       {source === 'local' && <div className="dev-banner" role="status">開發模式：正在使用本機遷移資料，不是線上資料</div>}
       <nav className="family-nav" aria-label="家庭導覽">
         <a href="#family-trips">我哋嘅旅行</a><a href="#family-calendar">夾個好日子</a><a href="#family-members">一家人</a>
       </nav>
 
       <header className="family-hero">
-        {summer && <SummerSky />}
+        {summer && <SummerSky motif={play.motif} moon={play.moon} />}
         <div className="family-hero-copy">
           <p className="family-hero-code trip-code">{family.shortName} · OUR HAPPY LITTLE JOURNEYS</p>
           <h1>{family.name}</h1>

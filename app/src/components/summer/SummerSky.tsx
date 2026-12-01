@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
+import type { SkyMotif } from '../../lib/theme';
 
 /**
- * 夏日主題的會動背景：太陽、浮動泡泡、三層浪。純裝飾，aria-hidden，
+ * 互動版面的會動背景：太陽／月亮、浮動粒子（泡泡／花瓣／葉／星／火花，按主題）、三層浪。純裝飾，aria-hidden，
  * 尊重 prefers-reduced-motion（summer.css 會把動畫關掉）。
  */
 const BUBBLES = [
@@ -10,14 +11,14 @@ const BUBBLES = [
   { x: 92, s: 15, d: 10, delay: 2.5 },
 ];
 
-export function SummerSky({ compact = false }: { compact?: boolean }) {
+export function SummerSky({ compact = false, motif = 'bubble', moon = false }: { compact?: boolean; motif?: SkyMotif; moon?: boolean }) {
   return (
     <div className={`summer-sky${compact ? ' is-compact' : ''}`} aria-hidden>
-      <span className="summer-sun"><i /></span>
+      <span className={`summer-sun${moon ? ' is-moon' : ''}`}><i /></span>
       <span className="summer-cloud is-a" />
       <span className="summer-cloud is-b" />
       {BUBBLES.map((b, i) => (
-        <span key={i} className="summer-bubble"
+        <span key={i} className={`summer-bubble is-${motif}`}
           style={{ '--x': `${b.x}%`, '--s': `${b.s}px`, '--d': `${b.d}s`, '--delay': `${b.delay}s` } as CSSProperties} />
       ))}
       <svg className="summer-waves" viewBox="0 0 1440 120" preserveAspectRatio="none">

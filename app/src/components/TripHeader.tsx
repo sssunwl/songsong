@@ -1,14 +1,14 @@
 import { ExternalLink } from 'lucide-react';
-import { countryFlag } from '../lib/theme';
+import { countryFlag, type SkyMotif } from '../lib/theme';
 import { tripCountdown } from '../lib/tripDates';
 import { SummerSky } from './summer/SummerSky';
 import type { TripDocument } from '../types/legacy';
 
-export function TripHeader({ trip, summer = false }: { trip: TripDocument; summer?: boolean }) {
+export function TripHeader({ trip, summer = false, motif, moon }: { trip: TripDocument; summer?: boolean; motif?: SkyMotif; moon?: boolean }) {
   const countdown = tripCountdown(trip.meta);
   return (
     <header className="trip-hero">
-      {summer && <SummerSky compact />}
+      {summer && <SummerSky compact motif={motif} moon={moon} />}
       <div className="trip-hero-copy">
         <p className="eyebrow">{countryFlag(trip.meta.country)} {trip.meta.country} · {trip.meta.city}</p>
         <h1>{trip.meta.title}</h1>

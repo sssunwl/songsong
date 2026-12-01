@@ -1,21 +1,26 @@
-/* ── 夏日汽水主題（preset: summer）──────────────────────────────
-   只在 .is-summer 底下生效，其他家庭／行程完全不受影響。
-   一律淺色（沙灘底），深色模式也保持夏天感，所以這裡重設整組顏色變數。 */
+/* ── 互動版面（.is-summer）──────────────────────────────────────
+   2026-12-02 起全部家庭／行程都用；顏色按 data-play（= 主題 preset）換，
+   預設值就係 Mok 嘅「夏日汽水」。一律淺色，深色模式都保持度假感。 */
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
 
 .is-summer, :root[data-theme="dark"] .is-summer, :root:not([data-theme="light"]) .is-summer {
   --paper: #FFF7EA; --surface: #FFFFFF; --surface-2: #FFF1DC;
   --ink: #12333F; --ink2: #4D6670; --ink3: #8BA0A7;
   --rule: #F1D9B8; --rule-soft: #F7E6CC;
-  --accent: #E8512F; --accent-2: #14B4C2; --accent-ink: #FFFFFF;
-  --accent-wash: #F2603F18;
   --sun: #FFC83D; --sea: #14B4C2; --sea-deep: #0B6B86; --coral: #F2603F; --lime: #9BD86A; --pink: #FF8FAB;
+  --accent: var(--coral); --accent-2: var(--sea); --accent-ink: #FFFFFF;
+  --accent-wash: color-mix(in srgb, var(--coral) 10%, transparent);
+  --glow-1: #FFE3A3; --glow-2: #C9F2F0;
+  --hero: linear-gradient(160deg, #FFB65C 0%, #FF8A5B 38%, #FF6F8E 70%, #8E7CFF 120%);
+  --family-hero: linear-gradient(165deg, #6FD6E0 0%, #9BE3DA 40%, #FFE3A3 100%);
+  --story: linear-gradient(135deg, #FFE3A3, #FFC2B0);
+  --particle: #FFFFFF;
   --round: 'Fredoka', 'Noto Sans HK', system-ui, sans-serif;
   color-scheme: light;
   color: var(--ink);
   background:
-    radial-gradient(circle at 12% 8%, #FFE3A3 0, transparent 32%),
-    radial-gradient(circle at 92% 30%, #C9F2F0 0, transparent 30%),
+    radial-gradient(circle at 12% 8%, var(--glow-1) 0, transparent 32%),
+    radial-gradient(circle at 92% 30%, var(--glow-2) 0, transparent 30%),
     var(--paper);
 }
 .trip-page.is-summer { min-height: 100vh; }
@@ -35,14 +40,15 @@
 .summer-cloud::before, .summer-cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
 .summer-cloud::before { width: 42px; height: 42px; left: 14px; top: -20px; }
 .summer-cloud::after { width: 30px; height: 30px; left: 46px; top: -12px; }
+.is-summer .trip-hero .summer-cloud { opacity: .4; }
 .summer-cloud.is-a { top: 18%; left: -20%; }
 .summer-cloud.is-b { top: 42%; left: -30%; transform: scale(.7); animation-duration: 52s; animation-delay: -18s; }
 .summer-bubble { position: absolute; bottom: -20px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; border: 2px solid #ffffffcc; background: radial-gradient(circle at 30% 30%, #ffffffcc, #ffffff22 60%); animation: bubble var(--d) ease-in infinite; animation-delay: var(--delay); }
 .summer-waves { position: absolute; left: 0; bottom: -1px; width: 200%; height: 70px; }
 .summer-sky.is-compact .summer-waves { height: 46px; }
 .summer-waves .wave { animation: wave 14s linear infinite; }
-.summer-waves .is-back { fill: #14B4C255; animation-duration: 22s; }
-.summer-waves .is-mid { fill: #14B4C2AA; animation-duration: 16s; animation-direction: reverse; }
+.summer-waves .is-back { fill: color-mix(in srgb, var(--sea) 33%, transparent); animation-duration: 22s; }
+.summer-waves .is-mid { fill: color-mix(in srgb, var(--sea) 67%, transparent); animation-duration: 16s; animation-direction: reverse; }
 .summer-waves .is-front { fill: var(--paper); animation-duration: 11s; }
 
 @keyframes sun-pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 18px #FFC83D33, 0 0 0 38px #FFC83D14, 0 0 80px #FFB13DAA; } }
@@ -56,13 +62,13 @@
 /* ── 行程頁抬頭 ── */
 .is-summer .trip-hero {
   position: relative; overflow: hidden; max-width: none; border: 0;
-  background: linear-gradient(160deg, #FFB65C 0%, #FF8A5B 38%, #FF6F8E 70%, #8E7CFF 120%);
+  background: var(--hero);
   color: #fff; padding-bottom: 46px;
 }
 .is-summer .trip-hero-copy { position: relative; z-index: 1; max-width: 960px; margin-inline: auto; padding-top: 34px; }
-.is-summer .trip-hero-copy h1 { color: #fff; font-family: var(--round); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -.01em; text-shadow: 0 3px 0 #E8512F66; -webkit-text-fill-color: #fff; background: none; }
+.is-summer .trip-hero-copy h1 { color: #fff; font-family: var(--round); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -.01em; text-shadow: 0 3px 0 color-mix(in srgb, var(--coral) 45%, transparent); -webkit-text-fill-color: #fff; background: none; }
 .is-summer .trip-hero .eyebrow, .is-summer .trip-subtitle, .is-summer .trip-dates { color: #FFF8EE; }
-.is-summer .trip-hero .trip-countdown { background: #fff; color: var(--coral); font-weight: 900; border-radius: 99px; padding: 4px 12px; box-shadow: 0 4px 0 #E8512F44; animation: wiggle 2.8s ease-in-out infinite; }
+.is-summer .trip-hero .trip-countdown { background: #fff; color: var(--coral); font-weight: 900; border-radius: 99px; padding: 4px 12px; box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 30%, transparent); animation: wiggle 2.8s ease-in-out infinite; }
 .is-summer .trip-hero .text-link { color: #fff; }
 
 .is-summer .back-link { font-weight: 700; }
@@ -75,18 +81,18 @@
 .is-summer .trip-shortcuts .secondary-button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
 /* ── 登機證 ── */
-.boarding-pass { display: grid; grid-template-columns: minmax(0, 1fr) 104px; margin: 18px 0 22px; filter: drop-shadow(0 14px 22px #0B6B8630); animation: pop-in .5s cubic-bezier(.16,1,.3,1) both; }
+.boarding-pass { display: grid; grid-template-columns: minmax(0, 1fr) 104px; margin: 18px 0 22px; filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--sea-deep) 19%, transparent)); animation: pop-in .5s cubic-bezier(.16,1,.3,1) both; }
 .bp-main, .bp-stub { border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .bp-main {
   position: relative; display: grid; gap: 12px; padding: 18px 20px; border-radius: 20px 0 0 20px;
-  background: linear-gradient(135deg, #fff 0 62%, #E9FBFB 100%);
+  background: linear-gradient(135deg, #fff 0 62%, color-mix(in srgb, var(--sea) 12%, #fff) 100%);
   -webkit-mask: radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
           mask: radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
 }
 .bp-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bp-tag { font-family: var(--round); font-size: 12px; font-weight: 700; color: #fff; background: var(--sea); padding: 3px 10px; border-radius: 99px; }
 .bp-code { font-size: 15px; font-weight: 700; color: var(--sea-deep); }
-.bp-status { font-size: 11.5px; font-weight: 700; color: var(--coral); background: #FFE9E3; padding: 2px 8px; border-radius: 6px; }
+.bp-status { font-size: 11.5px; font-weight: 700; color: var(--coral); background: color-mix(in srgb, var(--coral) 12%, #fff); padding: 2px 8px; border-radius: 6px; }
 .bp-route { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; align-items: center; gap: 10px; }
 .bp-port { display: grid; line-height: 1.1; }
 .bp-port.is-to { text-align: right; }
@@ -161,7 +167,7 @@
 .split-tips { display: flex; gap: 8px; flex-wrap: wrap; }
 .split-tips button { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .split-tips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.split-result { margin: 0; padding: 14px 16px; border-radius: 16px; background: linear-gradient(120deg, #FFE7A8, #FFD0C2); font-weight: 800; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.split-result { margin: 0; padding: 14px 16px; border-radius: 16px; background: linear-gradient(120deg, color-mix(in srgb, var(--sun) 45%, #fff), color-mix(in srgb, var(--coral) 28%, #fff)); font-weight: 800; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .split-result b { font-family: var(--round); font-size: 34px; color: var(--coral); }
 .split-result small { color: var(--ink2); font-size: 14px; }
 
@@ -181,7 +187,7 @@
 
 .tool-pack { position: relative; display: grid; gap: 12px; }
 .pack-bar { position: relative; height: 26px; border-radius: 99px; background: var(--surface-2); border: 2px solid var(--ink); overflow: hidden; }
-.pack-bar i { position: absolute; inset: 0 auto 0 0; width: var(--pct); background: repeating-linear-gradient(-45deg, var(--sea) 0 10px, #3FCFD9 10px 20px); transition: width .5s cubic-bezier(.16,1,.3,1); animation: stripes 1s linear infinite; background-size: 28px 28px; }
+.pack-bar i { position: absolute; inset: 0 auto 0 0; width: var(--pct); background: repeating-linear-gradient(-45deg, var(--sea) 0 10px, color-mix(in srgb, var(--sea) 70%, #fff) 10px 20px); transition: width .5s cubic-bezier(.16,1,.3,1); animation: stripes 1s linear infinite; background-size: 28px 28px; }
 @keyframes stripes { to { background-position: 28px 0; } }
 .pack-bar span { position: relative; display: grid; place-items: center; height: 100%; font-family: var(--round); font-weight: 700; font-size: 13px; }
 .tool-pack ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
@@ -198,7 +204,7 @@
 .is-summer .day-tabs-float { background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 2px dashed var(--rule); }
 .is-summer .day-tab-float { border-radius: 18px; border: 2px solid var(--ink); background: #fff; box-shadow: 0 3px 0 var(--ink); min-width: 76px; transition: transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .15s; }
 .is-summer .day-tab-float:hover { transform: translateY(-3px) rotate(-2deg); color: var(--ink); border-color: var(--ink); }
-.is-summer .day-tab-float[aria-current="true"] { background: linear-gradient(135deg, var(--coral), #FF8A5B); color: #fff; border-color: var(--ink); transform: translateY(-2px); }
+.is-summer .day-tab-float[aria-current="true"] { background: linear-gradient(135deg, var(--coral), color-mix(in srgb, var(--coral) 65%, var(--sun))); color: #fff; border-color: var(--ink); transform: translateY(-2px); }
 .is-summer .day-tab-num { font-family: var(--round); font-weight: 700; }
 .day-tab-weather { display: block; font-size: 11px; font-weight: 700; margin-top: 2px; }
 
@@ -227,7 +233,7 @@
 /* ── 家庭頁 ── */
 .is-summer .family-hero {
   position: relative; overflow: hidden; border-radius: 34px; padding: 40px clamp(18px, 4vw, 44px) 80px; margin-top: 10px;
-  background: linear-gradient(165deg, #6FD6E0 0%, #9BE3DA 40%, #FFE3A3 100%);
+  background: var(--family-hero);
 }
 .is-summer .family-hero > :not(.summer-sky) { position: relative; z-index: 1; }
 .is-summer .family-hero h1 { font-family: var(--round); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
@@ -238,11 +244,11 @@
 .is-summer .family-page > .panel, .is-summer > .panel { border: 2px solid var(--ink); box-shadow: 0 6px 0 var(--ink); border-radius: 26px; }
 .is-summer .trip-card { border: 2px solid var(--ink) !important; box-shadow: 0 5px 0 var(--ink); }
 .is-summer .trip-card:hover { box-shadow: 0 9px 0 var(--ink) !important; }
-.is-summer .trip-card-cover { background: linear-gradient(135deg, #FFB65C, #FF6F8E 60%, #6FD6E0) !important; }
+.is-summer .trip-card-cover { background: var(--hero) !important; }
 .is-summer .trip-card-flag-big { animation: wiggle 3s ease-in-out infinite; display: inline-block; }
 .next-trip-pass { display: inline-block; margin: 4px 0 -6px; font-family: var(--round); font-weight: 700; color: var(--coral); text-decoration: none; }
 .next-trip-pass:hover { text-decoration: underline; }
-.is-summer .family-story { border-radius: 28px; background: linear-gradient(135deg, #FFE3A3, #FFC2B0); }
+.is-summer .family-story { border-radius: 28px; background: var(--story); }
 
 /* 拍立得 */
 .photo-wall { position: relative; z-index: 1; }
@@ -262,7 +268,7 @@
 .polaroid.is-top:hover { transform: translateY(-6px) rotate(0deg) scale(1.02); }
 .polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; pointer-events: none; }
 .polaroid > span { display: block; padding: 10px 4px 12px; text-align: center; font-weight: 700; font-size: 14px; }
-.polaroid::before { content: ''; position: absolute; width: 80px; height: 22px; top: -10px; left: calc(50% - 40px); background: #FFC83DCC; transform: rotate(-4deg); }
+.polaroid::before { content: ''; position: absolute; width: 80px; height: 22px; top: -10px; left: calc(50% - 40px); background: color-mix(in srgb, var(--sun) 80%, transparent); transform: rotate(-4deg); }
 .photo-count { position: absolute; right: 4px; bottom: 0; font-size: 12px; font-weight: 700; background: var(--ink); color: #fff; border-radius: 99px; padding: 2px 9px; }
 .photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; }
 .photo-grid li { transform: rotate(var(--r)); transition: transform .3s cubic-bezier(.3,1.6,.5,1); animation: pop-in .4s both; }
@@ -276,6 +282,111 @@
 .photo-lightbox figcaption { text-align: center; font-weight: 800; padding: 10px 0 4px; color: var(--ink); }
 .lightbox-nav { display: flex; justify-content: center; gap: 10px; }
 .lightbox-nav button { border: 2px solid var(--ink); background: var(--sun); border-radius: 99px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; color: var(--ink); }
+
+/* ── 各家庭／行程色系（data-play = 主題 preset）。用 :root 前綴，深色模式都蓋得過基本值。 ── */
+:root .is-summer[data-play="ocean"] {
+  --paper: #F2F8FB; --surface-2: #E3F0F6; --rule: #C9DFEA; --rule-soft: #DDEBF2;
+  --ink: #12303F; --ink2: #4A6472; --ink3: #88A0AC;
+  --sun: #FFD45E; --coral: #2F7A96; --sea: #3FB4CF; --sea-deep: #1D5670;
+  --glow-1: #CFEFF7; --glow-2: #FFEFC2; --particle: #FFFFFF;
+  --hero: linear-gradient(160deg, #8FDCEB 0%, #4BB0CF 42%, #2F7A96 80%, #22567A 120%);
+  --family-hero: linear-gradient(165deg, #BDEBF5 0%, #8FD3E6 45%, #EAF7FB 100%);
+  --story: linear-gradient(135deg, #D6F1F8, #FFEFC2);
+}
+:root .is-summer[data-play="mango"] {
+  --paper: #FFF6E6; --surface-2: #FFEBC7; --rule: #F0D29E; --rule-soft: #F7E3BD;
+  --ink: #33230F; --ink2: #6B5536; --ink3: #A8936F;
+  --sun: #FFD23F; --coral: #D9722E; --sea: #2FA39A; --sea-deep: #1F6E68;
+  --glow-1: #FFE08A; --glow-2: #D2F0E6; --particle: #FFF3B0;
+  --hero: linear-gradient(160deg, #FFD66B 0%, #FFAD4A 40%, #F2843A 75%, #C9562A 120%);
+  --family-hero: linear-gradient(165deg, #FFE08A 0%, #FFC872 45%, #FFF3DC 100%);
+  --story: linear-gradient(135deg, #FFE08A, #FFC9A0);
+}
+:root .is-summer[data-play="sakura"] {
+  --paper: #FFF5F7; --surface-2: #FFE6EC; --rule: #F3CBD5; --rule-soft: #F8DEE4;
+  --ink: #3A2230; --ink2: #6E5060; --ink3: #A88E9A;
+  --sun: #FFC6D4; --coral: #C8506E; --sea: #6FA8DC; --sea-deep: #3D6E9E;
+  --glow-1: #FFD9E2; --glow-2: #DDEBFA; --particle: #FFC2D1;
+  --hero: linear-gradient(160deg, #FFC9D6 0%, #F59BB4 40%, #E06E8E 75%, #B04A6A 120%);
+  --family-hero: linear-gradient(165deg, #FFD9E2 0%, #FBC4D2 45%, #FFF2F5 100%);
+  --story: linear-gradient(135deg, #FFD9E2, #E3EEFB);
+}
+:root .is-summer[data-play="matcha"] {
+  --paper: #F6F8EC; --surface-2: #E9F0D6; --rule: #D2DFB5; --rule-soft: #E2EACC;
+  --ink: #1F3320; --ink2: #4C6248; --ink3: #8A9C84;
+  --sun: #F6D35B; --coral: #4E8B3F; --sea: #3F9A8C; --sea-deep: #2E5F3A;
+  --glow-1: #E3F1B8; --glow-2: #FCEFC4; --particle: #9CCB6A;
+  --hero: linear-gradient(160deg, #D8EA9A 0%, #A9CF6A 40%, #6FA84C 75%, #3F7A34 120%);
+  --family-hero: linear-gradient(165deg, #E3F1B8 0%, #C9E39A 45%, #F8FAEE 100%);
+  --story: linear-gradient(135deg, #E3F1B8, #FCE6B8);
+}
+:root .is-summer[data-play="lagoon"] {
+  --paper: #F0FAF7; --surface-2: #DDF3EE; --rule: #BFE3DA; --rule-soft: #D5EDE7;
+  --ink: #0F2F2C; --ink2: #46625E; --ink3: #86A19C;
+  --sun: #F2C14E; --coral: #0E8C80; --sea: #2BB3A3; --sea-deep: #0A5F57;
+  --glow-1: #BFF0E5; --glow-2: #FFEFC2; --particle: #FFFFFF;
+  --hero: linear-gradient(160deg, #9BE8D8 0%, #4CC7B4 40%, #0E9C8C 75%, #0A6F66 120%);
+  --family-hero: linear-gradient(165deg, #BFF0E5 0%, #8EDDD0 45%, #FFF3CF 100%);
+  --story: linear-gradient(135deg, #BFF0E5, #FFE7A8);
+}
+:root .is-summer[data-play="chili"] {
+  --paper: #FFF4EE; --surface-2: #FFE3D6; --rule: #F1C3AE; --rule-soft: #F7D8C9;
+  --ink: #3A1A16; --ink2: #6E4A44; --ink3: #A88C86;
+  --sun: #FFC94A; --coral: #C8413B; --sea: #E8893B; --sea-deep: #8A2A25;
+  --glow-1: #FFD3B8; --glow-2: #FFE9A8; --particle: #FFE08A;
+  --hero: linear-gradient(160deg, #FFB27A 0%, #F27D55 40%, #D9503F 75%, #A8302C 120%);
+  --family-hero: linear-gradient(165deg, #FFD3B8 0%, #FFB89A 45%, #FFF2EA 100%);
+  --story: linear-gradient(135deg, #FFD3B8, #FFE9A8);
+}
+:root .is-summer[data-play="night"] {
+  --paper: #F4F3FB; --surface-2: #E6E4F7; --rule: #CDC9EC; --rule-soft: #DEDBF3;
+  --ink: #1C1F3F; --ink2: #4C4F70; --ink3: #8C8EAB;
+  --sun: #FFD66B; --coral: #3C4FA8; --sea: #EE6F9E; --sea-deep: #2A3578;
+  --glow-1: #D6D9FF; --glow-2: #FCE0EB; --particle: #FFF6C8;
+  --hero: linear-gradient(160deg, #8E9BFF 0%, #6A6FD8 40%, #3C4FA8 75%, #252F72 120%);
+  --family-hero: linear-gradient(165deg, #A9B0F2 0%, #C9CCFF 45%, #FCE4EE 100%);
+  --story: linear-gradient(135deg, #D6D9FF, #FCE0EB);
+}
+:root .is-summer[data-play="grape"] {
+  --paper: #F9F4FC; --surface-2: #EFE4F8; --rule: #DACAEE; --rule-soft: #E8DCF4;
+  --ink: #2A1D3F; --ink2: #5C4E70; --ink3: #9A8EAB;
+  --sun: #FFCF6B; --coral: #7A55B8; --sea: #E07BBE; --sea-deep: #553A88;
+  --glow-1: #EBD3F7; --glow-2: #FFE6F3; --particle: #FFF6C8;
+  --hero: linear-gradient(160deg, #E3B5F0 0%, #C08AE0 40%, #9566CF 75%, #6C45A8 120%);
+  --family-hero: linear-gradient(165deg, #D9C2F2 0%, #E8D3F7 45%, #FFF0F8 100%);
+  --story: linear-gradient(135deg, #EBD3F7, #FFE0EF);
+}
+:root .is-summer[data-play="custom"] {
+  --coral: var(--theme-accent); --sea: var(--theme-accent-2);
+  --hero: linear-gradient(160deg, color-mix(in srgb, var(--theme-accent-2) 70%, #fff) 0%, var(--theme-accent-2) 35%, var(--theme-accent) 85%);
+  --family-hero: linear-gradient(165deg, color-mix(in srgb, var(--theme-accent-2) 45%, #fff), color-mix(in srgb, var(--theme-accent) 18%, #fff));
+}
+
+/* 背景粒子：泡泡（預設）、花瓣、葉、星、火花 */
+.summer-bubble.is-petal, .summer-bubble.is-leaf {
+  top: -24px; bottom: auto; border: 0; border-radius: 80% 0 80% 0; width: calc(var(--s) * .9); height: calc(var(--s) * .7);
+  background: var(--particle); opacity: .85; animation-name: petal-fall; animation-timing-function: linear;
+}
+.summer-bubble.is-leaf { border-radius: 0 90% 0 90%; }
+.summer-bubble.is-star, .summer-bubble.is-spark {
+  border: 0; background: none; width: auto; height: auto; font-size: calc(var(--s) * 1.05); line-height: 1; color: var(--particle);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--particle) 70%, transparent);
+}
+.summer-bubble.is-star::before, .summer-bubble.is-spark::before { content: '✦'; }
+.summer-bubble.is-star { top: calc(var(--x) * .55); bottom: auto; animation-name: twinkle; animation-timing-function: ease-in-out; }
+@keyframes petal-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; } 10% { opacity: .9; }
+  50% { transform: translate(-24px, 160px) rotate(160deg); }
+  100% { transform: translate(14px, 330px) rotate(320deg); opacity: 0; }
+}
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(25deg); } }
+.summer-sun.is-moon {
+  background: radial-gradient(circle at 38% 38%, #FFFBEA, #FFF0B8 55%, #F2D98A);
+  box-shadow: 0 0 0 12px #FFF6C82E, 0 0 50px #FFF3B088; animation-name: moon-glow;
+}
+.summer-sun.is-moon i { inset: auto; width: 62%; height: 62%; right: -6%; top: -6%; background: color-mix(in srgb, var(--coral) 55%, #8E9BFF); border-radius: 50%; mask: none; animation: none; opacity: .55; }
+@keyframes moon-glow { 50% { box-shadow: 0 0 0 16px #FFF6C826, 0 0 70px #FFF3B0AA; } }
+
 
 @media (max-width: 720px) {
   .is-summer .family-hero { grid-template-columns: 1fr; border-radius: 26px; }

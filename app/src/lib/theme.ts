@@ -76,5 +76,23 @@ export function themeStyle(theme: ThemeColors): CSSProperties {
   return { '--theme-accent': theme.accent, '--theme-accent-2': theme.accent2 } as CSSProperties;
 }
 
-/** 夏日汽水主題不只換色：會開啟浪花背景、登機證倒數、打卡、工具箱等互動（styles/summer.css）。 */
-export const isSummer = (theme?: { preset?: string }) => theme?.preset === 'summer';
+/**
+ * 互動版面（styles/summer.css）：浪花／花瓣背景、登機證倒數、打卡、工具箱、拍立得。
+ * 2026-12-02 起全部家庭同行程都用，只係顏色同背景小動畫按 preset 唔同（data-play）。
+ */
+export const isSummer = (_theme?: { preset?: string }) => true;
+
+export type SkyMotif = 'bubble' | 'petal' | 'leaf' | 'star' | 'spark';
+
+const PLAY: Record<string, { motif: SkyMotif; moon?: boolean }> = {
+  summer: { motif: 'bubble' }, ocean: { motif: 'bubble' }, lagoon: { motif: 'bubble' },
+  mango: { motif: 'spark' }, chili: { motif: 'spark' },
+  sakura: { motif: 'petal' }, matcha: { motif: 'leaf' },
+  night: { motif: 'star', moon: true }, grape: { motif: 'star', moon: true },
+};
+
+/** 對應 summer.css 的 [data-play]；自訂顏色（冇 preset）用 custom，直接食 accent／accent2。 */
+export function playVariant(theme: ThemeColors) {
+  const key = theme.preset && PLAY[theme.preset] ? theme.preset : 'custom';
+  return { key, ...(PLAY[key] ?? { motif: 'bubble' as SkyMotif }) };
+}

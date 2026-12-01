@@ -12,7 +12,7 @@ import { TripHeader } from '../components/TripHeader';
 import { TripMeta } from '../components/TripMeta';
 import { PrivateBookings } from '../components/trip/PrivateBookings';
 import { friendlyDataError, getFamily, getTrip, type DataSource } from '../lib/db';
-import { isSummer, themeStyle, tripTheme } from '../lib/theme';
+import { isSummer, playVariant, themeStyle, tripTheme } from '../lib/theme';
 import { localIsoDate } from '../lib/tripDates';
 import type { TripDocument } from '../types/legacy';
 
@@ -85,6 +85,7 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
 
   const theme = tripTheme(trip.meta);
   const summer = isSummer(theme);
+  const play = playVariant(theme);
   const liveInfo = (
     <LiveInfoBar
       city={trip.meta.city}
@@ -98,9 +99,9 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
   );
 
   return (
-    <main className={`trip-page themed${summer ? ' is-summer' : ''}`} style={themeStyle(theme)}>
+    <main className={`trip-page themed${summer ? ' is-summer' : ''}`} data-play={play.key} style={themeStyle(theme)}>
       {source === 'local' && <div className="dev-banner" role="status">開發模式：正在使用本機遷移資料，不是線上資料</div>}
-      <TripHeader trip={trip} summer={summer} />
+      <TripHeader trip={trip} summer={summer} motif={play.motif} moon={play.moon} />
       <div className="trip-body">
         <Link className="back-link" to={`/f/${family}`}><ArrowLeft size={16} aria-hidden />返回家庭行程</Link>
         {(location.state as { editNotice?: string } | null)?.editNotice && (
@@ -117,7 +118,7 @@ export function Trip({ user, authReady }: { user: User | null; authReady: boolea
         {summer && <BoardingPass trip={trip} />}
         {summer ? (
           <SummerToolbox tripKey={`${family}-${tripId}`} city={trip.meta.city} coords={trip.meta.coords}
-            currency={trip.meta.currency} members={trip.members} phrasesTool={liveInfo} />
+            currency={trip.meta.currency} members={trip.members} phrasesTool={liveInfo} phraseLabel={trip.meta.phraseLabel} />
         ) : (
         <div className="trip-tools">
         <button type="button" className="trip-tools-toggle" aria-expanded={toolsOpen} aria-controls="trip-tools-content" onClick={() => setToolsOpen((v) => !v)}><span>旅途小工具 <small>天氣 · 換算 · 常用語</small></span><ChevronDown size={16} aria-hidden /></button>
