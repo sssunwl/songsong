@@ -1,0 +1,294 @@
+/* ── 夏日汽水主題（preset: summer）──────────────────────────────
+   只在 .is-summer 底下生效，其他家庭／行程完全不受影響。
+   一律淺色（沙灘底），深色模式也保持夏天感，所以這裡重設整組顏色變數。 */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+
+.is-summer, :root[data-theme="dark"] .is-summer, :root:not([data-theme="light"]) .is-summer {
+  --paper: #FFF7EA; --surface: #FFFFFF; --surface-2: #FFF1DC;
+  --ink: #12333F; --ink2: #4D6670; --ink3: #8BA0A7;
+  --rule: #F1D9B8; --rule-soft: #F7E6CC;
+  --accent: #E8512F; --accent-2: #14B4C2; --accent-ink: #FFFFFF;
+  --accent-wash: #F2603F18;
+  --sun: #FFC83D; --sea: #14B4C2; --sea-deep: #0B6B86; --coral: #F2603F; --lime: #9BD86A; --pink: #FF8FAB;
+  --round: 'Fredoka', 'Noto Sans HK', system-ui, sans-serif;
+  color-scheme: light;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, #FFE3A3 0, transparent 32%),
+    radial-gradient(circle at 92% 30%, #C9F2F0 0, transparent 30%),
+    var(--paper);
+}
+.trip-page.is-summer { min-height: 100vh; }
+.is-summer .trip-code, .is-summer .eyebrow { font-family: var(--round); letter-spacing: .04em; }
+
+/* ── 會動的天空 ── */
+.summer-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; border-radius: inherit; }
+.summer-sun {
+  position: absolute; right: 7%; top: 10%; width: 86px; height: 86px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #FFE48A, var(--sun) 60%, #FFA93D);
+  box-shadow: 0 0 0 14px #FFC83D33, 0 0 0 30px #FFC83D1A, 0 0 60px #FFB13D88;
+  animation: sun-pulse 4.5s ease-in-out infinite;
+}
+.summer-sun i { position: absolute; inset: -26px; border-radius: 50%; background: repeating-conic-gradient(#FFC83D55 0 8deg, transparent 8deg 22deg); animation: spin 28s linear infinite; mask: radial-gradient(circle, transparent 52%, #000 53%); }
+.summer-sky.is-compact .summer-sun { width: 58px; height: 58px; top: 14%; right: 5%; }
+.summer-cloud { position: absolute; height: 26px; width: 92px; border-radius: 30px; background: #fff; opacity: .9; filter: drop-shadow(0 6px 10px #0B6B8615); animation: drift 38s linear infinite; }
+.summer-cloud::before, .summer-cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.summer-cloud::before { width: 42px; height: 42px; left: 14px; top: -20px; }
+.summer-cloud::after { width: 30px; height: 30px; left: 46px; top: -12px; }
+.summer-cloud.is-a { top: 18%; left: -20%; }
+.summer-cloud.is-b { top: 42%; left: -30%; transform: scale(.7); animation-duration: 52s; animation-delay: -18s; }
+.summer-bubble { position: absolute; bottom: -20px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; border: 2px solid #ffffffcc; background: radial-gradient(circle at 30% 30%, #ffffffcc, #ffffff22 60%); animation: bubble var(--d) ease-in infinite; animation-delay: var(--delay); }
+.summer-waves { position: absolute; left: 0; bottom: -1px; width: 200%; height: 70px; }
+.summer-sky.is-compact .summer-waves { height: 46px; }
+.summer-waves .wave { animation: wave 14s linear infinite; }
+.summer-waves .is-back { fill: #14B4C255; animation-duration: 22s; }
+.summer-waves .is-mid { fill: #14B4C2AA; animation-duration: 16s; animation-direction: reverse; }
+.summer-waves .is-front { fill: var(--paper); animation-duration: 11s; }
+
+@keyframes sun-pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 18px #FFC83D33, 0 0 0 38px #FFC83D14, 0 0 80px #FFB13DAA; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { to { transform: translateX(160vw); } }
+@keyframes bubble { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-260px) scale(1.1); opacity: 0; } }
+@keyframes wave { to { transform: translateX(-50%); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+
+/* ── 行程頁抬頭 ── */
+.is-summer .trip-hero {
+  position: relative; overflow: hidden; max-width: none; border: 0;
+  background: linear-gradient(160deg, #FFB65C 0%, #FF8A5B 38%, #FF6F8E 70%, #8E7CFF 120%);
+  color: #fff; padding-bottom: 46px;
+}
+.is-summer .trip-hero-copy { position: relative; z-index: 1; max-width: 960px; margin-inline: auto; padding-top: 34px; }
+.is-summer .trip-hero-copy h1 { color: #fff; font-family: var(--round); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -.01em; text-shadow: 0 3px 0 #E8512F66; -webkit-text-fill-color: #fff; background: none; }
+.is-summer .trip-hero .eyebrow, .is-summer .trip-subtitle, .is-summer .trip-dates { color: #FFF8EE; }
+.is-summer .trip-hero .trip-countdown { background: #fff; color: var(--coral); font-weight: 900; border-radius: 99px; padding: 4px 12px; box-shadow: 0 4px 0 #E8512F44; animation: wiggle 2.8s ease-in-out infinite; }
+.is-summer .trip-hero .text-link { color: #fff; }
+
+.is-summer .back-link { font-weight: 700; }
+.is-summer .trip-shortcuts .secondary-button, .is-summer .trip-shortcuts .primary-link {
+  border-radius: 99px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 800;
+  box-shadow: 0 3px 0 var(--ink); transition: transform .15s, box-shadow .15s;
+}
+.is-summer .trip-shortcuts .secondary-button:hover, .is-summer .trip-shortcuts .primary-link:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
+.is-summer .trip-shortcuts .primary-link { background: var(--sun); }
+.is-summer .trip-shortcuts .secondary-button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+/* ── 登機證 ── */
+.boarding-pass { display: grid; grid-template-columns: minmax(0, 1fr) 104px; margin: 18px 0 22px; filter: drop-shadow(0 14px 22px #0B6B8630); animation: pop-in .5s cubic-bezier(.16,1,.3,1) both; }
+.bp-main, .bp-stub { border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.bp-main {
+  position: relative; display: grid; gap: 12px; padding: 18px 20px; border-radius: 20px 0 0 20px;
+  background: linear-gradient(135deg, #fff 0 62%, #E9FBFB 100%);
+  -webkit-mask: radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
+          mask: radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
+}
+.bp-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bp-tag { font-family: var(--round); font-size: 12px; font-weight: 700; color: #fff; background: var(--sea); padding: 3px 10px; border-radius: 99px; }
+.bp-code { font-size: 15px; font-weight: 700; color: var(--sea-deep); }
+.bp-status { font-size: 11.5px; font-weight: 700; color: var(--coral); background: #FFE9E3; padding: 2px 8px; border-radius: 6px; }
+.bp-route { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; align-items: center; gap: 10px; }
+.bp-port { display: grid; line-height: 1.1; }
+.bp-port.is-to { text-align: right; }
+.bp-port b { font-family: var(--round); font-size: clamp(30px, 8vw, 44px); font-weight: 700; color: var(--ink); }
+.bp-port small { font-family: var(--round); font-size: 16px; font-weight: 600; color: var(--coral); }
+.bp-port em { font-style: normal; font-size: 11px; color: var(--ink3); }
+.bp-flight { display: flex; align-items: center; gap: 4px; color: var(--sea); }
+.bp-flight i { flex: 1; border-top: 2px dashed currentColor; }
+.bp-flight svg { animation: fly 2.6s ease-in-out infinite; }
+@keyframes fly { 50% { transform: translateX(6px) translateY(-3px) rotate(-6deg); } }
+.bp-count { display: flex; gap: 8px; }
+.bp-count > span { display: grid; place-items: center; min-width: 54px; padding: 7px 4px 5px; border-radius: 12px; background: var(--ink); color: #fff; }
+.bp-count b { font-family: var(--round); font-size: 24px; line-height: 1; font-weight: 700; }
+.bp-count .is-sec b { color: var(--sun); animation: tick .35s ease-out; }
+.bp-count small { font-size: 10px; opacity: .75; }
+@keyframes tick { from { transform: translateY(-6px); opacity: .3; } }
+.bp-done { font-weight: 800; }
+.bp-hint { font-size: 11px; color: var(--ink3); }
+.bp-stub {
+  position: relative; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 12px 8px;
+  border-radius: 0 20px 20px 0; background: var(--sun); border-left: 2px dashed #12333F55;
+  transform-origin: left center; transition: transform .6s cubic-bezier(.3,1.6,.5,1), opacity .4s;
+}
+.bp-stub:hover { transform: rotate(3deg); }
+.boarding-pass.is-torn .bp-stub { transform: translate(14px, 18px) rotate(12deg); }
+.bp-stub-date { font-size: 20px; font-weight: 700; }
+.bp-stub-who { font-size: 11px; font-weight: 800; }
+.bp-barcode { width: 64px; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px); border-radius: 2px; }
+.bp-stub small { font-family: var(--round); font-size: 11px; font-weight: 700; }
+
+/* ── 工具箱 ── */
+.summer-toolbox { margin: 0 0 18px; }
+.toolbox-tiles { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; }
+.toolbox-tiles::-webkit-scrollbar { display: none; }
+.toolbox-tile {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 7px; padding: 10px 15px 10px 10px; border-radius: 99px;
+  border: 2px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: 14px; cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink); animation: pop-in .45s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 60ms);
+  transition: transform .15s, box-shadow .15s, background .2s;
+}
+.toolbox-tile:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 5px 0 var(--ink); }
+.toolbox-tile[aria-selected="true"] { background: var(--sun); }
+.toolbox-tile:nth-child(2)[aria-selected="true"] { background: #C9F2F0; }
+.toolbox-tile:nth-child(3)[aria-selected="true"] { background: #FFD4DE; }
+.toolbox-tile:nth-child(4)[aria-selected="true"] { background: #DDF3C8; }
+.toolbox-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); font-size: 17px; }
+.toolbox-tile:hover .toolbox-icon { animation: wiggle .5s; }
+.toolbox-panel { position: relative; overflow: hidden; padding: 18px; border-radius: 22px; background: #fff; border: 2px solid var(--ink); box-shadow: 0 5px 0 var(--ink); animation: pop-in .35s cubic-bezier(.16,1,.3,1); }
+.toolbox-panel .live-wrap { margin: 0; }
+
+.tool-sun { display: grid; gap: 14px; }
+.tool-sun-now { display: flex; align-items: center; gap: 12px; }
+.tool-sun-emoji { font-size: 44px; animation: wiggle 3s ease-in-out infinite; }
+.tool-sun-now b { display: block; font-family: var(--round); font-size: 38px; line-height: 1; }
+.tool-sun-now small { color: var(--ink2); }
+.uv-meter { display: grid; gap: 6px; }
+.uv-track { position: relative; height: 12px; border-radius: 99px; background: linear-gradient(90deg, #9BD86A, #FFC83D 35%, #FF8A3D 60%, #F2603F 80%, #A855F7); }
+.uv-track i { position: absolute; top: 50%; left: calc(var(--uv) * 100%); width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); transform: translate(-50%, -50%); transition: left 1s cubic-bezier(.16,1,.3,1); }
+.uv-meter small { font-weight: 700; color: var(--ink2); }
+.water-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; font-size: 14px; }
+.water-cups { display: flex; gap: 2px; }
+.water-cups button { border: 0; background: none; font-size: 22px; cursor: pointer; filter: grayscale(1); opacity: .35; transition: transform .2s, filter .2s, opacity .2s; padding: 2px; }
+.water-cups button.is-full { filter: none; opacity: 1; animation: pop-in .3s; }
+.water-cups button:hover { transform: translateY(-3px); }
+
+.tool-split { display: grid; gap: 14px; }
+.split-amount { display: grid; gap: 6px; font-weight: 700; }
+.split-amount input { font-family: var(--round); font-size: 30px; font-weight: 700; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--ink); background: var(--surface-2); color: var(--ink); width: 100%; }
+.split-people { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.split-people button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); background: var(--sun); font-size: 20px; font-weight: 900; cursor: pointer; color: var(--ink); }
+.split-people b { font-family: var(--round); font-size: 26px; min-width: 28px; text-align: center; }
+.split-tips { display: flex; gap: 8px; flex-wrap: wrap; }
+.split-tips button { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.split-tips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.split-result { margin: 0; padding: 14px 16px; border-radius: 16px; background: linear-gradient(120deg, #FFE7A8, #FFD0C2); font-weight: 800; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.split-result b { font-family: var(--round); font-size: 34px; color: var(--coral); }
+.split-result small { color: var(--ink2); font-size: 14px; }
+
+.tool-wheel { display: grid; justify-items: center; gap: 12px; }
+.wheel-stage { position: relative; width: min(290px, 68vw); aspect-ratio: 1; }
+.wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--ink); box-shadow: 0 6px 0 var(--ink); transition: transform 4.2s cubic-bezier(.12,.8,.18,1); position: relative; }
+.wheel-stage { --wheel-r: min(145px, 34vw); }
+.wheel-label { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.wheel-label > span { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; line-height: 1.1; }
+.wheel-label i { font-style: normal; font-size: 22px; }
+.wheel-label small { font-weight: 800; font-size: 12px; }
+.wheel-pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 26px; color: var(--coral); text-shadow: 0 2px 0 var(--ink); }
+.wheel-hub { position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; border-radius: 50%; border: 4px solid var(--ink); background: var(--sun); font-family: var(--round); font-size: 20px; font-weight: 700; color: var(--ink); cursor: pointer; box-shadow: 0 4px 0 var(--ink); transition: transform .15s; }
+.wheel-hub:hover:not(:disabled) { transform: scale(1.08); }
+.wheel-result { margin: 0; font-weight: 700; text-align: center; color: var(--ink2); }
+.wheel-result b { color: var(--coral); font-size: 1.15em; }
+
+.tool-pack { position: relative; display: grid; gap: 12px; }
+.pack-bar { position: relative; height: 26px; border-radius: 99px; background: var(--surface-2); border: 2px solid var(--ink); overflow: hidden; }
+.pack-bar i { position: absolute; inset: 0 auto 0 0; width: var(--pct); background: repeating-linear-gradient(-45deg, var(--sea) 0 10px, #3FCFD9 10px 20px); transition: width .5s cubic-bezier(.16,1,.3,1); animation: stripes 1s linear infinite; background-size: 28px 28px; }
+@keyframes stripes { to { background-position: 28px 0; } }
+.pack-bar span { position: relative; display: grid; place-items: center; height: 100%; font-family: var(--round); font-weight: 700; font-size: 13px; }
+.tool-pack ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.tool-pack li button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: background .2s, transform .15s; }
+.tool-pack li button:hover { transform: translateX(3px); }
+.tool-pack li button[aria-pressed="true"] { background: #E4F8DA; border-color: var(--lime); text-decoration: line-through; color: var(--ink2); }
+
+/* 彩紙 */
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 5; }
+.confetti i { position: absolute; top: 40%; left: var(--cx); width: 8px; height: 13px; border-radius: 2px; background: hsl(var(--ch) 90% 60%); animation: confetti 1.4s cubic-bezier(.2,.7,.4,1) forwards; animation-delay: var(--cd); transform: rotate(var(--cr)); opacity: 0; }
+@keyframes confetti { 0% { opacity: 1; transform: translateY(0) rotate(var(--cr)); } 100% { opacity: 0; transform: translateY(-180px) translateX(20px) rotate(calc(var(--cr) + 540deg)); } }
+
+/* ── 日期分頁：沙灘球膠囊＋天氣 ── */
+.is-summer .day-tabs-float { background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 2px dashed var(--rule); }
+.is-summer .day-tab-float { border-radius: 18px; border: 2px solid var(--ink); background: #fff; box-shadow: 0 3px 0 var(--ink); min-width: 76px; transition: transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .15s; }
+.is-summer .day-tab-float:hover { transform: translateY(-3px) rotate(-2deg); color: var(--ink); border-color: var(--ink); }
+.is-summer .day-tab-float[aria-current="true"] { background: linear-gradient(135deg, var(--coral), #FF8A5B); color: #fff; border-color: var(--ink); transform: translateY(-2px); }
+.is-summer .day-tab-num { font-family: var(--round); font-weight: 700; }
+.day-tab-weather { display: block; font-size: 11px; font-weight: 700; margin-top: 2px; }
+
+/* ── 一天：打卡進度＋時間線 ── */
+.is-summer .day-view { animation: pop-in .4s cubic-bezier(.16,1,.3,1); }
+.is-summer .day-view-head h2 { font-family: var(--round); font-size: 26px; font-weight: 700; }
+.day-progress { position: relative; display: grid; gap: 6px; margin: 0 0 16px; }
+.day-progress-track { position: relative; height: 12px; border-radius: 99px; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
+.day-progress-track i { position: absolute; inset: 0 auto 0 0; width: var(--pct); border-radius: 99px; background: linear-gradient(90deg, var(--sea), var(--lime)); transition: width .6s cubic-bezier(.16,1,.3,1); }
+.day-progress-track b { position: absolute; top: 50%; left: var(--pct); font-size: 22px; transform: translate(-60%, -62%) scaleX(-1); transition: left .6s cubic-bezier(.16,1,.3,1); }
+.day-progress small { font-weight: 800; color: var(--ink2); }
+
+.block-list.is-timeline { position: relative; gap: 12px; }
+.block-list.is-timeline::before { content: ''; position: absolute; left: 17px; top: 10px; bottom: 10px; border-left: 3px dotted var(--sea); }
+.timeline-row { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: start; animation: pop-in .45s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 55ms); }
+.stamp-button { position: relative; z-index: 1; width: 36px; height: 36px; margin-top: 8px; border-radius: 50%; border: 3px solid var(--sea); background: #fff; color: #fff; font-weight: 900; font-size: 18px; cursor: pointer; transition: transform .25s cubic-bezier(.3,1.8,.5,1), background .2s; }
+.stamp-button:hover { transform: scale(1.12); }
+.stamp-button[aria-pressed="true"] { background: var(--lime); border-color: #5FAF3A; transform: rotate(-12deg) scale(1.05); }
+.is-summer .block-card { border-radius: 18px; border: 2px solid var(--rule); background: #fff; box-shadow: 0 4px 0 var(--rule); transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s, border-color .2s; }
+.is-summer .block-card:hover { transform: translateY(-3px); border-color: var(--block-color); box-shadow: 0 7px 0 color-mix(in srgb, var(--block-color) 40%, transparent); }
+.timeline-row.is-stamped .block-card { opacity: .62; }
+.timeline-row.is-stamped .block-card::after { content: 'DONE ✓'; position: absolute; right: 12px; bottom: 10px; font-family: var(--round); font-weight: 700; font-size: 13px; color: #5FAF3A; border: 2px solid #5FAF3A; border-radius: 6px; padding: 0 6px; transform: rotate(-10deg); animation: pop-in .3s; }
+
+.is-summer .travel-details, .is-summer .trip-tools { border-radius: 18px; }
+
+/* ── 家庭頁 ── */
+.is-summer .family-hero {
+  position: relative; overflow: hidden; border-radius: 34px; padding: 40px clamp(18px, 4vw, 44px) 80px; margin-top: 10px;
+  background: linear-gradient(165deg, #6FD6E0 0%, #9BE3DA 40%, #FFE3A3 100%);
+}
+.is-summer .family-hero > :not(.summer-sky) { position: relative; z-index: 1; }
+.is-summer .family-hero h1 { font-family: var(--round); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.is-summer .family-hero-code { display: inline-block; background: #fff; padding: 4px 12px; border-radius: 99px; font-weight: 700; box-shadow: 0 3px 0 var(--ink); border: 2px solid var(--ink); }
+.is-summer .family-hero-avatars li { transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.is-summer .family-hero-avatars li:hover { transform: translateY(-6px) rotate(-8deg) scale(1.12); }
+.is-summer .family-nav a { border-radius: 99px; border: 2px solid var(--ink); background: #fff; font-weight: 800; box-shadow: 0 3px 0 var(--ink); }
+.is-summer .family-page > .panel, .is-summer > .panel { border: 2px solid var(--ink); box-shadow: 0 6px 0 var(--ink); border-radius: 26px; }
+.is-summer .trip-card { border: 2px solid var(--ink) !important; box-shadow: 0 5px 0 var(--ink); }
+.is-summer .trip-card:hover { box-shadow: 0 9px 0 var(--ink) !important; }
+.is-summer .trip-card-cover { background: linear-gradient(135deg, #FFB65C, #FF6F8E 60%, #6FD6E0) !important; }
+.is-summer .trip-card-flag-big { animation: wiggle 3s ease-in-out infinite; display: inline-block; }
+.next-trip-pass { display: inline-block; margin: 4px 0 -6px; font-family: var(--round); font-weight: 700; color: var(--coral); text-decoration: none; }
+.next-trip-pass:hover { text-decoration: underline; }
+.is-summer .family-story { border-radius: 28px; background: linear-gradient(135deg, #FFE3A3, #FFC2B0); }
+
+/* 拍立得 */
+.photo-wall { position: relative; z-index: 1; }
+.photo-wall-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.photo-wall-title { font-family: var(--round); font-weight: 700; font-size: 15px; background: #fff; padding: 3px 12px; border-radius: 99px; border: 2px solid var(--ink); }
+.photo-wall-toggle { border: 2px solid var(--ink); background: var(--sun); color: var(--ink); border-radius: 99px; padding: 5px 13px; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+.photo-stack { position: relative; height: clamp(300px, 46vw, 400px); }
+.polaroid {
+  position: absolute; inset: 0 auto auto 50%; width: min(330px, 80%); margin-left: calc(min(330px, 80%) / -2);
+  padding: 10px 10px 0; background: #fff; border: 0; border-radius: 6px; box-shadow: 0 16px 30px -14px #12333F66;
+  transform: translateY(calc(var(--depth) * 9px)) rotate(var(--r)) scale(calc(1 - var(--depth) * .04));
+  z-index: calc(10 - var(--depth)); transition: transform .45s cubic-bezier(.16,1,.3,1); font: inherit; color: var(--ink);
+  touch-action: none; user-select: none;
+}
+.polaroid.is-top { cursor: grab; }
+.polaroid.is-top:active { cursor: grabbing; }
+.polaroid.is-top:hover { transform: translateY(-6px) rotate(0deg) scale(1.02); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; pointer-events: none; }
+.polaroid > span { display: block; padding: 10px 4px 12px; text-align: center; font-weight: 700; font-size: 14px; }
+.polaroid::before { content: ''; position: absolute; width: 80px; height: 22px; top: -10px; left: calc(50% - 40px); background: #FFC83DCC; transform: rotate(-4deg); }
+.photo-count { position: absolute; right: 4px; bottom: 0; font-size: 12px; font-weight: 700; background: var(--ink); color: #fff; border-radius: 99px; padding: 2px 9px; }
+.photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; }
+.photo-grid li { transform: rotate(var(--r)); transition: transform .3s cubic-bezier(.3,1.6,.5,1); animation: pop-in .4s both; }
+.photo-grid li:hover { transform: rotate(0) scale(1.06); z-index: 2; }
+.photo-grid button { width: 100%; padding: 6px 6px 0; border: 0; background: #fff; border-radius: 4px; box-shadow: 0 8px 16px -10px #12333F88; cursor: zoom-in; font: inherit; color: var(--ink); }
+.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.photo-grid span { display: block; padding: 5px 2px 7px; font-size: 11px; font-weight: 700; }
+.photo-lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: #12333FDD; backdrop-filter: blur(6px); animation: pop-in .25s; }
+.photo-lightbox figure { margin: 0; max-width: min(720px, 100%); background: #fff; padding: 12px; border-radius: 8px; }
+.photo-lightbox img { width: 100%; max-height: 72vh; object-fit: contain; display: block; }
+.photo-lightbox figcaption { text-align: center; font-weight: 800; padding: 10px 0 4px; color: var(--ink); }
+.lightbox-nav { display: flex; justify-content: center; gap: 10px; }
+.lightbox-nav button { border: 2px solid var(--ink); background: var(--sun); border-radius: 99px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; color: var(--ink); }
+
+@media (max-width: 720px) {
+  .is-summer .family-hero { grid-template-columns: 1fr; border-radius: 26px; }
+  .boarding-pass { grid-template-columns: minmax(0, 1fr) 78px; }
+  .bp-main { padding: 14px; }
+  .bp-count > span { min-width: 0; flex: 1; }
+  .bp-count b { font-size: 20px; }
+  .bp-stub-date { font-size: 15px; }
+  .bp-barcode { width: 46px; }
+  .summer-sun { width: 60px; height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-summer *, .is-summer *::before, .is-summer *::after { animation: none !important; transition-duration: .01ms !important; }
+  .summer-bubble, .summer-cloud { display: none; }
+}

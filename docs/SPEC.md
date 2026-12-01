@@ -668,3 +668,56 @@ SS 指定參考 UGO「打工仔請假攻略」圖：一個窗口一排，每天�
 
 ### F5 Mok 家成員
 2026-09-12 寫入 9 位：秀 燕 萍 七 寧 婷 婷仔 B Sun；曼谷 2026 同行 8 位（燕不去）。成員 id 用粵拼（sau / yin / ping / chat / ning / ting / tingjai / b / sun），之後改顯示名不影響檔期與記帳引用。
+
+
+## 附錄 G：2026-10-29 家庭獨立頁更新
+
+本次使用者指示優先於舊名稱與網域規劃。目標自訂網域改為 song2.sssuni.com，沿用 songsong Worker；現有資料夾與 GitHub repo 為 SunFamilyTrip，沒有另建副本。兩家庭頁各有主題，家庭內導覽及登入返回皆維持該家庭，不顯示回總首頁入口；免登入可讀行程，沿用現有公開閱讀模式，不代表禁止持另一家庭網址的人讀取。
+
+sunlau 改名「99豬仔團」，領隊區名稱「99堅毅的領隊們」，授權 laungaeyin@hotmail.com（彥）、ssssunyi@gmail.com（怡）、sssunjp@gmail.com（琳）對應 Firebase UID，保留原領隊。成員 ID 不改，名字顯示中文並保留英文別名：lam 琳、ricky 合、robin 德、jolin 芳、pat 容、yi 怡、justin 彥、han 慳、masa 嘉；保留原動物與小童屬性。
+
+新增旅程：2026/11/20–23 首爾（德容彥芳）、12/19–23 大阪（德容彥芳合慳）；2027/2/3–7 大邱新年、3/25–4/2 或 4/3（土耳其待定）、12/27–2028/1/1 峴港。未提供同行者不預設全員，未定回程顯示原文並以 4/3 作排期上限。新旅程建立空白每日行程，不捏造活動。可使用使用者提供 Google Photos 家庭相簿照片。
+
+視覺以活潑旅行手帳、暖色紙張及照片拼貼為主；sunlau 暖橘，mok 湖水青，已有家庭設定仍可選色。加入 hover、鍵盤 focus 與捲動淡入，尊重 prefers-reduced-motion。favicon 為微笑旅行箱與太陽。
+
+
+### 2026-10-29 品牌確認
+使用者確認正式品牌與網址為 Songsong / songsong.sssuni.com；已自行將資料夾改為 /Users/sws/Sun/Claude/songsong，GitHub 改為 sssunwl/songsong。保留 song2.sssuni.com 舊連結。此決定取代附錄 G 先前 Song2 命名。
+
+
+### 2026-10-29 手機行程改版
+以手機閱讀為主：清除 block-card 舊雙欄 Grid，摘要顯示時間、類型、完整可換行標題與單行描述；詳細資訊按需展開，地圖連結毋須展開。日期橫向列固定在全站 header 下方，工具（天氣、匯率、常用語）預設收合，不擋行程。增加行程/指南/相簿/旅行資料快捷導航與單日項目數；資料沒有則不捏造。家庭行程卡手機改成短列表。各家庭登入頁標示該家名稱、驗證領隊身分，不能把登入成功誤認為已取得該家編輯權。三位新領隊授權仍依使用者先前決定延後。台北秋涼行程相簿更新為 https://photos.app.goo.gl/nmf9VTWYDYd8Gax28 。
+
+
+### 2026-10-29 flight and dining update
+Daegu Feb 3-8 2027; groups per user screenshots. Flight arrival/departure times are local to each airport: do not calculate cross-timezone arrival from naive durationMin. Preserve undefined flights/times as pending. Taipei additions per user; 10 diners is a reservation size and does not alter family membership. Booking references must never be placed in public trip documents or source: store in users/{existingLeaderUid}/tripBookings/{familyId}--{tripId}, using existing owner-only Rules; leader-only UI reads only the current user private copy. New leader grants remain deferred; copying private bookings to future authorized leaders is an explicit future admin step.
+
+
+### 2026-10-29 Mok theme and Bangkok dining
+User requests no green for Mok family. Use warm terracotta and cream for the family shell, postcard, family theme and Bangkok trip theme. Bangkok Dec10 19:30 Laylao Thai food, booking only opens in November (not yet booked); Dec12 19:00 Seabangkok Thai seafood booked; Dec13 19:00 iODE French private room booked; Dec14 afternoon flight, exact details pending. Dec11 has no supplied activities and remains empty. Preserve existing itinerary and other family data.
+
+### 2026-11-18 Mok Bangkok dining update
+Lay Lao on Dec10 is now booked for 8 people at 19:30. `app/scripts/laylao-booked-2026-11-18.ts` updates only the existing itinerary block in a Firestore transaction, removes the reservation warning, increments the document version and verifies the resulting block; do not place the booking email or any confirmation reference in the public trip document. This supersedes the “not yet booked” status above. The script exists locally, but its production execution is not independently evidenced by this project-log review.
+
+
+### 2026-10-29 Taipei accommodation correction
+User confirms the whole Taipei stay is at Ximending Airbnb, Oct16-19. Remove Oct18 Airbnb checkout and Beitou Wellspring check-in, replace Oct19 hotel checkout with Airbnb checkout before 11:00 airport departure, and remove the Beitou day heading. Flights, dining and album unchanged. This supersedes all previous Beitou accommodation plans.
+
+### 2026-11-30 B・Sun December dining and itinerary update
+
+The `bbpig` December trip now includes the supplied Taipei and Bangkok meals, joint Bangkok bookings with the Mok family, two Hong Kong dinners, and the provisional HX682 return on 2027-01-03. Restaurant entries were expanded with full names, booking details, specialties, recommended dishes in Chinese and the local language, warnings, map links, and multiple food photos; the corresponding Mok Bangkok entries were updated to match. The production update scripts are retained in `app/scripts/bbpig-*-2026-11-30.ts`, and the refreshed app build includes the new dining assets.
+
+Still unresolved: confirm the exact venue for both Hong Kong dinners, verify which 蔣母鴨 branch is intended, confirm whether 蒸天下 accepts the planned 20:00 seating, and resolve the 詹記 11:30 timing warning. HX682 remains explicitly provisional until the ticket date and time are confirmed; restaurant descriptions, prices, opening hours, booking terms, and photo-use rights should be rechecked before relying on them during the trip or publishing them externally.
+
+
+## 附錄 H：2026-11-07 爆爆豬B 與 12 月行程
+
+新增第三個家庭「爆爆豬B」（`bbpig`），成員為 B、Sun，使用粉紅暖色主題；首頁、家庭導覽與登入路徑已加入該家庭入口。新增「12月 台北・曼谷・香港」行程，範圍為 2026-12-02 至 2027-01-03，已知航班與住宿依使用者資料填入，沒有資料的日期維持空白；香港回沖繩的確實日期與時間仍標示待定，不以預估值冒充已訂。
+
+正式資料寫入腳本為 `app/scripts/add-bbpig-december-2026-11-07.ts`，只在家庭或行程不存在時新增，執行前要求當日備份與明確 production 確認，不覆寫既有內容；私人訂單資訊不得搬到公開頁面或此規格。下一步需在正式站確認家庭入口、登入返回、33 天日期列、跨城市時區、兩筆仍待出票航班及未訂回程提示，完成測試與 production build 後再提交目前工作樹。
+
+### 2026-11-08 出票與寄艙行李更新
+
+爆爆豬B 的 12 月三班已知航班 MM925、VZ567、TG638 均改為已出票，移除這三班的「出票中」提醒；香港回沖繩 HX682 仍未訂，必須保留警示。寄艙行李為 MM925、TG638 每人 20kg，VZ567 每人 15kg；訂位代號與電子機票號碼仍不得寫入免登入可讀的家庭頁。
+
+更新腳本為 `app/scripts/bbpig-ticketed-2026-11-08.ts` 與 `app/scripts/bbpig-baggage-2026-11-08.ts`，兩者皆要求既有備份、明確 production 確認、拒絕 emulator，並以 transaction 增加行程版本。下一步需在正式站逐班核對「已出票」、行李公斤數及 HX682 未訂提示，再完成現有測試、production build 與工作樹提交。

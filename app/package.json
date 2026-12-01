@@ -14,7 +14,7 @@
     "migration:add-trip": "tsx migration/add-trip.ts",
     "migration:fix-guide": "tsx migration/fix-guide-schema.ts",
     "test:rules": "CI=true XDG_CONFIG_HOME=/tmp/songsong-firebase-config FIRESTORE_RULES_TEST_PORT=8085 firebase emulators:exec --config firebase.rules-test.json --only firestore \"vitest run tests/firestore.rules.test.ts\"",
-    "test:unit": "vitest run tests/maps.test.ts tests/copyText.test.ts tests/csv.test.ts tests/holidays.test.ts tests/windowConflicts.test.ts",
+    "test:unit": "vitest run tests/maps.test.ts tests/copyText.test.ts tests/csv.test.ts tests/holidays.test.ts tests/windowConflicts.test.ts tests/schools.test.ts tests/leaveTiles.test.ts tests/tripDates.test.ts tests/theme.test.ts",
     "seed:emulator": "tsx scripts/seed-emulator.ts",
     "dev:emulator": "VITE_USE_FIREBASE_EMULATOR=true vite",
     "emulators": "firebase emulators:start --only firestore,auth,storage --project sunfamily-trips",

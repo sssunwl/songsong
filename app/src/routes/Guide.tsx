@@ -17,6 +17,7 @@ import {
 } from '../lib/db';
 import { uploadGuideImage } from '../lib/images';
 import { normalizeGuideName } from '../lib/csv';
+import { themeStyle, tripTheme } from '../lib/theme';
 import type { GuideItem } from '../types/trip';
 import type { TripDocument } from '../types/legacy';
 
@@ -113,7 +114,7 @@ export function Guide({ user, authReady }: { user: User | null; authReady: boole
   if (!trip) return <main className="page page-narrow"><h1>載入失敗</h1><p className="error-state">{error || '找不到行程。'}</p><button className="primary-button" type="button" onClick={() => setLoadKey((key) => key + 1)}>重試</button></main>;
 
   return (
-    <main className="page guide-page">
+    <main className="page guide-page themed" style={themeStyle(tripTheme(trip.meta))}>
       {source === 'local' && <div className="dev-banner" role="alert">開發模式：正在使用本機遷移資料，不是線上資料；編輯已停用</div>}
       <Link className="back-link" to={`/f/${familyId}/t/${tripId}`}><ArrowLeft size={16} aria-hidden />返回行程</Link>
       <header className="guide-header"><div><p className="eyebrow">{trip.meta.title}</p><h1>指南＆必買</h1><p className="lede">把想吃、想逛和要買的東西放在同一份清單。</p></div>{canEdit && <div className="guide-actions"><button className="primary-button" type="button" onClick={() => setEditing(newGuideItem())}><Plus aria-hidden />新增項目</button><button className="secondary-button" type="button" onClick={() => setCsvOpen(true)}><FileSpreadsheet aria-hidden />CSV 匯入</button><button className="secondary-button" type="button" onClick={() => setImportOpen(true)}><ShoppingBag aria-hidden />從其他行程匯入必買</button></div>}</header>

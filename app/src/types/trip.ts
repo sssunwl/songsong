@@ -64,6 +64,7 @@ export interface Day {
 
 export interface TripMember {
   id: string; name: string; avatar: string;
+  englishName?: string;
   role?: string;
   defaultRole?: string;
   excludeFromSplit?: boolean;
@@ -111,6 +112,8 @@ export interface Trip {
     phrases?: Phrase[];
     phraseLang?: string;   // 語音合成用，如 ko-KR / th-TH
     phraseLabel?: string;  // 顯示用，如「韓文」
+    /** 行程主題色。沒設就依目的地自動配（lib/theme.ts，SPEC 附錄 F） */
+    theme?: { preset?: string; accent: string; accent2: string };
   };
   members: TripMember[];
   days: Day[];
@@ -153,7 +156,8 @@ export const PERSONAL_EVENT_BLOCKING: PersonalEventKind[] = ['work', 'block'];
 
 export interface Family {
   id: string; name: string; shortName: string;
-  theme: { accent: string; bg: string };
+  /** accent2 / preset 為 2026-09-12 新增；舊資料只有 accent + bg */
+  theme: { accent: string; bg: string; accent2?: string; preset?: string };
   leaders: string[];
   members: TripMember[];
   holidayCountries: string[];

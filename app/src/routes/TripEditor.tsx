@@ -10,7 +10,7 @@ import {
 } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import type { User } from 'firebase/auth';
-import { ArrowLeft, BookOpen, Boxes, Users } from 'lucide-react';
+import { ArrowLeft, BookOpen, Boxes, Palette, Users } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BlockLibrary } from '../components/editor/BlockLibrary';
@@ -18,7 +18,9 @@ import { EditorCanvas } from '../components/editor/EditorCanvas';
 import { ImportDayDialog } from '../components/editor/ImportDayDialog';
 import { MembersDialog } from '../components/editor/MembersDialog';
 import { PropertyPanel } from '../components/editor/PropertyPanel';
+import { ThemePicker } from '../components/ThemePicker';
 import { createBlock, normalizeOrders } from '../editor/blockTemplates';
+import { THEME_PRESETS, themeStyle, tripTheme, type ThemeColors } from '../lib/theme';
 import {
   VersionConflictError,
   deleteFamilyPreset,
@@ -325,6 +327,15 @@ export function TripEditor({ user, authReady }: { user: User | null; authReady: 
     setMembersOpen(false);
   }
 
+  /** null = 回到依目的地自動配色。刪掉整個 key，不寫 undefined（Firestore 不收 undefined） */
+  function applyTheme(theme: ThemeColors | null) {
+    if (disabled) return;
+    mutate((current) => {
+      const { theme: _previous, ...meta } = current.meta;
+      return { ...current, meta: theme ? { ...meta, theme: { preset: theme.preset, accent: theme.accent, accent2: theme.accent2 } } : meta };
+    });
+  }
+
   function importDay(_day: Day, importedBlocks: Block[]) {
     if (disabled) return;
     mutate((current) => {
@@ -377,12 +388,15 @@ export function TripEditor({ user, authReady }: { user: User | null; authReady: 
   if (!trip || !family) return <main className="page page-narrow"><h1>載入失敗</h1><p className="error-state">{error || '找不到行程。'}</p><button className="primary-button" type="button" onClick={() => setLoadKey((key) => key + 1)}>重試</button></main>;
   if (!isLeader) return <main className="page"><p className="loading">正在返回唯讀行程…</p></main>;
 
+  const { theme: _ignored, ...metaWithoutTheme } = trip.meta;
+  const autoThemeName = THEME_PRESETS.find((preset) => preset.preset === tripTheme(metaWithoutTheme).preset)?.name ?? '自動';
+
   return (
-    <main className="editor-page">
+    <main className="editor-page themed" style={themeStyle(tripTheme(trip.meta))}>
       {source === 'local' && <div className="dev-banner" role="alert">開發模式：正在使用本機遷移資料，不是線上資料；編輯已停用</div>}
       <div className="save-bar" data-state={saveState}><span>{statusLabel}</span>{(saveState === 'error') && <button type="button" onClick={() => void persist()}>重試</button>}{saveState === 'conflict' && <button type="button" onClick={() => setLoadKey((key) => key + 1)}>重新載入</button>}</div>
       {!online && <div className="offline-banner" role="alert">網路中斷，恢復連線前不能修改行程，避免改動遺失。</div>}
-      <header className="editor-topbar"><div><Link className="back-link" to={`/f/${familyId}/t/${tripId}`}><ArrowLeft size={16} aria-hidden />返回唯讀行程</Link><h1>{trip.meta.title}</h1></div><div className="editor-actions"><Link className="secondary-button" to={`/f/${familyId}/t/${tripId}/guide`}><BookOpen aria-hidden />指南＆必買</Link><button className="secondary-button" disabled={disabled} type="button" onClick={() => setMembersOpen(true)}><Users aria-hidden />成員設定</button><button className="mobile-library-button" disabled={disabled} type="button" onClick={() => setLibraryOpen(true)}><Boxes aria-hidden />積木庫</button></div></header>
+      <header className="editor-topbar"><div><Link className="back-link" to={`/f/${familyId}/t/${tripId}`}><ArrowLeft size={16} aria-hidden />返回唯讀行程</Link><h1>{trip.meta.title}</h1></div><div className="editor-actions"><Link className="secondary-button" to={`/f/${familyId}/t/${tripId}/guide`}><BookOpen aria-hidden />指南＆必買</Link><details className="theme-menu"><summary className="secondary-button"><Palette aria-hidden />主題色</summary><div className="theme-menu-panel"><p className="field-hint">這趟行程頁的顏色。選「自動」會依目的地配色（目前是{autoThemeName}）。</p><ThemePicker value={trip.meta.theme?.preset} autoLabel={`自動（${autoThemeName}）`} disabled={disabled} onChange={applyTheme} /></div></details><button className="secondary-button" disabled={disabled} type="button" onClick={() => setMembersOpen(true)}><Users aria-hidden />成員設定</button><button className="mobile-library-button" disabled={disabled} type="button" onClick={() => setLibraryOpen(true)}><Boxes aria-hidden />積木庫</button></div></header>
       {toast && <div className="toast" role="status" onAnimationEnd={() => setToast('')}>{toast}</div>}
       <DndContext collisionDetection={closestCenter} sensors={sensors} onDragEnd={handleDragEnd}>
         <div className="editor-layout">

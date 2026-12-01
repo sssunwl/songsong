@@ -53,9 +53,10 @@ export function Block({ block, speechLang, defaultOpen = false }: {
   const Icon = meta.icon;
   const style = { '--block-color': `var(--bt-${block.type})` } as CSSProperties;
   const summary = summarize(block);
+  const placeLinkLabel = block.place?.mapUrl?.includes('airbnb.') ? '住宿連結' : '地圖／地點';
   // 有細節才值得展開；只有標題的積木不要放一個永遠空的箭頭
   const hasDetail = Boolean(
-    block.desc || block.place || block.warn || block.groups?.length || block.affiliate?.url,
+    block.desc || block.place || block.warn || block.groups?.length || block.affiliate?.url || block.images?.length || block.fare || block.address || block.budget || block.openHours || block.checkIn || block.checkOut,
   );
   const end = (() => {
     if (!block.durationMin) return '';
@@ -87,18 +88,19 @@ export function Block({ block, speechLang, defaultOpen = false }: {
         {hasDetail && <ChevronDown className="block-chevron" size={16} aria-hidden />}
       </button>
 
+      {block.place?.mapUrl && !open && <a className="block-map-shortcut" href={block.place.mapUrl} target="_blank" rel="noreferrer" aria-label={`開啟${block.place.name}${placeLinkLabel}`}><MapPin size={12} aria-hidden />{placeLinkLabel}</a>}
       {open && (
         <div className="block-detail">
           {block.desc && <p className="block-description">{block.desc}</p>}
           {block.place && (
             <div className="block-place-row">
-              <a className="block-place" href={block.place.mapUrl} target="_blank" rel="noreferrer">
+              {block.place.mapUrl ? <a className="block-place" href={block.place.mapUrl} target="_blank" rel="noreferrer">
                 <MapPin aria-hidden />
                 <span>
                   {block.place.name}
                   {block.place.localName && <span className="local-name">{block.place.localName}</span>}
                 </span>
-              </a>
+              </a> : <span className="block-place"><MapPin aria-hidden /><span>{block.place.name}{block.place.localName && <span className="local-name">{block.place.localName}</span>}</span></span>}
               {block.place.localName && speechLang && (
                 <button className="icon-button" type="button" aria-label="唸出當地語言"
                   onClick={() => speakLocal(block.place!.localName!, speechLang)}>
@@ -107,6 +109,10 @@ export function Block({ block, speechLang, defaultOpen = false }: {
               )}
             </div>
           )}
+          {(block.fare || block.address || block.budget || block.openHours || block.checkIn || block.checkOut) && <dl className="block-facts">
+            {([['交通費', block.fare], ['預算', block.budget], ['地址', block.address], ['營業時間', block.openHours], ['入住', block.checkIn], ['退房', block.checkOut]] as const).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>}
+          {block.images && block.images.length > 0 && <div className="block-photo-strip">{block.images.map((src, i) => <img key={`${src}-${i}`} src={src} alt={`${block.title}照片 ${i + 1}`} loading="lazy" />)}</div>}
           {block.warn && <p className="block-warning"><TriangleAlert aria-hidden />{block.warn}</p>}
           {block.groups && block.groups.length > 0 && (
             <ul className="split-groups">

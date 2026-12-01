@@ -94,3 +94,42 @@ export function speechLangFor(country: string, city: string) {
   if (/香港|Hong Kong/.test(key)) return 'zh-HK';
   return 'zh-TW';
 }
+
+export interface DailyForecast { max: number; min: number; rain: number; uv: number; code: number }
+
+/**
+ * 旅程每一天的預報（夏日主題的日期分頁用）。Open-Meteo 只預報 16 天內，
+ * 超出範圍時 API 會回錯，這裡安靜回空物件，分頁照常顯示日期。
+ */
+export function useDailyForecast(coords: { lat: number; lng: number } | undefined, start: string, end: string) {
+  const [days, setDays] = useState<Record<string, DailyForecast>>({});
+  useEffect(() => {
+    if (!coords || !start || !end) return;
+    let active = true;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lng}`
+      + `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,weathercode&timezone=auto&start_date=${start}&end_date=${end}`;
+    fetch(url).then((r) => r.json()).then((d) => {
+      if (!active || !d.daily?.time) return;
+      const out: Record<string, DailyForecast> = {};
+      d.daily.time.forEach((date: string, i: number) => {
+        out[date] = {
+          max: d.daily.temperature_2m_max[i], min: d.daily.temperature_2m_min[i],
+          rain: d.daily.precipitation_probability_max[i] ?? 0, uv: d.daily.uv_index_max[i] ?? 0,
+          code: d.daily.weathercode[i],
+        };
+      });
+      setDays(out);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [coords?.lat, coords?.lng, start, end]);
+  return days;
+}
+
+export function weatherEmoji(code: number) {
+  if (code === 0) return '☀️';
+  if (code <= 2) return '🌤️';
+  if (code === 3) return '☁️';
+  if (code >= 95) return '⛈️';
+  if (code >= 51) return '🌦️';
+  return '🌫️';
+}

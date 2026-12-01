@@ -13,7 +13,7 @@ Codex 每期回報的「規格哪裡寫錯」是這個分工最值錢的產出�
 
 ## 現在的狀態（2026-09-12）
 
-P1～P5 全部完成並已提交；正式 Firestore 已匯入，預覽環境 https://songsong.sssunjp.workers.dev 在線（連正式資料、未對外公布）。2026-09-12 第二輪回饋：請假攻略改成一排小日曆、新增香港學校假期圖層（`app/public/school-calendars.json`）、家庭與行程主題色、出發倒數、Mok 家成員，規格見 SPEC 附錄 F，紀錄見 `docs/HANDOFF-P6.md`。正式網址 `songsong.sssuni.com` 還沒綁，步驟在 `docs/DOMAIN-SETUP.md`（SS 做）。舊站仍在線，驗收通過前不下線。
+P1～P5 全部完成並已提交；正式 Firestore 已匯入，預覽環境 https://songsong.sssunjp.workers.dev 在線（連正式資料、未對外公布）。2026-09-12 第二輪回饋：請假攻略改成一排小日曆、新增香港學校假期圖層（`app/public/school-calendars.json`）、家庭與行程主題色、出發倒數、Mok 家成員，規格見 SPEC 附錄 F，紀錄見 `docs/HANDOFF-P6.md`。正式網址 `songsong.sssuni.com`（另保留 `song2.sssuni.com`）已綁好在線（2026-11-05 實測 200、內容與 workers.dev 相同），routes 在 `app/wrangler.jsonc`。舊站仍在線，驗收通過前不下線。
 
 - `index.html`、`trips/*.html`、`shared/app.js` — 舊版，改版後會整組被取代，**先不要在上面加功能**
 - `calendar.html` + `calendar-theme.css` + `holidays.json` — 亞洲假期年曆（2026-09-08 已入庫）。裡面的 `findWindows()` 請假攻略演算法**已驗過、要原樣搬到新站，不要重寫**

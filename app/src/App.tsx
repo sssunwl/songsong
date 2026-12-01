@@ -5,6 +5,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { observeCurrentUser, signOut } from './lib/auth';
 import { useOnline } from './lib/useOnline';
 import { Family } from './routes/Family';
+import { useScrollReveal } from './lib/useScrollReveal';
 
 import { Home } from './routes/Home';
 import { Login } from './routes/Login';
@@ -18,6 +19,10 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const online = useOnline();
+  const familyId = location.pathname.match(/^\/f\/([^/]+)/)?.[1];
+  const familyHome = familyId ? `/f/${familyId}/` : '/';
+  useScrollReveal(location.pathname);
+
 
   useEffect(() => observeCurrentUser((nextUser) => {
     setUser(nextUser);
@@ -25,14 +30,14 @@ export default function App() {
   }), []);
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-family={familyId}>
       <header className="site-header">
-        <Link className="brand" to="/">爽爽 <span>Songsong</span></Link>
+        <Link className="brand" to={familyHome}><img src="/favicon.svg" width="36" height="36" alt="" />{familyId === 'sunlau' ? '99豬仔團' : familyId === 'mok' ? 'Mok Family' : familyId === 'bbpig' ? '爆爆豬B' : '爽爽'} <span>Songsong · Happy trips</span></Link>
         <div className="header-actions">
           {user ? (
             <button className="text-button" type="button" onClick={() => void signOut()}>登出</button>
           ) : (
-            <Link className="text-link" to="/login" state={{ from: location.pathname }}>領隊登入</Link>
+            <Link className="text-link" to={familyId ? `/f/${familyId}/login` : '/login'} state={{ from: location.pathname }}>領隊登入</Link>
           )}
         </div>
       </header>
@@ -45,6 +50,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home user={user} authReady={authReady} />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/f/:family/login" element={<Login />} />
         <Route path="/f/:family" element={<Family user={user} authReady={authReady} />} />
         <Route path="/f/:family/t/:trip" element={<Trip user={user} authReady={authReady} />} />
         <Route path="/f/:family/t/:trip/guide" element={<Suspense fallback={<main className="page"><p className="loading">正在載入指南…</p></main>}><Guide user={user} authReady={authReady} /></Suspense>} />

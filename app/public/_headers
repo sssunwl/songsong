@@ -9,6 +9,8 @@
   Cache-Control: public, max-age=86400
 /holidays.json
   Cache-Control: public, max-age=86400
+/school-calendars.json
+  Cache-Control: public, max-age=86400
 
 # index.html 絕對不能快取，否則改版後家人會一直開到舊版。
 /

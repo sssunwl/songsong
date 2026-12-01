@@ -1,16 +1,24 @@
 import { ExternalLink } from 'lucide-react';
+import { countryFlag } from '../lib/theme';
+import { tripCountdown } from '../lib/tripDates';
+import { SummerSky } from './summer/SummerSky';
 import type { TripDocument } from '../types/legacy';
 
-export function TripHeader({ trip }: { trip: TripDocument }) {
+export function TripHeader({ trip, summer = false }: { trip: TripDocument; summer?: boolean }) {
+  const countdown = tripCountdown(trip.meta);
   return (
     <header className="trip-hero">
+      {summer && <SummerSky compact />}
       <div className="trip-hero-copy">
-        <p className="eyebrow">{trip.meta.country} · {trip.meta.city}</p>
+        <p className="eyebrow">{countryFlag(trip.meta.country)} {trip.meta.country} · {trip.meta.city}</p>
         <h1>{trip.meta.title}</h1>
-        <p className="trip-subtitle">{trip.meta.subtitle}</p>
-        <time className="trip-dates" dateTime={trip.meta.startDate}>
-          {trip.meta.startDate} → {trip.meta.endDate}
-        </time>
+        {trip.meta.subtitle && <p className="trip-subtitle">{trip.meta.subtitle}</p>}
+        <div className="trip-hero-row">
+          <time className="trip-dates" dateTime={trip.meta.startDate}>
+            {trip.meta.startDate} → {trip.meta.endDate}
+          </time>
+          <span className={`trip-countdown is-${countdown.kind}`}>{countdown.text}</span>
+        </div>
         {trip.meta.photosUrl && (
           <a className="text-link" href={trip.meta.photosUrl} target="_blank" rel="noreferrer">
             家庭相簿 <ExternalLink size={14} aria-hidden />

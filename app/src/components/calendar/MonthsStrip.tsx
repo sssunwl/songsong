@@ -18,12 +18,14 @@ export interface MonthsStripProps {
   /** 行程區間（過去的旅行也要看得到） */
   tripRanges?: { from: string; to: string; title: string }[];
   personalByDate?: Map<string, string[]>;
+  /** 學校放假的日子 → 說明（lib/schools.ts buildSchoolLayer） */
+  schoolByDate?: Map<string, string[]>;
   onSelectDay?: (date: string) => void;
 }
 
 export function MonthsStrip({
   startYear, startMonth, count, codes, countries, index,
-  highlight, leaveDates, tripRanges, personalByDate, onSelectDay,
+  highlight, leaveDates, tripRanges, personalByDate, schoolByDate, onSelectDay,
 }: MonthsStripProps) {
   const months = useMemo(() => Array.from({ length: count }, (_, offset) => {
     const base = new Date(Date.UTC(startYear, startMonth + offset, 1));
@@ -52,6 +54,7 @@ export function MonthsStrip({
               const holidayOf = codes.filter((code) => isHol(index, code, cell.date));
               const leaveFor = leaveDates?.get(cell.date) ?? [];
               const personal = personalByDate?.get(cell.date) ?? [];
+              const school = schoolByDate?.get(cell.date) ?? [];
               const trip = tripRanges?.find((r) => cell.date >= r.from && cell.date <= r.to);
               const inHighlight = !!highlight && cell.date >= highlight.from && cell.date <= highlight.to;
 
@@ -62,6 +65,7 @@ export function MonthsStrip({
               if (inHighlight) classes.push('is-highlight');
               if (trip) classes.push('is-trip');
               if (personal.length) classes.push('has-personal');
+              if (school.length) classes.push('is-school');
 
               const title = [
                 ...holidayOf.map((c) => {
@@ -69,6 +73,7 @@ export function MonthsStrip({
                   return `${country?.flag ?? ''}${country?.name ?? c} ${index.byCountry[c][cell.date][1]}`;
                 }),
                 ...(leaveFor.length ? [`要請假：${leaveFor.join('、')}`] : []),
+                ...school,
                 ...(trip ? [`行程：${trip.title}`] : []),
                 ...personal,
               ].join(' · ');
