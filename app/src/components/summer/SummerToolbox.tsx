@@ -150,15 +150,15 @@ function PackingList({ storageKey }: { storageKey: string }) {
 }
 
 /* ── 工具箱外殼：一排彩色膠囊，點開下面展開對應工具 ── */
-export function SummerToolbox({ tripKey, city, coords, currency, members, phrasesTool }: {
+export function SummerToolbox({ tripKey, city, coords, currency, members, phrasesTool, phraseLabel }: {
   tripKey: string; city: string; coords?: { lat: number; lng: number }; currency: string;
-  members: TripMember[]; phrasesTool: ReactNode;
+  members: TripMember[]; phrasesTool: ReactNode; phraseLabel?: string;
 }) {
   const tools: { id: string; icon: string; label: string; body: ReactNode }[] = [
     { id: 'sun', icon: '☀️', label: '天氣防曬', body: <SunTool coords={coords} city={city} /> },
     { id: 'split', icon: '🧾', label: '夾數', body: <BillSplit currency={currency} members={members} /> },
     { id: 'wheel', icon: '🎡', label: '邊個請飲', body: <SpinWheel members={members} /> },
-    { id: 'talk', icon: '💬', label: '換算＋泰文', body: phrasesTool },
+    { id: 'talk', icon: '💬', label: `換算＋${phraseLabel || '常用語'}`, body: phrasesTool },
     { id: 'pack', icon: '🧳', label: '執行李', body: <PackingList storageKey={`songsong_pack_${tripKey}`} /> },
   ];
   const [open, setOpen] = useState<string>('');
