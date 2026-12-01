@@ -52,9 +52,9 @@ describe('annotateWindows', () => {
     expect(sorted[1].from).toBe('2027-02-04');
   });
 
-  it('人數相同時維持原本的 score 排序', () => {
-    const sorted = annotateWindows([win('2027-06-01', '2027-06-05', 3), win('2027-09-01', '2027-09-05', 7)], [], members);
-    expect(sorted[0].score).toBe(7);
+  it('人數相同時依日期先後（calendar.html 原版的最終排列），不是依分數', () => {
+    const sorted = annotateWindows([win('2027-09-01', '2027-09-05', 7), win('2027-06-01', '2027-06-05', 3)], [], members);
+    expect(sorted.map((w) => w.from)).toEqual(['2027-06-01', '2027-09-01']);
   });
 
   it('個人行程的 work / block 會擋，personal / travel 不擋', () => {

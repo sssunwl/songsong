@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { cert, initializeApp } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+import type { TripDocument } from '../src/types/legacy';
+if(process.env.SONGSONG_CONFIRM_WRITE!=='1'||process.env.FIRESTORE_EMULATOR_HOST)throw new Error('Production confirmation required');
+initializeApp({credential:cert(JSON.parse(await readFile(join(homedir(),'.config/songsong/service-account.json'),'utf8')))});
+const tripRef=getFirestore().doc('families/mok/trips/bangkok2026');
+await getFirestore().runTransaction(async tx=>{
+ const t=await tx.get(tripRef);assert(t.exists);const trip=t.data() as TripDocument;
+ const i=trip.blocks.findIndex(b=>b.id==='mok-laylao-20261210');assert(i>=0);
+ const {warn:_w,needReserve:_n,...rest}=trip.blocks[i] as any;
+ const blocks=[...trip.blocks];
+ blocks[i]={...rest,time:'19:30',title:'晚餐・Lay Lao 泰國東北菜（已訂）',desc:'12/10（四）19:30 已訂，8 人。確認信寄到 sun.sss.sun@gmail.com。',place:{...rest.place,name:'Lay Lao',mapUrl:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Lay Lao Bangkok')}`}};
+ tx.update(tripRef,{blocks,version:trip.version+1,updatedAt:Date.now(),updatedBy:'claude-admin-mok-2026-11-18'});
+});
+const b=((await tripRef.get()).data() as TripDocument).blocks.find(x=>x.id==='mok-laylao-20261210')!;
+assert(b.title.includes('已訂')&&!b.warn&&b.time==='19:30');
+console.log('Verified:',b.title,'|',b.desc);
+process.exit(0);

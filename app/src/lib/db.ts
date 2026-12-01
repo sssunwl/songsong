@@ -16,6 +16,13 @@ import { db } from './firebase';
 
 export type DataSource = 'firestore' | 'local';
 
+export function currentTripMeta(meta: TripDocument['meta']): TripDocument['meta'] {
+  if (meta.status === 'draft') return meta;
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Hong_Kong' });
+  return { ...meta, status: meta.endDate < today ? 'past' : meta.startDate <= today ? 'live' : 'upcoming' };
+}
+
+
 export interface Loaded<T> {
   data: T;
   source: DataSource;
@@ -47,7 +54,7 @@ async function localData() {
   ) as TripMember[];
   const families: Record<string, Family> = {
     sunlau: {
-      id: 'sunlau', name: 'Sun & Lau Family', shortName: 'SLFT',
+      id: 'sunlau', name: '99豬仔團', shortName: 'SLFT',
       theme: { accent: '#0B6E63', bg: '#E8ECEB' },
       leaders: [], members, holidayCountries: ['HK', 'TW'],
     },
@@ -87,7 +94,7 @@ export async function getFamilyTrips(familyId: string): Promise<Loaded<TripSumma
     return {
       data: snapshot.docs.map((tripDoc) => ({
         id: tripDoc.id,
-        meta: (tripDoc.data() as TripDocument).meta,
+        meta: currentTripMeta((tripDoc.data() as TripDocument).meta),
         members: (tripDoc.data() as TripDocument).members,
       })),
       source: 'firestore',
@@ -282,7 +289,7 @@ export async function setHolidayCountries(familyId: string, codes: string[]) {
  *  leaders 不可從前端修改（避免有人把自己加成領隊）。 */
 export async function saveFamilySettings(
   familyId: string,
-  patch: Partial<Pick<Family, 'name' | 'shortName' | 'members' | 'holidayCountries'>>,
+  patch: Partial<Pick<Family, 'name' | 'shortName' | 'members' | 'holidayCountries' | 'theme'>>,
 ) {
   await updateDoc(doc(db, 'families', familyId), { ...patch, updatedAt: Date.now() });
 }
@@ -324,4 +331,12 @@ export async function savePersonalEvent(
 
 export async function deletePersonalEvent(uid: string, eventId: string) {
   await deleteDoc(doc(db, 'users', uid, 'events', eventId));
+}
+
+
+export interface PrivateTripBooking { members: string; reference: string; note?: string }
+
+export async function getPrivateTripBookings(uid: string, familyId: string, tripId: string): Promise<PrivateTripBooking[]> {
+  const snapshot = await getDoc(doc(db, 'users', uid, 'tripBookings', `${familyId}--${tripId}`));
+  return snapshot.exists() ? (snapshot.data().bookings ?? []) as PrivateTripBooking[] : [];
 }

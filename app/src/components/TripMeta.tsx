@@ -17,6 +17,7 @@ const labels: Record<string, string> = {
   checkIn: '入住',
   checkOut: '退房',
   notes: '住宿備註',
+  status: '狀態',
 };
 
 function displayValue(value: unknown) {

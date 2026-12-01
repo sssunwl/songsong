@@ -7,3 +7,4 @@ vite.config.js
 vite.config.d.ts
 public/assets/
 public/holidays.json
+public/family/

@@ -59,12 +59,14 @@ export function annotateWindows(
   });
 
   // 人不齊的窗口往後排。日子再好、人不齊就沒用。
-  // 同樣人數時維持原本的 score 排序，不要打亂已經驗過的演算法結果。
+  // 同樣人數時依日期先後：calendar.html 原版 renderWins 最後就是按 from 排列，
+  // score 只負責「挑哪些窗口」，不負責排列。P4 移植時誤改成按 score 排，
+  // 小日曆一排排往下看時日期會跳來跳去（2026-09-12 修正）。
   return annotated.sort((a, b) => {
     const aBlocked = a.conflicts.length + a.selfBlockedDays;
     const bBlocked = b.conflicts.length + b.selfBlockedDays;
     if (aBlocked !== bBlocked) return aBlocked - bBlocked;
-    return b.score - a.score;
+    return a.from.localeCompare(b.from) || a.len - b.len;
   });
 }
 

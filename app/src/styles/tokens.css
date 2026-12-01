@@ -13,6 +13,9 @@
   /* 各國假期色，沿用原本 calendar.html */
   --hol-tw:#e8724a; --hol-hk:#0f9d76; --hol-mo:#c56bb0; --hol-cn:#d4373c;
   --hol-jp:#e0568a; --hol-kr:#3f6fd6; --hol-th:#7b5cd6; --hol-sg:#e0a020; --hol-vn:#1f9ab5;
+  /* 請假攻略小日曆：放假紅、請假橘（參考 UGO 請假攻略圖）；學校假期紫 */
+  --leave-off:#D93F45; --leave-off-wash:#FCEBEC; --leave-need:#E8850F; --leave-need-wash:#FDF0DF;
+  --school:#6D5BD0; --school-wash:#6D5BD01A;
   color-scheme:light;
 }
 
@@ -29,6 +32,8 @@
     --bt-todo:#DC7896; --bt-note:#9AA6A2;
     --hol-tw:#f0916f; --hol-hk:#3fc4a1; --hol-mo:#d894c9; --hol-cn:#e86b6f;
     --hol-jp:#ef85a8; --hol-kr:#7d9ce8; --hol-th:#a390e4; --hol-sg:#ecc063; --hol-vn:#5cbcd4;
+    --leave-off:#F2747A; --leave-off-wash:#3A1C1F; --leave-need:#F4A948; --leave-need-wash:#3A2912;
+    --school:#A99BF0; --school-wash:#A99BF024;
     color-scheme:dark;
   }
 }
@@ -45,5 +50,7 @@
   --bt-todo:#DC7896; --bt-note:#9AA6A2;
   --hol-tw:#f0916f; --hol-hk:#3fc4a1; --hol-mo:#d894c9; --hol-cn:#e86b6f;
   --hol-jp:#ef85a8; --hol-kr:#7d9ce8; --hol-th:#a390e4; --hol-sg:#ecc063; --hol-vn:#5cbcd4;
+  --leave-off:#F2747A; --leave-off-wash:#3A1C1F; --leave-need:#F4A948; --leave-need-wash:#3A2912;
+  --school:#A99BF0; --school-wash:#A99BF024;
   color-scheme:dark;
 }

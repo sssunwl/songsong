@@ -1,7 +1,9 @@
 import { Plus, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { saveFamilySettings } from '../lib/db';
+import { familyTheme, type ThemeColors } from '../lib/theme';
 import type { Family, TripMember } from '../types/trip';
+import { ThemePicker } from './ThemePicker';
 
 const AVATARS = ['🦁', '🐻', '🐯', '🐰', '🦊', '🐼', '🐵', '🐨', '🐮', '🐷', '🐸', '🐧', '👶', '🧑'];
 
@@ -11,6 +13,7 @@ export function FamilySettingsDialog({ family, onClose, onSaved }: {
   const [name, setName] = useState(family.name);
   const [shortName, setShortName] = useState(family.shortName);
   const [members, setMembers] = useState<TripMember[]>(family.members.map((m) => ({ ...m })));
+  const [theme, setTheme] = useState<ThemeColors>(() => familyTheme(family.theme));
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
 
@@ -32,6 +35,12 @@ export function FamilySettingsDialog({ family, onClose, onSaved }: {
         name: name.trim(),
         shortName: shortName.trim(),
         members: cleaned.map((m) => ({ ...m, name: m.name.trim() })),
+        theme: {
+          ...family.theme,
+          accent: theme.accent,
+          accent2: theme.accent2,
+          ...(theme.preset ? { preset: theme.preset } : {}),
+        },
       });
       onSaved(); onClose();
     } catch (caught) {
@@ -55,6 +64,11 @@ export function FamilySettingsDialog({ family, onClose, onSaved }: {
           <label className="field"><span>代號</span>
             <input value={shortName} onChange={(e) => setShortName(e.target.value)} maxLength={12} placeholder="SLFT" />
           </label>
+        </div>
+
+        <div className="editor-field">
+          <span>家庭頁主題色</span>
+          <ThemePicker value={theme.preset} onChange={(next) => { if (next) setTheme(next); }} />
         </div>
 
         <div className="section-head">

@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { cert, initializeApp } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+import type { TripDocument } from '../src/types/legacy';
+if(process.env.SONGSONG_CONFIRM_WRITE!=='1'||process.env.FIRESTORE_EMULATOR_HOST)throw new Error('Production confirmation required');
+const config=join(homedir(),'.config/songsong');
+await readFile(join(config,'backup-2026-10-29-13-29/firestore.json'));
+initializeApp({credential:cert(JSON.parse(await readFile(join(config,'service-account.json'),'utf8')))});
+const db=getFirestore(),ref=db.doc('families/sunlau/trips/taipei2026');
+let previous:TripDocument;
+await db.runTransaction(async tx=>{
+ const s=await tx.get(ref);assert(s.exists);const trip=s.data() as TripDocument;previous=trip;
+ const hotel=trip.blocks.find(b=>b.id==='e4');assert(hotel?.place);
+ const blocks=trip.blocks.filter(b=>!['e6','e8'].includes(b.id)).map(b=>{
+  if(b.id==='e4')return {...b,checkOut:'2026-10-19',desc:'全程入住西門町 Airbnb：10/16 入住，10/19 退房，不換住宿。由兩間屋組成，其中淺色嗰間有兩張床、係樓中樓。入住時間、門鎖密碼以 Airbnb 訊息為準。'};
+  if(b.id==='e10')return {...b,title:'西門町 Airbnb 退房（11:00 出發前）',desc:'10/19 由西門町 Airbnb 退房；11:00 出發去機場前先完成退房及整理行李。',checkOut:'2026-10-19',place:{...hotel.place!}};
+  if(b.id==='taipei-20261019-airport')return {...b,from:'西門町 Airbnb',desc:'11:00 由西門町 Airbnb 出發前往桃園機場；出發前完成退房及整理行李。回程 UO111 13:40 桃園起飛，交通方式及車程待確認。'};
+  return b;
+ });
+ const days=trip.days.map(d=>d.date==='2026-10-18'?{...d,theme:'大稻埕・圍爐'}:d);
+ for(const day of days)blocks.filter(b=>b.dayId===day.id).sort((a,b)=>a.order-b.order).forEach((b,i)=>b.order=i);
+ tx.update(ref,{blocks,days,'meta.accommodation':{name:'西門町 Airbnb（全程入住）',checkIn:'2026-10-16',checkOut:'2026-10-19',link:hotel.place.mapUrl??'',notes:'10/16–10/19 全程住同一處，10/19 11:00 由 Airbnb 出發前往機場。'},version:trip.version+1,updatedAt:Date.now(),updatedBy:'codex-admin-airbnb-2026-10-29'});
+});
+const updated=(await ref.get()).data() as TripDocument;
+assert(!/北投|晶泉|Wellspring|轉場北投/.test(JSON.stringify(updated)));
+assert.equal(updated.blocks.find(b=>b.id==='e4')?.checkOut,'2026-10-19');
+assert.equal(updated.blocks.find(b=>b.id==='taipei-20261019-airport')?.time,'11:00');
+assert.equal(updated.meta.photosUrl,previous!.meta.photosUrl);
+assert.deepEqual(updated.blocks.filter(b=>b.type==='food'),previous!.blocks.filter(b=>b.type==='food').map(b=>({...b,order:updated.blocks.find(u=>u.id===b.id)!.order})));
+assert.deepEqual(updated.blocks.filter(b=>['e2','e12'].includes(b.id)).map(({order,...b})=>b),previous!.blocks.filter(b=>['e2','e12'].includes(b.id)).map(({order,...b})=>b));
+console.log('Verified: Airbnb Oct16-19, no Beitou hotel or Oct18 checkout, 11:00 airport departure retained; dining, flights and album preserved.');
+process.exit(0);

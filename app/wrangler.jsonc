@@ -1,7 +1,12 @@
 {
-  // 純靜態 Vite SPA；songsong.sssuni.com 由 SS 在 Cloudflare 手動設定。
+  // 純靜態 Vite SPA；2026-10-29 使用者確定正式品牌為 Songsong；保留 song2 舊連結。
   "name": "songsong",
   "compatibility_date": "2026-09-08",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "songsong.sssuni.com", "custom_domain": true },
+    { "pattern": "song2.sssuni.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"

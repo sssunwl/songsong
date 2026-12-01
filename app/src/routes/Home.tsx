@@ -10,13 +10,16 @@ import {
   buildIndex, eachDay, findWindowsTiered, fmtFull, iso, loadHolidays,
   type HolidayDb, type HolidayIndex,
 } from '../lib/holidays';
+import { buildSchoolLayer, loadSchools, type SchoolDb } from '../lib/schools';
+import { familyTheme, themeStyle } from '../lib/theme';
 import { annotateWindows, type AnnotatedWindow } from '../lib/windowConflicts';
-import type { AvailabilityEntry, PersonalEvent, TripMember } from '../types/trip';
+import type { AvailabilityEntry, Family, PersonalEvent } from '../types/trip';
 import type { TripSummary } from '../types/legacy';
 
 const FAMILIES = [
-  { id: 'sunlau', name: 'Sun & Lau Family', shortName: 'SLFT' },
+  { id: 'sunlau', name: '99豬仔團', shortName: 'SLFT' },
   { id: 'mok', name: 'Mok Family', shortName: 'MokFT' },
+  { id: 'bbpig', name: '爆爆豬B', shortName: 'BBPIG' },
 ];
 const MONTHS_SHOWN = 4;
 const YEARS_AHEAD = 3;
@@ -30,9 +33,11 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
   const [destCodes, setDestCodes] = useState<string[]>([]);
   const [hovered, setHovered] = useState<AnnotatedWindow | null>(null);
   const [availability, setAvailability] = useState<AvailabilityEntry[]>([]);
-  const [members, setMembers] = useState<TripMember[]>([]);
+  const [families, setFamilies] = useState<Record<string, Family | null>>({});
+  const [tripsByFamily, setTripsByFamily] = useState<Record<string, TripSummary[]>>({});
+  const [schoolDb, setSchoolDb] = useState<SchoolDb | null>(null);
+  const [showSchool, setShowSchool] = useState(true);
   const [events, setEvents] = useState<PersonalEvent[]>([]);
-  const [trips, setTrips] = useState<TripSummary[]>([]);
   const [dialog, setDialog] = useState<{ event?: PersonalEvent; date?: string } | null>(null);
 
   useEffect(() => {
@@ -41,9 +46,12 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
   }, []);
 
   useEffect(() => {
-    getFamily('sunlau').then((l) => setMembers(l.data?.members ?? [])).catch(() => setMembers([]));
-    Promise.all(FAMILIES.map((f) => getFamilyTrips(f.id).catch(() => ({ data: [] as TripSummary[] }))))
-      .then((all) => setTrips(all.flatMap((r) => r.data)));
+    Promise.all(FAMILIES.map((f) => getFamily(f.id).then((r) => [f.id, r.data] as const).catch(() => [f.id, null] as const)))
+      .then((entries) => setFamilies(Object.fromEntries(entries)));
+    Promise.all(FAMILIES.map((f) => getFamilyTrips(f.id).then((r) => [f.id, r.data] as const).catch(() => [f.id, [] as TripSummary[]] as const)))
+      .then((entries) => setTripsByFamily(Object.fromEntries(entries)));
+    // 學校假期是附加資訊，載不到就不顯示那個開關，不擋整頁
+    loadSchools().then(setSchoolDb).catch(() => setSchoolDb(null));
     return subscribeAvailability('sunlau', setAvailability, () => setAvailability([]));
   }, []);
 
@@ -51,6 +59,17 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
     if (!user) { setEvents([]); return; }
     return subscribePersonalEvents(user.uid, setEvents, () => setEvents([]));
   }, [user]);
+
+  const members = families.sunlau?.members ?? [];
+  const trips = useMemo(() => Object.values(tripsByFamily).flat(), [tripsByFamily]);
+
+  const schoolLayer = useMemo(() => {
+    if (!schoolDb) return null;
+    const membersByFamily = Object.fromEntries(Object.entries(families).map(([id, family]) => [id, family?.members ?? []]));
+    return buildSchoolLayer(schoolDb, membersByFamily);
+  }, [schoolDb, families]);
+  const hasSchools = Boolean(schoolLayer?.schools.length);
+  const activeSchool = showSchool && hasSchools ? schoolLayer : null;
 
   // 資料涵蓋的年份 → 攻略搜尋範圍。往前保留（有過去的旅行記錄），往後三年。
   const range = useMemo(() => {
@@ -165,6 +184,23 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
               ))}
             </div>
           </div>
+          {hasSchools && schoolLayer && (
+            <div className="country-group">
+              <span className="country-label">
+                學校假期
+                <span className="country-hint">
+                  （{schoolLayer.schools.map(({ school, people }) => `${school.shortName}：${people.map((p) => p.name).join('、')}`).join('；')}）
+                </span>
+              </span>
+              <div className="chip-row">
+                <button type="button" className="chip chip-home" aria-pressed={showSchool}
+                  style={{ '--chip-color': 'var(--school)' } as React.CSSProperties}
+                  onClick={() => setShowSchool((v) => !v)}>
+                  🏫 香港學校假期
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         <MonthsStrip
@@ -178,6 +214,7 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
           leaveDates={leaveDates}
           tripRanges={trips.map((t) => ({ from: t.meta.startDate, to: t.meta.endDate, title: t.meta.title }))}
           personalByDate={user ? personalByDate : undefined}
+          schoolByDate={activeSchool?.byDate}
           onSelectDay={user ? (date) => setDialog({ date }) : undefined}
         />
 
@@ -186,6 +223,7 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
           <span className="legend-swatch is-leave" aria-hidden /> 要請假的日子
           <span className="legend-swatch is-highlight" aria-hidden /> 攻略區間
           <span className="legend-swatch is-trip" aria-hidden /> 已排的行程
+          {activeSchool && <><span className="legend-swatch is-school" aria-hidden /> 學校假期</>}
           {user && <><span className="legend-swatch has-personal" aria-hidden /> 我的行程</>}
         </p>
       </section>
@@ -204,6 +242,7 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
           index={index}
           countries={db.countries}
           onHover={setHovered}
+          schoolLayer={activeSchool}
         />
       </section>
 
@@ -211,14 +250,20 @@ export function Home({ user, authReady }: { user: User | null; authReady: boolea
         <section className="panel" aria-label="我的家庭">
           <div className="panel-head"><h2>我的家庭</h2></div>
           <div className="card-grid">
-            {FAMILIES.map((family) => {
-              const familyTrips = trips.filter((t) => t.id && FAMILIES.length);
+            {FAMILIES.map((entry) => {
+              const family = families[entry.id];
+              const count = tripsByFamily[entry.id]?.length ?? 0;
               return (
-                <Link className="block-card-link" to={`/f/${family.id}`} key={family.id}>
-                  <span className="block-card-title">{family.name}</span>
-                  <span className="block-card-meta trip-code">{family.shortName}</span>
+                <Link className="family-card themed" style={themeStyle(familyTheme(family?.theme))} to={`/f/${entry.id}`} key={entry.id}>
+                  <span className="family-card-avatars" aria-hidden>
+                    {(family?.members ?? []).slice(0, 7).map((m) => <i key={m.id}>{m.avatar}</i>)}
+                  </span>
+                  <span className="block-card-title">{family?.name ?? entry.name}</span>
+                  <span className="block-card-meta trip-code">
+                    {family?.shortName ?? entry.shortName}{family ? ` · ${family.members.length} 位家人` : ''}
+                  </span>
                   <span className="block-card-foot">
-                    {familyTrips.length > 0 ? `${trips.length} 趟行程` : '查看行程'}
+                    {count > 0 ? `${count} 趟行程` : '查看行程'}
                     <ArrowUpRight size={15} aria-hidden />
                   </span>
                 </Link>

@@ -263,3 +263,16 @@ describe('舊站相容區 trips/**', () => {
     await assertFails(setDoc(doc(db, 'whatever/x'), { a: 1 }));
   });
 });
+
+
+describe('private leader booking references', () => {
+  it('only the owning account can read its private booking copy', async () => {
+    await environment.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/booking-owner/tripBookings/sunlau--daegu2027'), { bookings: [{ members: 'test', reference: 'TEST-REFERENCE' }] });
+    });
+    const path = 'users/booking-owner/tripBookings/sunlau--daegu2027';
+    await assertSucceeds(getDoc(doc(environment.authenticatedContext('booking-owner').firestore(), path)));
+    await assertFails(getDoc(doc(environment.unauthenticatedContext().firestore(), path)));
+    await assertFails(getDoc(doc(environment.authenticatedContext('other-user').firestore(), path)));
+  });
+});
