@@ -2548,3 +2548,8 @@ h3 {
 }
 
 .trip-hero-copy > .text-link { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; }
+
+/* 指南長文：預設四行，按「看全文」展開；分類篩選 */
+.guide-description.is-expanded { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.guide-more { margin: -.35rem 0 .65rem; font-size: .8rem; font-weight: 700; color: var(--accent); }
+.guide-filter { margin: 0 0 1rem; }

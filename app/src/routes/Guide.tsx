@@ -44,6 +44,8 @@ export function Guide({ user, authReady }: { user: User | null; authReady: boole
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [loadKey, setLoadKey] = useState(0);
+  const [category, setCategory] = useState('');
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     let active = true;
@@ -120,10 +122,22 @@ export function Guide({ user, authReady }: { user: User | null; authReady: boole
       <header className="guide-header"><div><p className="eyebrow">{trip.meta.title}</p><h1>指南＆必買</h1><p className="lede">把想吃、想逛和要買的東西放在同一份清單。</p></div>{canEdit && <div className="guide-actions"><button className="primary-button" type="button" onClick={() => setEditing(newGuideItem())}><Plus aria-hidden />新增項目</button><button className="secondary-button" type="button" onClick={() => setCsvOpen(true)}><FileSpreadsheet aria-hidden />CSV 匯入</button><button className="secondary-button" type="button" onClick={() => setImportOpen(true)}><ShoppingBag aria-hidden />從其他行程匯入必買</button></div>}</header>
       {authReady && user && !isLeader && <p className="permission-note">你不是這個家庭的領隊；指南維持唯讀。</p>}
       {message && <p className="notice-banner" role="status">{message}</p>}
+      {categories.length > 1 && (
+        <div className="chip-row guide-filter" role="group" aria-label="按分類篩選">
+          <button type="button" className="chip" aria-pressed={!category} onClick={() => setCategory('')}>全部</button>
+          {categories.map((c) => <button type="button" className="chip" key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}
+        </div>
+      )}
       <div className="guide-list">
-        {guideItems.map((item, index) => <article className="guide-card" key={item.id}>
+        {guideItems.map((item, index) => (category && item.category !== category) ? null : <article className="guide-card" key={item.id}>
           {item.images[0] ? <img className="guide-card-image" src={item.images[0]} alt={item.name} /> : <div className="guide-card-image guide-card-placeholder"><Images aria-hidden /></div>}
-          <div className="guide-card-body"><p className="guide-category">{item.category || '未分類'}{item.tag && <span>{item.tag}</span>}</p><h2>{item.emoji && <span className="guide-emoji" aria-hidden>{item.emoji}</span>}{item.name}</h2>{item.localName && <p className="local-name">{item.localName}</p>}{item.note && <p className="guide-note">{item.note}</p>}{item.desc && <p className="guide-description">{item.desc}</p>}{item.showText && <p className="show-text">給店員看：<strong>{item.showText}</strong></p>}{item.price && <p className="guide-price mono">{item.price.currency} {item.price.amount.toLocaleString()}</p>}
+          <div className="guide-card-body"><p className="guide-category">{item.category || '未分類'}{item.tag && <span>{item.tag}</span>}</p><h2>{item.emoji && <span className="guide-emoji" aria-hidden>{item.emoji}</span>}{item.name}</h2>{item.localName && <p className="local-name">{item.localName}</p>}{item.note && <p className="guide-note">{item.note}</p>}{item.desc && <>
+              <p className={`guide-description${expanded.has(item.id) ? ' is-expanded' : ''}`}>{item.desc}</p>
+              {item.desc.length > 90 && <button type="button" className="text-button guide-more" aria-expanded={expanded.has(item.id)}
+                onClick={() => setExpanded((prev) => { const next = new Set(prev); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next; })}>
+                {expanded.has(item.id) ? '收起' : '看全文'}
+              </button>}
+            </>}{item.showText && <p className="show-text">給店員看：<strong>{item.showText}</strong></p>}{item.price && <p className="guide-price mono">{item.price.currency} {item.price.amount.toLocaleString()}</p>}
             {item.buyable ? <label className="shopping-check"><input checked={Boolean(checked[item.id])} type="checkbox" onChange={() => void toggle(item.id)} /><span>{checked[item.id] ? <Check aria-hidden /> : null}已買到</span></label> : canEdit && <button className="text-button" type="button" onClick={() => void saveItem({ ...item, buyable: true, source: 'guide' }).catch((caught) => setMessage((caught as Error).message))}>一鍵轉為必買</button>}
             {item.affiliate && <div className="affiliate-box"><a className="primary-link" href={item.affiliate.url} target="_blank" rel="nofollow sponsored noreferrer">到 {item.affiliate.platform} 查看</a><p className="affiliate-disclosure">{affiliateDisclosure}</p></div>}
             {canEdit && <div className="card-actions"><button aria-label={`上移 ${item.name}`} disabled={index === 0 || saving} type="button" onClick={() => void moveItem(index, -1).catch((caught) => setMessage((caught as Error).message))}><ArrowUp aria-hidden />上移</button><button aria-label={`下移 ${item.name}`} disabled={index === guideItems.length - 1 || saving} type="button" onClick={() => void moveItem(index, 1).catch((caught) => setMessage((caught as Error).message))}><ArrowDown aria-hidden />下移</button><button type="button" onClick={() => setEditing(item)}><Pencil aria-hidden />編輯</button><button className="danger-text" type="button" onClick={() => { if (window.confirm(`確定刪除「${item.name}」？`)) void commitGuide(guideItems.filter((current) => current.id !== item.id), '項目已刪除。').catch((caught) => setMessage((caught as Error).message)); }}><Trash2 aria-hidden />刪除</button></div>}
